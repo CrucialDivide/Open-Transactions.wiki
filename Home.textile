@@ -51,7 +51,7 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * The software is fully **cross-platform**: **Linux, Mac OS X, FreeBSD, Android, and Windows** are supported with makefiles, project files, and instructions.
 
-  * The library itself is transfer-**protocol neutral** as well as **storage neutral**, and could be utilized across a variety of different transfer protocols and storage systems. The test server and client support two different modes of transport: (*OTMessage->Xml-Rpc->HTTP*) and (*OTMessage->TCP->SSL*). OT currently uses the filesystem for storage, but all objects serialize to a string.)
+  * The library itself is transfer-**protocol neutral** as well as **storage neutral**, and could be utilized across a variety of different transfer protocols and storage systems. The test server and client support two different modes of transport: (*OTMessage->Xml-Rpc->HTTP*) and (*OTMessage->TCP->SSL*). All objects serialize to a string, and it is very easy to add support for new transport and storage methods. For example, the XmlRpc/HTTP server is only about 300 lines of code.
 
 The intention is for this software to be integrated as many places as possible... Games, digital cash wallets, distributed data stores, secure voip apps, anonymous bit torrent networks, mixnets, remailers, nym servers, etc. There are many other potential uses.
 
