@@ -1,11 +1,4 @@
-The number one project now, IMO, is a nice client, such as a Mac client or Java client.
-
-In the meantime, you have a command-line test client.  This what was I used to build the server and test the protocol. 
-
-But it should be very easy for someone to take my test client code and plug it right into a nice client, so please let's see one and soon.
-
-In the meantime, you can test the functionality on my test client using these commands:
-
+The number one project now, IMO, is a nice client, such as a Mac client or Java client.  In the meantime, you have a command-line test client.  This what was I used to build the server and test the protocol:
 ============================================================
 
 load         -- Load wallet.xml from testwallet directory. (Do this first.)
