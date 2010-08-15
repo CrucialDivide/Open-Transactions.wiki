@@ -32,6 +32,7 @@ class OpenTransactionsJNI
 	// connect whenever it needs to just based off of that.
 	public native void connectServer(String SERVER_ID);
 	
+	// Make sure to call this regularly, to handle any replies from the Server. 
 	public native void processSockets();
 
 	public native void checkServerID(String SERVER_ID, String USER_ID);
