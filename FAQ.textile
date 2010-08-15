@@ -16,6 +16,58 @@ server. When he does, the server sees the Token ID for the *first time; it has n
 way of tracing it back to the withdrawal.* The server then stores the token ID into a
 spent token database, in order to prevent double-spending of the token.
 
+You can see the full progression of the blinding code if you look here:
+
+
+
+WITHDRAW (CREATE) PROTOTOKENS
+1) OTClient.cpp: else if (OTClient::notarizeWithdrawal ==
+requestedCommand) // NOTARIZE WITHDRAWAL
+
+SIGN PROTOTOKENS
+2) OTServer.cpp:  void OTServer::NotarizeWithdrawal(OTPseudonym &
+theNym, OTAccount & theAccount, OTTransaction & tranIn, OTTransaction
+& tranOut)
+
+UNBLIND TOKENS
+3) OTClient.cpp:  void
+OTClient::ProcessWithdrawalResponse(OTTransaction & theTransaction,
+OTServerConnection & theConnection, OTMessage & theReply)
+
+
+[The tokens are ready to spend now, and untraceable. Later, the client
+spends some tokens, by passing them to another wallet user. That payee
+deposits the tokens to verify them (perhaps immediately withdrawing
+again, if he just wants to exchange them for new ones.) The server has
+no way of knowing where the tokens came from, since they were blinded
+when they were issued. The server also has no way of knowing if the
+tokens represent a new payment to me from someone else, or if I am
+just exchanging and re-exchanging tokens that I already had, perhaps
+to fix an approaching expiration date. Below this point, that payee is
+now the client, since he now has the tokens...]
+
+
+DEPOSIT TOKENS (IN PURSE)
+4) OTClient.cpp: else if (OTClient::notarizePurse == requestedCommand)
+// NOTARIZE PURSE (deposit)
+
+VERIFY TOKENS
+5) OTServer.cpp:  void OTServer::NotarizeDeposit(OTPseudonym & theNym,
+OTAccount & theAccount, OTTransaction & tranIn, OTTransaction &
+tranOut)
+
+
+At this point the token ID from Lucre should go into a spent token
+database. Basically I can just make a token/ folder and put them in
+there based on hash of the token, just like all the other folders. But
+I wanted to get some input from the community on the best solution
+for this.  I could use a real DB, or a distributed DB -- or integrate with
+some cool existing cypherpunk-style DB project (which I'd love to do.)
+
+I will release the spent token database at the same time as expiration
+dates, probably in next release, since the tokens really need both, in
+order to be in operation.
+
 ----------------------------------------------------------------------------------------
 
 THE TRANSPORT LAYER...
