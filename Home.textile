@@ -1,10 +1,11 @@
 Welcome to the Open-Transactions wiki!
 
-[[TODO|TODO --- A list of the most pressing issues.]] 
 [[A list of the classes]]
+[[Protocol|The protocol]]
 [[Sample Currency Contract]]
 [[Sample Purse]]
 [[Sample Token]]
+[[TODO|TODO --- A list of the most pressing issues.]] 
 
 WHAT IS   “Open Transactions”  ?
 — It’s a solid, easy-to-use, CRYPTO and DIGITAL CASH LIBRARY.
