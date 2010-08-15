@@ -18,7 +18,7 @@ WHAT IS   “Open Transactions”  ?
 
 
 
-N DETAIL, THE SOFTWARE FEATURES:
+IN DETAIL, THE SOFTWARE FEATURES:
 
 — ANONYMOUS, NUMBERED ACCOUNTS, secured by public key cryptography. Your PGP key is your key, and the hash of it is your User ID. Each user can create an unlimited number of asset accounts, of any type, each with its own randomly-generated ID. No other information is stored. As long as you connect over Tor and take other similar precautions, there’s no way to connect any of those accounts to you. You can also create as many User IDs as you wish, with your wallet software managing all your Pseudonyms and Asset Accounts across multiple transaction servers and multiple asset types.
 
