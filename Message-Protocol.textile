@@ -34,7 +34,7 @@ A deposit transaction may contain a purse full of tokens (in ASCII-armored forma
 A transfer will go into the recipient's inbox, where he must accept it before it goes into his account. In the meantime it sits in the sender's outbox.  Sender, server, and recipient all must sign off and receive a receipt by the time the transaction processes into the receiver's account.  The server and each asset account are able to agree on balances during this process.
 
 
-Here is a current list of function commands, from the code.  Notice the comments:
+Here is a current list of functional commands, from the code.  You can search the client code and see how all of these different commands are implemented. Notice the comments:
 
 <pre>
 <code>
