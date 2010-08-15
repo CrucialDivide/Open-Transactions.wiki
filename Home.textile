@@ -1,5 +1,7 @@
 Welcome to the Open-Transactions wiki!
 
+[[TODO]]
+
 WHAT IS   “Open Transactions”  ?
 — It’s a solid, easy-to-use, CRYPTO and DIGITAL CASH LIBRARY.
 — Including a FULLY OPERATIONAL client and server (command line for now--that's where you come in)…
