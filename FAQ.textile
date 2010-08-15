@@ -170,32 +170,8 @@ will be used.
 
 LINUX?
 
-I don't run Linux at home, but it seems to me that you should be able
-to get it running very easily. My code is plain C++ and should work on
-any UNIX box. If you are able to get it running, please send me the
-information so I can post it for linux users.  Here's what I think it
-should take:
-
-1) Make sure you have OpenSSL 1.0.0a installed.
-
-2) Since this is linux, you can't use the XCode project. But you
-should still be able to compile all the C and C++ files inside the
-OTLib folder. Link them all up with libssl.a and libcrypto.a.  I don't
-know if linux supports dylibs but the easiest solution would be just
-to build it as a normal OTLib.a library file.
-
-3) testwallet (the client) and transaction (the server) both need the
-OTLib folder on their header path, so they can find the header files.
-Build them both as executables, and link them both with OTLib.a.  They
-may also need to be linked with libssl.a and libcrypto.a
-
-4) From here you should be able to run the software, even using the
-test certs that I generated for the distribution.
-
-I basically just used the C++ standard libraries and some C libraries,
-as well as OpenSSL, and some libraries that I included with my code.
-It SHOULD all work on Linux, but again please, give me your notes if
-you go through the process so I can post them for other people.
+GOOD NEWS: Open Transactions is now available for Linux! Make
+sure you download the latest version of the code.
 
 ----------------------------------------------------------------------------------------
 
