@@ -6,7 +6,7 @@ WHAT IS   “Open Transactions”  ?
 — It's object-oriented, and written in C++ using OpenSSL.
 — Interface-ready, with *high-level APIs in C++ and Java (JNI).*
 — Easy-to-use Makefiles now for *Mac OS X* and *LINUX*
-— Including: 
+— Featuring: 
 ................*UNTRACEABLE DIGITAL CASH* (real blinded tokens.)
 ................*SECURE NUMBERED ACCOUNTS* (an "account" is a public key.)
 ................*TRIPLE-SIGNED RECEIPTS*
