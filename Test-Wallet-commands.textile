@@ -26,8 +26,7 @@ issue        -- Issue new currency. The wallet will ask you for the currency con
 
 getcontract  -- Get server's copy of any currency contract by asset type ID.
 
-getmint      -- Get server's copy of public Mint file (contains public keys for 
-                    each asset type. Need this to make withdrawal requests.)
+getmint      -- Get server's copy of public Mint file (contains public keys for each asset type. Need this to make withdrawal requests.)
 
 a            -- create asset account. (Of any type, including any Basket Type.)
 
