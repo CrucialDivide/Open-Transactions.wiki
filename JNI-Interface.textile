@@ -1,4 +1,3 @@
-
 The *JNI interface is working and will be in the next release*. This is a *high level Java interface* to Open Transactions.
 
 For all those java coders out there who want to get started on a client, the java class is below. If any additional methods are needed, just let me know and I'll add them.
@@ -33,6 +32,8 @@ class OpenTransactionsJNI
 	// connect whenever it needs to just based off of that.
 	public native void connectServer(String SERVER_ID);
 	
+	public native void processSockets();
+
 	public native void checkServerID(String SERVER_ID, String USER_ID);
 	
 	public native void createUserAccount(String SERVER_ID, String USER_ID);
