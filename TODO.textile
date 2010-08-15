@@ -17,6 +17,7 @@ AFTER releasing the code publicly:
 --- Need to validate carefully whenever converting between string and long. This will require a good once-over.
 --- When uploading currency contracts, need to validate them in a separate process before importing to the main server. (Currently validating in-server.)
 --- When uploading currency contracts, need to generate the mint keys in a separate process. (Currently requires the server operator to run otCreateMint utility by hand, or the server would freeze while the keys were generating.)
+--- Need to add support for PGP private keys. Right now the software supports PGP *public* keys (like on contracts, etc), but the user must still have an OpenSSL key pair in order to have a private key so that he can create accounts.
 --- Denominations are currently hardcoded to:
 pMint->GenerateNewMint(ASSET_ID, m_nymServer, 1, 5, 10, 25, 100, 500, 1000, 2000, 10000, 100000);
                                                                               // penny, nickel, dime, quarter, $1, $5, $10, $20, $100, $1000
