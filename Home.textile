@@ -12,7 +12,7 @@ WHAT IS   “Open Transactions”  ?
 ................*TRIPLE-SIGNED RECEIPTS*
 ................*BASKET CURRENCIES*
 ................*SIGNED XML CONTRACTS*
-................*MANY DIGITAL INSTRUMENTS SUPPORTED* (transfers, cheques, cash, etc)
+................*MANY DIGITAL INSTRUMENTS SUPPORTED* (transfers, cheques, cash, vouchers...)
 
 
 IN DETAIL, THE SOFTWARE FEATURES:
