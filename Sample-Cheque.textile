@@ -1,6 +1,6 @@
 The inclusion of the transaction number onto the cheque was what made it possible to prevent double-spending of cheques (without having to use any other sort of "Cheque ID" or "spent cheque database".)
 
-I find cheques very interesting because you get a built-in receipt, and the money doesn't leave your account unless and until it is actually deposited or cashed.  If the recipient never cashes your cheque, and it expires, then the money stays in your account.  Whereas with cash, you have to remove it from your account before you can send it anywhere. And though it's untraceable, the money is also lost to the bank if the recipient never deposits it. But with a cheque, you would keep that money...
+I find cheques very interesting because you get a built-in receipt, and the money doesn't leave your account unless and until it is actually deposited or cashed.  If the recipient never cashes your cheque, and it expires, then the money stays in your account.  Whereas with cash, you have to remove it from your account before you can send it anywhere. And though it's untraceable, the money is also lost if the recipient never deposits it. (Expired cash tokens revert to the server--the user is anonymous!) But with a cheque, you would keep that money...
 
 All of the financial instruments have different properties... I invite you to check out the chart on the [[Instruments]] page and see for yourself.
 
