@@ -1,0 +1,47 @@
+BASIC DATA TYPES
+OTData
+OTIdentifier
+OTString
+OTStringXML
+
+USER / PSEUDONYM 
+OTPseudonym
+
+CONTRACTS
+OTContract
+OTServerContract
+OTAssetContract
+
+DIGITAL CASH
+OTMint
+OTToken
+OTPurse
+(Include Lucre classes here: Coin, Bank, PublicBank, etc)
+
+NUMBERED ACCOUNTS / SIGNED RECEIPTS
+OTTransactionType
+OTLedger
+OTTransaction
+OTItem
+OTAccount
+OTBasket
+
+CRYPTO UTILITY CLASSES
+OTEnvelope
+OTAsymmetricKey
+OTSignature
+OTASCIIArmor
+
+CLIENT
+OTClient
+OTServerConnection
+OTWallet
+
+SERVER
+OTServer
+OTClientConnection
+
+FOR THE PROTOCOL
+OTMessage
+OTMessageBuffer
+OTPayload
