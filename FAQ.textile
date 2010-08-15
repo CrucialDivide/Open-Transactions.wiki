@@ -4,7 +4,7 @@ UNTRACEABLE DIGITAL CASH? ... FOR REAL?
 
 Yes, Open Transactions provides a full and working implementation of Chaumian 
 blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in
-his __Lucre__ project.  You can read more about it here:  http://anoncvs.aldigital.co.uk/lucre/
+his __Lucre__ project.  You can read more about it here:  "The Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
 
 When the client withdraws cash, he constructs blinded prototokens and sends
 them to the server. The server signs the prototokens, removes the withdrawal amount
@@ -12,8 +12,8 @@ from the asset account, and thens them back to the client, who then unblinds the
 tokens, and they are now ready to spend.
 
 Later, when the token is spent, the payee deposits it into his own account at the
-server. When he does, the server sees the Token ID for the *first time*; it has no
-way of tracing it back to the withdrawal. The server then stores the token ID into a
+server. When he does, the server sees the Token ID for the *first time; it has no
+way of tracing it back to the withdrawal.* The server then stores the token ID into a
 spent token database, in order to prevent double-spending of the token.
 
 ----------------------------------------------------------------------------------------
@@ -190,4 +190,26 @@ also written in C++ (and Java.)
 So Lucre itself would also need to be converted, whether by hand or using a tool.
 
 ----------------------------------------------------------------------------------------
+
+WHAT ABOUT CHAUM'S CUT-AND-CHOOSE PROTOCOL?
+
+The OTToken class was originally designed for cut-and-choose, because
+I mistakenly thought it would be necessary with Lucre. You can read more
+about that "here.":http://wiki.github.com/FellowTraveler/Open-Transactions/lucre-and-denominations
+
+Basically, Open Transactions does not need cut-and-choose in order to still
+have effective blinding and thus, still be untraceable. However, the library DOES
+support cut-and-choose, since it was originally designed under the assumption
+that it would be necessary.
+
+----------------------------------------------------------------------------------------
+
+WHAT ABOUT BRANDS' PROTOCOL?  WHAT ABOUT XYZ PROTOCOL?
+
+I would like to incorporate as many different digital cash protocols as possible
+into this software.  If you have some good code in C or C++, I would love to
+check it out.  I would like to see the community eventually add whatever new
+protocols they wish to the software over time, so that it supports all the top
+algorithms and protocols.
+ 
 
