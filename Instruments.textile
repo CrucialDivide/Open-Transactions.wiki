@@ -17,6 +17,7 @@ CHARACTERISTICS OF INSTRUMENT:
 Can have a specific recipient:		NO		YES		YES	YES
 Must have a specific recipient:		NO		YES		NO	NO
 Can have a blank recipient:		YES		NO		YES	YES
+Must have a blank recipient:		YES		NO		NO	NO
 Can be cancelled by sender:		NO		YES^		YES^	YES^
 
 Creating instrument removes funds:	YES		YES		NO	YES
