@@ -4,8 +4,7 @@ BEFORE releasing the code publicly:
 --- Need to write some docs for people, including credits.
 --- Need to clean up the projects all nice. (Library, Client, Server.)
 --- Need to research license crap and go and add consistent headers to all the source files.
-
-----------------------------------------------------------
+---
 
 AFTER releasing the code publicly:
 
@@ -13,6 +12,7 @@ AFTER releasing the code publicly:
 
 --- Need to add Fees (for issuers and server operators). They will just be another transaction item type. 
 (User must agree to all items in a transaction if the user wishes to process the transaction. Fees will be added as additional items on the transaction types that are already functional.)
+
 --- Need security audit done. Need to make sure buffer overflows are all cleaned up and hopefully get some hackers to blitz away at it.
 --- Need to validate carefully whenever converting between string and long. This will require a good once-over.
 
@@ -35,6 +35,7 @@ DATABASE
 SPENT TOKENS
 --- Spent token database. I guess I'll throw these into a folder, too, based on hash of the token. Long term will be wherever the above Database questions are resolved.
 --- Need to implement TOKEN EXPIRATION DATES so the spent token database never needs to get too large or be stored for too long. Wallets will handle automatically exchanging tokens as they approach expiration date.
+--- Upon continued thought, I also want to add versioning to the transaction numbers, so the server operator has the option to expire transaction numbers after a period of time.  This gives us the same ability that we have with tokens, that we don't have to store this giant, eternal database that keeps growing forever.  Instead we just expire them after 6 months (tokens) or go to the next version (transaction #s) and then we can simply erase all the old ones! Wallet software will handle the rest.
 
 INTEGRATION
 --- Need to find other projects that could benefit from integration. 
