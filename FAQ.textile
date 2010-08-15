@@ -1,4 +1,3 @@
-
 UNTRACEABLE DIGITAL CASH? ... FOR REAL?
 
 > Is this the *real* stuff? With blinded tokens? As in, invented by David Chaum?
@@ -29,10 +28,10 @@ I think open web standards are a load of horse shit.
 
 Just kidding.
 
-Good news: in fact, the Open Transactions library is entirely agnostic
-to the transport layer! Although Open Transactions uses XML internally
-for all of its files and messages, notice that there is NO TRANSPORT
-CODE inside the library itself.
+Good news: 
+In fact, the *Open Transactions library is entirely agnostic to the transport layer!*
+Although Open Transactions uses XML internally for all of its files and messages,
+notice that there is NO TRANSPORT CODE inside the library itself.
 
 The transport code is limited to the Open Transactions server and test client.
 
