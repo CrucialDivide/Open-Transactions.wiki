@@ -44,8 +44,16 @@ w            -- Withdraw cash. The wallet will ask for Account ID and amount. It
 
 Note on token format: the individual notes are stored with the internal Lucre data *encrypted* to the user's Nym.  So even if the tokens were stolen in plaintext, they still could not be used--because the internal Lucre data member is still encrypted. As long as you keep backups of your financial data, they cannot be lost, nor can they be stolen simply by the files becoming compromised.  
 
+
+v            -- Withdraw voucher. This is the same as a cashier's cheque. The server removes funds from your account, then issues you a cheque drawn on one of the server's accounts.
+
+
+q            -- Deposit cheque. (The wallet will ask for the Account ID and the plaintext cheque.) This works for normal cheques as well as vouchers.
+
+
 d            -- Deposit cash.  (The wallet will ask for Account ID and Cash Note.)
 When making a deposit, the test client automatically re-encrypts the Lucre data (internal to the token) to the SERVER's nym, so that the server will be able to process the tokens.  Similarly, if you wanted to give some tokens to a friend, using a nice GUI, you would simply drag the gold over to his name, and then your wallet would re-encrypt the internal Lucre Data of each token to his public key, and then send the tokens to him. Future options include exporting to a passphrase.
+
 
 p            -- Deposit a purse full of cash. (The wallet will ask for Account ID and Purse.)
 
