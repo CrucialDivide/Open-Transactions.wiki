@@ -1,0 +1,39 @@
+The inclusion of the transaction number onto the cheque was what made it possible to prevent double-spending of cheques (without having to use any other sort of cheque ID or "spent cheque" database.)
+
+I find cheques very interesting because you get a built-in receipt, and the money doesn't leave your account unless and until it is actually deposited or cashed.  If the recipient never cashes your cheque, and it expires, then the money stays in your account.  Whereas with cash, you have to remove it from your account before you can send it anywhere. And though it's untraceable, the money is also lost to the bank if the recipient never deposits it. But with a cheque, you would keep that money...
+
+All of the financial instruments have different properties... I invite you to check out the chart on the [[Instruments]] page and see for yourself.
+
+<pre>
+<code>
+-----BEGIN SIGNED CHEQUE-----
+Hash: SAMY
+
+<?xml version="1.0"?>
+
+<cheque
+ version="1.0"
+ amount="72"
+ assetTypeID="34cc11f86dd8d0956d35f60f5976cdc4ac68428f93b0aec143e09b64cec6c9d7bcdafc425411454a2a48550c8ecc69fa4282bad0e6e5aaad90bce91080cb89b2"
+ transactionNum="343"
+ serverID="0bb39523d6b54381c5477aeae808cb51dfbada7bd256e3a0298273a59772f5ad93cd5dee4e6061283dcffd1447719d96fd00b81b8945d01430fdfe68d8adb51f"
+ senderAcctID="62fa3b20e91982b150309b7f866ba27bd047c3fdb164790f5373a2086c3fecea515dada6d467069a665ab9b9370fdca1e2265dfafcaff791235aaf155c8d04eb"
+ senderUserID="5bce5c3e8c18d05a36fb31845830fba3b45542ac1010739037a00714205fc99bd716a3ee94f3c5ff66a8b0fa6d887af962ef3df31e3e353c0263d68b09897726"
+ hasRecipient="true"
+ recipientUserID="5bce5c3e8c18d05a36fb31845830fba3b45542ac1010739037a00714205fc99bd716a3ee94f3c5ff66a8b0fa6d887af962ef3df31e3e353c0263d68b09897726"
+ validFrom="1281783321"
+ validTo="1281783921" >
+
+<memo>
+eJzzSC1KVShPVUjPV0hMT8zMU2QAADncBbg=
+</memo>
+
+</cheque>
+-----BEGIN CHEQUE SIGNATURE-----
+DYPJjCc9LIpz/9B8aBPDrVsJBtvjt+737rWiMDDVYAhcnvb+PAuI4K3sM49W/WYJ
+DKVKA9bawxd4w7KWlmibYM5X8nYr40s+H+6dyvD5C1mXAg1jjlm+XWl/JtvVxP2w
+/DCmXPXgukYppTSkgHIrYn7E/Ong3nh62fGDwU+Aqfw=
+-----END CHEQUE SIGNATURE-----
+
+</code>
+</pre>
