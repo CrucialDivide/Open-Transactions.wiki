@@ -16,13 +16,13 @@ WHAT IS   “Open Transactions”  ?
 
 IN DETAIL, THE SOFTWARE FEATURES:
 
-— UNTRACEABLE DIGITAL CASH: Fully implemented! Cash withdrawals of any asset type, using Lucre. (Ben Laurie’s implementation of Wagner’s variant on Chaumian blinding.) *Once cash is withdrawn, the server has no way of tracking it or linking it back to its next deposit.*
+— UNTRACEABLE DIGITAL CASH: Fully implemented! Cash withdrawals of any asset type, using "Lucre.":http://anoncvs.aldigital.co.uk/lucre/ (Ben Laurie’s implementation of Wagner’s variant on Chaumian blinding.) *Once cash is withdrawn, the server has no way of tracking it or linking it back to its next deposit.*
 
 REPEAT: *Digital Bearer Certificates*--with denominations, mints, expiring tokens, spent token database, the works, fully-operational and ready to integrate with your mixnets, your digital gold currency (or silver), your anonymous network nodes, your bittorrent clients, your remailers, your secure voip apps, your nym servers, your snazzy, new, file-sharing client, and your censorship-resistant, distributed data store. This is what you have been waiting for! *Real, open-source, digital cash.*
 
 As well as...
 
-— ANONYMOUS, NUMBERED ACCOUNTS, secured by public key cryptography. *Your PGP key is your account, and the hash of it is your User ID.* Each user can create an unlimited number of asset accounts, of any type, each with its own randomly-generated ID. No other information is stored. As long as you connect over Tor and take other similar precautions, there’s no way to connect any of those accounts to you. You can also create as many User IDs as you wish, with your wallet software managing all your Pseudonyms and Asset Accounts across multiple transaction servers and multiple asset types.  *See DMT by Orlin Grabbe for an example of this concept.*
+— ANONYMOUS, NUMBERED ACCOUNTS, secured by public key cryptography. *Your PGP key is your account, and the hash of it is your User ID.* Each user can create an unlimited number of asset accounts, of any type, each with its own randomly-generated ID. No other information is stored. As long as you connect over Tor and take other similar precautions, there’s no way to connect any of those accounts to you. You can also create as many User IDs as you wish, with your wallet software managing all your Pseudonyms and Asset Accounts across multiple transaction servers and multiple asset types.  *See "PKTP":http://pktp.co.cc/ and "DMT":http://orlingrabbe.com/view/digital_cash/ for examples of this concept.*
 
 — It's like *PGP FOR MONEY*. The idea is to build this so that it supports many cash algorithms, not just Lucre. I’d like to add Chaum’s version, Brands’ version, etc. So that, just like PGP, the software should support as many of the top algorithms as possible, and make it easy to swap them out when necessary.
 
@@ -31,7 +31,7 @@ As well as...
 — ANYONE AN ISSUER. Any user can design and issue his own currency: Simply upload the currency contract to any server. Anyone else with a copy of that contract can open an asset account in the new currency type. The currency contract is just an XML file with your digital signature on it. Hashing that file produces the currency ID, which is therefore unique and consistent across all servers. It’s impossible to change any details of the contract, including the URL, the signature, or the public key, without entirely changing the contract’s ID. *To those in the know, this means that Open Transactions supports the 'Ricardian Contract'.*
 
 — BASKET CURRENCIES. *Open Transactions can distribute a single currency across MULTIPLE ISSUERS.* How is this possible? Users can define “basket” currencies, which the server treats the same as any other currency, but which, behind the scenes, are each simply a list of 5, 10, or 100 OTHER currency contracts. The issuance is delegated to a basket of other currencies. Users can easily define baskets, open accounts based on basket types, and exchange in and out of these basket currencies using the client software. 
-Baskets are an important example of the distribution of risk that I believe is necessary to make digital cash unstoppable online.
+*Baskets are an important example of the distribution of risk that I believe is necessary to make digital cash unstoppable online.*
 
 — DISTRIBUTION OF RISK ACROSS MULTIPLE TRANSACTION SERVERS, IN MULTIPLE JURISDICTIONS. The wallet software can store an entire list of transaction servers. Every new server contract that you import to the wallet puts a new server on the list. There will be many such servers, run by multiple entities and run in multiple jurisdictions. Many will run openly and with full access to their local court system. Others will run on anonymous networks. Users will be able to individually choose a server for a certain transaction — or even distribute their assets transparently across a list of different servers.
 
