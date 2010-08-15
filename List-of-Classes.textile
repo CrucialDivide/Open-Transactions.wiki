@@ -1,5 +1,5 @@
 API:  OpenTransactions.cpp  (C++)
-         OpenTransactionsJNI.java (Java / JNI interface)
+API:  OpenTransactionsJNI.java (Java / JNI interface)
 
 BASIC DATA TYPES
 OTData
