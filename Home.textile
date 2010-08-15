@@ -1,25 +1,23 @@
-
 WHAT IS   “Open Transactions”  ?
 
 — It’s a solid, easy-to-use, CRYPTO and DIGITAL CASH LIBRARY.
-— Including a FULLY OPERATIONAL client and server (command line for now--that's where you come in)…
+— Including an operational CLIENT and SERVER...
 — It’s OPEN SOURCE, and encapsulates a COMPLETE PROTOCOL FOR TRANSACTIONS.
-— It’s object-oriented, and written in C++ on Mac/UNIX using OpenSSL.
+— It's object-oriented, and written in C++ using OpenSSL.
+— *Mac OS X (Snow Leopard)* as well as Ubuntu *Linux 2.6*
 — Including: 
-....................SECURE NUMBERED ACCOUNTS
-....................UNTRACEABLE DIGITAL CASH  
-....................TRIPLE-SIGNED RECEIPTS
-....................BASKET CURRENCIES
-....................SIGNED XML CONTRACTS, and more…
-
-
+................UNTRACEABLE DIGITAL CASH (blinded tokens)
+................SECURE NUMBERED ACCOUNTS
+................TRIPLE-SIGNED RECEIPTS
+................BASKET CURRENCIES
+................SIGNED XML CONTRACTS, and more…
 
 
 IN DETAIL, THE SOFTWARE FEATURES:
 
-— ANONYMOUS, NUMBERED ACCOUNTS, secured by public key cryptography. Your PGP key is your key, and the hash of it is your User ID. Each user can create an unlimited number of asset accounts, of any type, each with its own randomly-generated ID. No other information is stored. As long as you connect over Tor and take other similar precautions, there’s no way to connect any of those accounts to you. You can also create as many User IDs as you wish, with your wallet software managing all your Pseudonyms and Asset Accounts across multiple transaction servers and multiple asset types.
-
 — UNTRACEABLE DIGITAL CASH: Fully implemented! Cash withdrawals of any asset type, using Lucre. (Ben Laurie’s implementation of Wagner’s variant on Chaumian blinding.) Once cash is withdrawn, the server has no way of tracking it or linking it back to its next deposit. I’ve got Lucre wrapped up in C++ classes and XML contracts and all the rest of the protocol, and it’s fully functional with denominations and everything.
+
+— ANONYMOUS, NUMBERED ACCOUNTS, secured by public key cryptography. Your PGP key is your key, and the hash of it is your User ID. Each user can create an unlimited number of asset accounts, of any type, each with its own randomly-generated ID. No other information is stored. As long as you connect over Tor and take other similar precautions, there’s no way to connect any of those accounts to you. You can also create as many User IDs as you wish, with your wallet software managing all your Pseudonyms and Asset Accounts across multiple transaction servers and multiple asset types.
 
 — PGP FOR MONEY. The idea is to build this so that it supports many cash algorithms, not just Lucre. I’d like to add Chaum’s version, Brands’ version, etc. So that, just like PGP, the software should support as many of the top algorithms as possible, and make it easy to swap them out when necessary.
 
