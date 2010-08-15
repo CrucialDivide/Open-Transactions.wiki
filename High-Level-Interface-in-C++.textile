@@ -2,7 +2,6 @@ There is also a *high-level interface in C++* coming in the next release.
 
 This will continue to grow, and I will be very responsive to developer needs on this interface.
 
-Here it is:
 <pre>
 <code>
 class OpenTransactions
