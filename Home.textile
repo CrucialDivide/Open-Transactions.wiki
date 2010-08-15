@@ -1,6 +1,6 @@
 Welcome to the Open-Transactions wiki!
 
-[[TODO --- list of the most pressing outstanding issues.]]
+[[TODO]]
 
 WHAT IS   “Open Transactions”  ?
 — It’s a solid, easy-to-use, CRYPTO and DIGITAL CASH LIBRARY.
