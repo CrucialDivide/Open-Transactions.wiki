@@ -57,6 +57,9 @@ When making a deposit, the test client automatically re-encrypts the Lucre data 
 
 p            -- Deposit a purse full of cash. (The wallet will ask for Account ID and Purse.)
 
+cheque  -- Write a cheque.
+
+
 basket       -- Create basket currency. The wallet will ask for the number of asset types in the basket, then the *minimum transfer amount* for the basket itself, then it will ask for each asset type ID followed by the minimum transfer amount for that asset type. For example: I might create a new basket currency called the Rand, defined as, 10 Rand = [$50, 2 gold g, and 10 silver oz]. Those numbers would serve as the *minimum transfer amount* for each asset type, with all transfers being a multiple of those numbers.  
 
 Normally when you issue a currency, you are given an issuer account by the server. This account is allowed to go negative, and you can transfer to whoever you wish based on the terms of your currency contract. And with a basket currency, an issuer account is also created. But instead of handing control of that issuer account over to the user, the server manages it internally. Each basket account has its own internal asset accounts to store the reserves for the basket. Whenever users exchange in or out of a basket, the various assets are moved in or out of those internal asset accounts. After this point, an asset account storing a basket currency is no different than any other asset account, as far as the server is concerned.  It's just another asset type ID.  Due to this, baskets also support infinite nesting yet with no additional system resource usage.
