@@ -94,10 +94,11 @@ concept). I will only be storing the TokenID into the database when it
 is deposited (by the payee) -- I wasn't planning to store the UserID as well.
 
 However, it seems that the server operator certainly COULD store the
-UserID, if he so chose. So that if the token is deposited again, you
-have the UserID (public key) of the new depositor, then when you look
-up the token in the database, you also have the UserID of the new
-depositor.
+UserID, if he so chose. So that if the token is deposited __again__, you
+now have the UserID (public key) of the new depositor, then when you
+look up the token in the database, you also have the UserID of the original
+depositor... (But what you do NOT have is the ID of the original spender
+who performed the original withdrawal.)
 
 So yes, I suppose the Chaum capability is there in that fashion.  But
 the problem is, there's no way to determine WHICH is the fraudster (in
