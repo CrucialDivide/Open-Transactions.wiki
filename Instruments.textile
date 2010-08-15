@@ -20,7 +20,7 @@ Can have a blank recipient:		YES		NO		YES	YES
 Can be cancelled by sender:		NO		YES^		YES^	YES^
 
 Creating instrument removes funds:	YES		YES		NO	YES
-Accepting instrument removes funds:	NO		NO		YES	NO
+Payer has "benefit of float":		NO		NO		YES	NO
 
 Instrument might bounce:		NO		NO		YES	NO
 Instrument might be already spent:	YES		NO		YES	YES			
