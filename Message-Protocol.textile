@@ -1,4 +1,6 @@
-Note: The Open Transactions library itself is entirely agnostic to the transport layer. OT uses the OTMessage class, which is XML-based, for all internal transactions and other messages. All classes in OT serialize to a string. So it would be easy to use the library with any transport layer that you wish. 
+Note: *The Open Transactions library itself is entirely agnostic to the transport layer.* OT uses the OTMessage class, which is XML-based, for all internal transactions and other messages. All classes in OT serialize to a string. So it would be easy to use the library with any transport layer that you wish. 
+
+Currently these OTMessages are passed back and forth over SSL.  (Since https operates over SSL, the OT transport layer is comparable to https or any other SSL connection when viewed from the outside.)
 
 --------------------------------------------------------------------------------
 
@@ -23,7 +25,9 @@ N final checksum
 ---------------------------------------------------------------------------------
 
 
-The payload contains an OTEnvelope, encrypted to the receiver. Inside is an OTMessage, which is a signed XML contract that transports all the Open Transactions messages. 
+*The payload contains an OTEnvelope, encrypted to the receiver. Inside is an OTMessage, which is a signed XML contract that transports all the Open Transactions messages.*
+
+No matter which transport layer is used, the protocol is very simple: Every client request is a signed OTMessage, and every server reply is a signed OTMessage.  Currently the library handles the connections as well as the interpretation of the messages.
 
 The message  might be a transaction request, or an information request, (or response) or any other such message. They are all just signed XML files. All of the ACTUAL protocol occurs inside these XML messages, which are in OTLib/OTMessage.cpp.  More importantly than the message code, however, is to look at the client and see how those messages are assembled in order to fulfill the client's wishes, and then look and see how those messages are interpreted and processed by the server when they are received.
 
