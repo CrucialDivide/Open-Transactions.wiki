@@ -4,7 +4,7 @@ WHAT IS   “Open Transactions”  ?
 — Including an *operational CLIENT and SERVER*...
 — It’s OPEN SOURCE, and encapsulates a COMPLETE PROTOCOL for *transactions*.
 — It's object-oriented, and written in C++ using OpenSSL.
-— *Mac OS X* and *Linux 2.6*
+— *Mac OS X* and *Linux*
 — Including: 
 ................*UNTRACEABLE DIGITAL CASH* (real blinded tokens.)
 ................*SECURE NUMBERED ACCOUNTS* (an "account" is a public key.)
