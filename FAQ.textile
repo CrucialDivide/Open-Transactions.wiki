@@ -12,8 +12,8 @@ from the asset account, and thens them back to the client, who then unblinds the
 tokens, and they are now ready to spend.
 
 Later, when the token is spent, the payee deposits it into his own account at the
-server. (When he does, the server sees the Token ID for the *first time*; it has no
-way of tracing it back to the withdrawal.) The server then stores the token ID into a
+server. When he does, the server sees the Token ID for the *first time*; it has no
+way of tracing it back to the withdrawal. The server then stores the token ID into a
 spent token database, in order to prevent double-spending of the token.
 
 ----------------------------------------------------------------------------------------
