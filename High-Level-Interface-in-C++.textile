@@ -30,9 +30,9 @@ public:
 			OTIdentifier & USER_ID);
 	
 	
-	void issueAssetType(OTIdentifier	&	SERVER_ID,
-			OTIdentifier&	USER_ID,
-			OTString	&THE_CONTRACT);
+	void issueAssetType(OTIdentifier & SERVER_ID,
+			OTIdentifier	& USER_ID,
+			OTString	& THE_CONTRACT);
 	
 	void getContract(OTIdentifier & SERVER_ID,
 			OTIdentifier & USER_ID,
@@ -68,9 +68,9 @@ public:
 					OTString	& AMOUNT);
 	
 	void notarizeDeposit(OTIdentifier	& SERVER_ID,
-						 OTIdentifier	& USER_ID,
-						 OTIdentifier	& ACCT_ID,
-						 OTString		& THE_PURSE);
+					OTIdentifier	& USER_ID,
+					OTIdentifier	& ACCT_ID,
+					OTString	& THE_PURSE);
 	
 	void notarizeTransfer(OTIdentifier	& SERVER_ID,
 						  OTIdentifier	& USER_ID,
