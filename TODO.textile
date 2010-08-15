@@ -31,9 +31,9 @@ NEED GUI CLIENTS: (This is where you come in!)
 
 ---
 SPENT TOKENS
---- Spent token database. I guess I'll throw these into a folder, too, based on hash of the token. Long term will be wherever the above Database questions are resolved.
---- Need to implement TOKEN EXPIRATION DATES so the spent token database never needs to get too large or be stored for too long. Wallets will handle automatically exchanging tokens as they approach expiration date.
---- Upon continued thought, I also want to add versioning to the transaction numbers, so the server operator has the option to expire transaction numbers after a period of time.  This gives us the same ability that we have with tokens, that we don't have to store this giant, eternal database that keeps growing forever.  Instead we just expire them after 6 months (tokens) or go to the next version (transaction #s) and then we can simply erase all the old ones! Wallet software will handle the rest.
+--- DONE! (Version .2) Spent token database. I guess I'll throw these into a folder, too, based on hash of the token. Long term will be wherever the above Database questions are resolved.
+--- DONE! (Version .2) Need to implement TOKEN EXPIRATION DATES so the spent token database never needs to get too large or be stored for too long. Wallets will handle automatically exchanging tokens as they approach expiration date.
+--- DONE: (Mint Series and expiration..) Finished and in Release 0.2: Add versioning to the transaction numbers, so the server operator has the option to expire transaction numbers after a period of time.  This gives us the same ability that we have with tokens, that we don't have to store this giant, eternal database that keeps growing forever.  Instead we just expire them after 6 months (tokens) or go to the next version (transaction #s) and then we can simply erase all the old ones! Wallet software will handle the rest.
 
 ---
 INTEGRATION
