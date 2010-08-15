@@ -8,7 +8,7 @@ his __Lucre__ project.  You can read more about it here:  "The Lucre Project":ht
 
 When the client withdraws cash, he constructs blinded prototokens and sends
 them to the server. The server signs the prototokens, removes the withdrawal amount
-from the asset account, and thens them back to the client, who then unblinds the
+from the asset account, and then sends them back to the client, who then unblinds the
 tokens, and they are now ready to spend.
 
 Later, when the token is spent, the payee deposits it into his own account at the
