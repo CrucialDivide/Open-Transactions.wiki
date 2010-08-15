@@ -37,3 +37,43 @@ DKVKA9bawxd4w7KWlmibYM5X8nYr40s+H+6dyvD5C1mXAg1jjlm+XWl/JtvVxP2w
 
 </code>
 </pre>
+
+
+
+A voucher is a cheque, but it's drawn on an account that is operated by the server. It's the same as a cashier's cheque. You withdraw funds from your account, but instead of giving you cash, the money is transferred to a server account, and then you are issued a cheque drawn against it.
+
+Vouchers have slightly different properties than cheques -- they are more trusted, because they never bounce. Often, if you bounce a cheque, a creditor will demand a cashier's cheque to settle the payment. Also, a voucher allows you to "pay by cheque" while at the same time, pulling the money out of your account immediately into a trusted form (like cash) but with the receipt properties of a cheque. See the chart on the [[Instruments]] page for more details.
+
+<pre>
+<code>
+-----BEGIN SIGNED VOUCHER-----
+Hash: SAMY
+
+<?xml version="1.0"?>
+
+<cheque
+ version="1.0"
+ amount="73"
+ assetTypeID="d7a11ee80460a10b91a4ad49069a7fc2a34c349433ffbd33dad7e31ba8b170d482c524a911c1569ccde5a11e680c2c6b00053d5fc718b7a884057352f56060b9"
+ transactionNum="417"
+ serverID="0bb39523d6b54381c5477aeae808cb51dfbada7bd256e3a0298273a59772f5ad93cd5dee4e6061283dcffd1447719d96fd00b81b8945d01430fdfe68d8adb51f"
+ senderAcctID="203e4eed2f26fafb3c6c4cdd0bd78d42dd8a1a8bd5a37913aabb99a2d8ce8cad36a806280e7d3164995e6315cedcc2b20df15d5651a25d726448cdeb9578e5fd"
+ senderUserID="c8d51447808b8c5bcb63e27e707383ba81449dfd518f492096dbdb46ff60a89148cca60ea4093c7acacd4019a21aa054b96fd4f252c535a717edf91ae816868c"
+ hasRecipient="false"
+ recipientUserID=""
+ validFrom="1281868590"
+ validTo="1297420590" >
+
+<memo>
+eJwLzyzJSClKLFcIyy9NzkgtslJQ4HIqrczMS1dIVCiDiOkoFGfkl+akKJTnF2Ur
+MgAA18ERtQ==
+</memo>
+
+</cheque>
+-----BEGIN VOUCHER SIGNATURE-----
+HNufQ742X0pMwu5rQwtHQVXeQ0rJ9fu2ZirZ0rdTy9RXhSTWQY4YNR6F8YWScIfZ
+/dv+mW8LNg5eUCBmSiDEN0jLLImEnVY2wpVtqAxMGGbXxHxU9yI7RbsvSBxQHKTd
+tok7Sqn2syMlnAufszo+ScRXuvPWC8K51KgPxXTvBJI=
+-----END VOUCHER SIGNATURE-----
+</code>
+</pre>
