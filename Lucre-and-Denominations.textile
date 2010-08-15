@@ -6,7 +6,7 @@ This is what I was expecting, so I actually designed the classes to support this
 
 This is where things broke down. I was originally going to code this so I could set the token up with ANY face amount, and then add denominations later for extra anonymity. But I realized there was no way to put the AMOUNT of the coin inside the signed portion. Only the Lucre data itself, of any digital cash note, is blinded, signed, unblinded, and verified. But face value of the note is not stored in the Lucre data itself. There was no way to put an amount inside the Lucre data.  So there was no way to blind the amount.
 
-THEREFORE, I WAS FORCED to wrack my brains and google old archives, and eventually code DENOMINATIONS.
+THEREFORE, I WAS FORCED to wrack my brains and google old archives, and eventually came to denominations as the solution.
 
 For any digital asset type, (that is, for any currency contract that is uploaded to the server by a user who is creating an issuer account or any basket currency), the server creates MULTIPLE keys--one for each denomination. If I upload a currency contract for Chuck-E-Cheese game tokens, a new asset type ID is created (as well as a new issuer contract, if I am the signer on the contract). At the same time, a new and corresponding MINT is also created, with a different public/private minting key pair FOR EACH DENOMINATION.
 
