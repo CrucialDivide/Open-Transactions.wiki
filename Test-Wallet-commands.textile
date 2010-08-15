@@ -17,9 +17,8 @@ r            -- Register a new user account (with first Nym in wallet.)
 
 u            -- Sends a checkUser command (retrieves public key based on userID)
 
-g            -- Ask the server to send me the current request number.
-                If you get errors that the request number is wrong, use this and
-                then try again.
+g            -- Ask the server to send me the current request number for this user.
+                If you ever get errors that the request number is wrong, use this command and then try again.
 
 issue        -- Issue new currency. The wallet will ask you for the currency contract and then create an issuer account. The public key in the currency contract must be the same as the Nym's public key, and the signature on the contract must verify with that same key.
 (I already uploaded the silver contract, which is why you see it in your wallet as though you are the issuer of that currency -- because you are.)
