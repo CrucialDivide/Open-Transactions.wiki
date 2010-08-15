@@ -20,17 +20,17 @@ You can see the full progression of the blinding code if you look here:
 
 
 
-WITHDRAW (CREATE) PROTOTOKENS
-1) OTClient.cpp: else if (OTClient::notarizeWithdrawal ==
+1) WITHDRAW (CREATE) PROTOTOKENS
+OTClient.cpp: else if (OTClient::notarizeWithdrawal ==
 requestedCommand) // NOTARIZE WITHDRAWAL
 
-SIGN PROTOTOKENS
-2) OTServer.cpp:  void OTServer::NotarizeWithdrawal(OTPseudonym &
+2) SIGN PROTOTOKENS
+OTServer.cpp:  void OTServer::NotarizeWithdrawal(OTPseudonym &
 theNym, OTAccount & theAccount, OTTransaction & tranIn, OTTransaction
 & tranOut)
 
-UNBLIND TOKENS
-3) OTClient.cpp:  void
+3) UNBLIND TOKENS
+OTClient.cpp:  void
 OTClient::ProcessWithdrawalResponse(OTTransaction & theTransaction,
 OTServerConnection & theConnection, OTMessage & theReply)
 
@@ -47,12 +47,12 @@ to fix an approaching expiration date. Below this point, that payee is
 now the client, since he now has the tokens...]
 
 
-DEPOSIT TOKENS (IN PURSE)
-4) OTClient.cpp: else if (OTClient::notarizePurse == requestedCommand)
+4) DEPOSIT TOKENS (IN PURSE)
+OTClient.cpp: else if (OTClient::notarizePurse == requestedCommand)
 // NOTARIZE PURSE (deposit)
 
-VERIFY TOKENS
-5) OTServer.cpp:  void OTServer::NotarizeDeposit(OTPseudonym & theNym,
+5) VERIFY TOKENS
+OTServer.cpp:  void OTServer::NotarizeDeposit(OTPseudonym & theNym,
 OTAccount & theAccount, OTTransaction & tranIn, OTTransaction &
 tranOut)
 
