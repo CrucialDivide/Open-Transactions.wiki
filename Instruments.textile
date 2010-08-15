@@ -46,5 +46,5 @@ Untraceable to ANYONE:			YES		NO		NO	NO
 </pre>
 
 ^ Assuming it is canceled *before* it’s accepted by the recipient. (Once a transfer is accepted, or a cheque is cashed, it cannot be canceled anymore.)
-^^ Unlike digital cash, (which is untraceable by anyone), digital vouchers *are not* untraceable by the bank but the information is hidden from the recipient, who instead sees the bank as the sender, just like a cashier’s check. (In the case of a voucher, the recipient could serve the bank with a subpoena to find out the sender’s identity. But with cash, he could not—that becomes impossible.)
+^^ Unlike digital cash, (which is untraceable by anyone), digital vouchers *are* traceable by the bank, *but* the information is hidden from the recipient, who instead sees the bank as the sender, just like a cashier’s check. (In the case of a voucher, the recipient could serve the bank with a subpoena to find out the sender’s identity. But with cash, he could not—that becomes impossible.)
 			
