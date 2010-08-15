@@ -1,9 +1,13 @@
-For all those java coders out there who want to get started on a client, I have started on a JNI interface.  So far I've added the functionality of the test client.  If you can start coding a client to this interface, I can make any changes you need to the JNI code on the C++ side.  It's very simple -- all you have to do is call the method and pass in the appropriate strings.
 
-So far:
+The *JNI interface is working and will be in the next release*. This is a *high level Java interface* to Open Transactions.
+
+For all those java coders out there who want to get started on a client, the java class is below. If any additional methods are needed, just let me know and I'll add them.
+
+It's very simple -- all you have to do is call the method, and pass in the appropriate strings. A trained monkey could do it!
+
 <pre>
-
-class OpenTransactionsJNI 
+<code>
+class OpenTransactionsJNI
 {     
 	// Step 1... Load the Open Transactions library
 	public static void InitOT()
@@ -92,12 +96,11 @@ class OpenTransactionsJNI
 	public native void getInbox(String SERVER_ID,
 					String USER_ID,
 					String ACCT_ID);
-	
+
 	public native void processInbox(String SERVER_ID,
 						String USER_ID,
 						String ACCT_ID,
 						String ACCT_LEDGER);
-	
 }
-
+</code>
 </pre>
