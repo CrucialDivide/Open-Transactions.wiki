@@ -10,7 +10,7 @@ Here's a little chart to show some of the differences between these instruments:
 
 <pre>
 <code>
-					Digital Cash	Acct Transfer	Cheques	Vouchers
+INSTRUMENT TYPE	================>	DIGITAL CASH	ACCT TRANSFER	CHEQUES	VOUCHERS
 Can have a specific recipient:		NO		YES		YES	YES
 Must have a specific recipient:		NO		YES		NO	NO
 Can have a blank recipient:		YES		NO		YES	YES
