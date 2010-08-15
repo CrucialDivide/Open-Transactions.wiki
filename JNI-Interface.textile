@@ -1,7 +1,7 @@
 For all those java coders out there who want to get started on a client, I have started on a JNI interface.  So far I've added the functionality of the test client.  If you can start coding a client to this interface, I can make any changes you need to the JNI code on the C++ side.  It's very simple -- all you have to do is call the method and pass in the appropriate strings.
 
 So far:
-<code>
+<pre>
 
 class OpenTransactionsJNI 
 {     
@@ -95,4 +95,4 @@ class OpenTransactionsJNI
                                                                         String ACCT_LEDGER
                                                                         );
 }
-</code>
+</pre>
