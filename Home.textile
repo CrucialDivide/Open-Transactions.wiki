@@ -48,4 +48,4 @@ Not only can the server process the currencies according to the issuer’s and o
 
 
 This product includes software developed by Ben Laurie for use in the Lucre project.
-This product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit.
+
