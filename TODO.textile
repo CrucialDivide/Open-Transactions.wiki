@@ -15,6 +15,12 @@ AFTER releasing the code publicly:
 
 --- Need security audit done. Need to make sure buffer overflows are all cleaned up and hopefully get some hackers to blitz away at it.
 --- Need to validate carefully whenever converting between string and long. This will require a good once-over.
+--- When uploading currency contracts, need to validate them in a separate process before importing to the main server. (Currently validating in-server.)
+--- When uploading currency contracts, need to generate the mint keys in a separate process. (Currently requires the server operator to run otCreateMint utility by hand, or the server would freeze while the keys were generating.)
+--- Denominations are currently hardcoded to:
+pMint->GenerateNewMint(ASSET_ID, m_nymServer, 1, 5, 10, 25, 100, 500, 1000, 2000, 10000, 100000);
+                                                                              // penny, nickel, dime, quarter, $1, $5, $10, $20, $100, $1000
+Need to make this configurable in the currency contract.
 
 ---
 NEED GUI CLIENTS: (This is where you come in!)
