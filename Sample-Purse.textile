@@ -1,3 +1,5 @@
+Notice there is no identifying information on the purse, or on the cash tokens. (See [[Sample Cash]] to see what these tokens look like when they are decrypted.)
+
 <pre>
 <code>
 -----BEGIN SIGNED PURSE-----
