@@ -41,7 +41,7 @@ Sending a payment creates a record:	NO		YES		NO	NO
 Accepting a payment creates a record:	YES		YES		YES	YES
 
 Untraceable to recipient:		YES		NO		NO	YES^^
-Also untraceable to bank:		YES		NO		NO	NO
+Untraceable to ANYONE:			YES		NO		NO	NO
 </code>
 </pre>
 
