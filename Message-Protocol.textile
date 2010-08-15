@@ -1,4 +1,8 @@
-Currently implemented as client/server over asynchronous SSL sockets.  Server can accept many connections, and server processes them in turn, WITHOUT threads. There is a main loop.
+Note: The Open Transactions library itself is entirely agnostic to the transport layer. OT uses the OTMessage class, which is XML-based, for all internal transactions and other messages. All classes in OT serialize to a string. So it would be easy to use the library with any transport layer that you wish. 
+
+--------------------------------------------------------------------------------
+
+The current server and test client are implemented over asynchronous SSL sockets.  Server can accept many connections, and server processes them in turn, WITHOUT threads. There is a main loop.
 
 When some data streams in over the SSL socket for any given connection, the code reads the first few bytes in order to get the header and thus the size of the payload.  This data will be stored, with new reads being appended over time, until the payload size has actually been read from the pipe.
 
