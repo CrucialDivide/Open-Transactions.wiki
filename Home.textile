@@ -1,8 +1,8 @@
 Welcome to the Open-Transactions wiki!
 
 WHAT IS   “Open Transactions”  ?
-— It’s OPEN SOURCE, and encapsulates a COMPLETE PROTOCOL FOR TRANSACTIONS.
 — It’s a solid, easy-to-use, CRYPTO and DIGITAL CASH LIBRARY.
+— It’s OPEN SOURCE, and encapsulates a COMPLETE PROTOCOL FOR TRANSACTIONS.
 — It’s object-oriented, and written in C++ on Mac/UNIX using OpenSSL.
 — Including a FULLY OPERATIONAL client and server (command line)…
 — Including: 
