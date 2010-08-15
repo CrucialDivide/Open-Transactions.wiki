@@ -10,10 +10,13 @@ WHAT IS   “Open Transactions”  ?
 — It’s object-oriented, and written in C++ on Mac/UNIX using OpenSSL.
 — Including: 
 ....................SECURE NUMBERED ACCOUNTS
-....................UNTRACEABLE DIGITAL CASH
+....................UNTRACEABLE DIGITAL CASH  
+(This product includes software developed by Ben Laurie for use in the Lucre project.)
 ....................TRIPLE-SIGNED RECEIPTS
 ....................BASKET CURRENCIES
 ....................SIGNED XML CONTRACTS, and more…
+
+
 
 
 N DETAIL, THE SOFTWARE FEATURES:
