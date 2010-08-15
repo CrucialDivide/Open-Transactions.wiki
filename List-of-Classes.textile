@@ -14,6 +14,7 @@ CONTRACTS / INSTRUMENTS
 OTContract
 OTServerContract
 OTAssetContract
+OTBasket
 OTInstrument
 OTCheque
 
@@ -29,7 +30,6 @@ OTLedger
 OTTransaction
 OTItem
 OTAccount
-OTBasket
 
 CRYPTO UTILITY CLASSES
 OTEnvelope
