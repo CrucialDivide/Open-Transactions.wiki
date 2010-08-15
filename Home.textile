@@ -6,7 +6,8 @@ Welcome to the Open-Transactions wiki!
 [[Sample Purse]]
 [[Sample Token]]
 [[SAMY Hash|The SAMY Hash]]
-[[TODO|TODO --- A list of the most pressing issues.]] 
+[[Test Wallet commands]]
+[[TODO]] 
 
 WHAT IS   “Open Transactions”  ?
 — It’s a solid, easy-to-use, CRYPTO and DIGITAL CASH LIBRARY.
