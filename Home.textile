@@ -40,7 +40,7 @@ Baskets are an important example of the distribution of risk that I believe is n
 
 — SEPARATION OF POWERS. The entities operating the servers are not actually issuing any currencies. Meanwhile the Issuers are not operating any transaction servers. Neither one of them is performing exchanges in or out of the normal banking system, since those services are handled by exchange providers in the various local jurisdictions (all separate entities.) This provides a lot more legal legitimacy and protection to all of the entities involved. Meanwhile all risk is distributed. The issuers distribute their risk across multiple storage companies, and the users distribute their risk across multiple issuers (using basket currencies) and across multiple transaction servers (via their wallet software.) 
 
-*The idea of separation of powers was highlighted to me by "Loom":http://loom.cc/ where there are many different issuers on a single server.* This led me to explore further along the idea of separating and distributing risk across multiple issuers, and multiple servers -- which is what led to the development of Open Transactions.
+*The idea of separation of powers was first highlighted to me by "Loom":http://loom.cc/ where there are many different issuers on a single server.* This led me to explore further along the idea of separating and distributing risk across multiple issuers, and multiple servers -- which is what led to the development of Open Transactions.
 
 
 This product includes software developed by Ben Laurie for use in the Lucre project.
