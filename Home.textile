@@ -1,16 +1,16 @@
 WHAT IS   “Open Transactions”  ?
 
-— It’s a solid, easy-to-use, CRYPTO and DIGITAL CASH LIBRARY.
-— Including an operational CLIENT and SERVER...
-— It’s OPEN SOURCE, and encapsulates a COMPLETE PROTOCOL FOR TRANSACTIONS.
+— It’s a solid, easy-to-use, CRYPTO and *DIGITAL CASH* LIBRARY.
+— Including an operational *CLIENT and SERVER*...
+— It’s OPEN SOURCE, and encapsulates a COMPLETE PROTOCOL for *transactions*.
 — It's object-oriented, and written in C++ using OpenSSL.
 — *Mac OS X (Snow Leopard)* as well as Ubuntu *Linux 2.6*
 — Including: 
-................UNTRACEABLE DIGITAL CASH (blinded tokens)
-................SECURE NUMBERED ACCOUNTS
-................TRIPLE-SIGNED RECEIPTS
-................BASKET CURRENCIES
-................SIGNED XML CONTRACTS, and more…
+................*UNTRACEABLE DIGITAL CASH* (blinded tokens)
+................*SECURE NUMBERED ACCOUNTS*
+................*TRIPLE-SIGNED RECEIPTS*
+................*BASKET CURRENCIES*
+................*SIGNED XML CONTRACTS*, and more…
 
 
 IN DETAIL, THE SOFTWARE FEATURES:
