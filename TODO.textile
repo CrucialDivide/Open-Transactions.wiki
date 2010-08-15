@@ -1,4 +1,3 @@
-
 BEFORE releasing the code publicly:
 
 --- Need to make a config file... I'm hardcoding a few things that should be in a config file.
@@ -31,6 +30,7 @@ DATABASE
 --- Currently they are stored on the filesystem. (Server verifies the signature on anything before using it.)
 --- Files are stored based on ID (hash). There are folders for purse, nyms, certs, mints, accounts, etc.
 --- I assume this will move towards some distributed db / data haven in the cloud system. (I would like to integrate with such a project.)
+--- CouchDB seems like a great fit (field / value pairs). But I want this decision to be made based on security considerations.
 
 SPENT TOKENS
 --- Spent token database. I guess I'll throw these into a folder, too, based on hash of the token. Long term will be wherever the above Database questions are resolved.
