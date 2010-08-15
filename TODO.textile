@@ -1,6 +1,8 @@
-
 UPDATE:  SOURCE CODE HAS BEEN RELEASED!
 
+
+NOTE: All new issues will be going into the Issues section of this github page.
+This is stored here for historical reasons.
 
 --- Get a test server up and running somewhere...
 
