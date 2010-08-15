@@ -1,8 +1,10 @@
 Open Transactions supports different types of instruments... 
-  - account-to-account transfers, 
-  - digital cheques, 
-  - digital vouchers (like a cashier's cheque),
-  - digital cash, etc. 
+
+  - *account-to-account transfer* (a signed message, given to the bank, asking to transfer funds),
+  - *digital cheque* (a signed message, given to the recipient, authorizing bank to transfer funds),
+  - *digital vouchers* (like a cashier's cheque. Funds are transferred to bank, who then issues a cheque),
+  - *digital cash* (Like a real cash withdrawal. Funds are transferred to bank, who then issues untraceable bearer certificates),
+  - (more coming soon...)
 
 Here's a little chart to show some of the differences between these instruments:
 
