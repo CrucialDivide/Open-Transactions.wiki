@@ -1,3 +1,6 @@
+API:  OpenTransactions.cpp  (C++)
+         OpenTransactionsJNI.java (Java / JNI interface)
+
 BASIC DATA TYPES
 OTData
 OTIdentifier
@@ -7,10 +10,12 @@ OTStringXML
 USER / PSEUDONYM 
 OTPseudonym
 
-CONTRACTS
+CONTRACTS / INSTRUMENTS
 OTContract
 OTServerContract
 OTAssetContract
+OTInstrument
+OTCheque
 
 DIGITAL CASH
 OTMint
@@ -31,6 +36,7 @@ OTEnvelope
 OTAsymmetricKey
 OTSignature
 OTASCIIArmor
+OTSignedFile
 
 CLIENT
 OTClient
