@@ -1,0 +1,10 @@
+Samy Kamkar (of MySpace fame, for his Samy worm) suggested that the message digest algorithm should be a combination of 2 separate algorithms, XOR'd together, so that when the time inevitably comes that one of them is compromised, the system is still secure and a new one can be swapped in.
+
+The SAMY hash in this implementation is:
+1) Run the plaintext through WHIRLPOOL (which has a 512 bit output.)
+2) Run the plaintext through SHA-512 (same output size.)
+3) XOR the two outputs together.
+
+Open Transactions should still be able to read and process the other message digest algorithms, should a contract be signed with one. But the SAMY hash is the default hash algorithm.
+
+Samy's website is:  http://samy.pl/
