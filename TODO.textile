@@ -30,14 +30,6 @@ NEED GUI CLIENTS: (This is where you come in!)
 --- Android Client
 
 ---
-DATABASE
---- Internally, the software uses signed XML contracts for all messages and all files, so these contracts could be stored anywhere... distributed database, regular database, filesystem... the server is agnostic to storage. The classes all serialize to a string.
---- Currently they are stored on the filesystem. (Server verifies the signature on anything before using it.)
---- Files are stored based on ID (hash). There are folders for purse, nyms, certs, mints, accounts, etc.
---- I assume this will move towards some distributed db / data haven in the cloud system. (I would like to integrate with such a project.)
---- CouchDB seems like a great fit (field / value pairs). But I want this decision to be made based on security considerations.
-
----
 SPENT TOKENS
 --- Spent token database. I guess I'll throw these into a folder, too, based on hash of the token. Long term will be wherever the above Database questions are resolved.
 --- Need to implement TOKEN EXPIRATION DATES so the spent token database never needs to get too large or be stored for too long. Wallets will handle automatically exchanging tokens as they approach expiration date.
