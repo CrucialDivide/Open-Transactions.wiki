@@ -10,11 +10,11 @@ Here's a little chart to show some of the differences between these instruments:
 
 <pre>
 <code>
-INSTRUMENT TYPE	================>	DIGITAL CASH	ACCT TRANSFER	CHEQUES	VOUCHERS
+INSTRUMENT TYPE	=========>		DIGITAL CASH	ACCT TRANSFER	CHEQUES	VOUCHERS
 Can have a specific recipient:		NO		YES		YES	YES
 Must have a specific recipient:		NO		YES		NO	NO
 Can have a blank recipient:		YES		NO		YES	YES
-Can be cancelled by sender:		NO		YES^		YES^	YES
+Can be cancelled by sender:		NO		YES^		YES^	YES^
 
 Creating instrument removes funds:	YES		YES		NO	YES
 Accepting instrument removes funds:	NO		NO		YES	NO
