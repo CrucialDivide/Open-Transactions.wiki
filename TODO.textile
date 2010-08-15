@@ -1,12 +1,6 @@
-BEFORE releasing the code publicly:
 
---- Need to make a config file... I'm hardcoding a few things that should be in a config file.
---- Need to write some docs for people, including credits.
---- Need to clean up the projects all nice. (Library, Client, Server.)
---- Need to research license crap and go and add consistent headers to all the source files.
----
+UPDATE:  SOURCE CODE HAS BEEN RELEASED!
 
-AFTER releasing the code publicly:
 
 --- Get a test server up and running somewhere...
 
