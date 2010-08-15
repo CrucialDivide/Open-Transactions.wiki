@@ -1,0 +1,101 @@
+
+For all those java coders out there who want to get started on a client, I have started on a JNI interface.  So far I've added the functionality of the test client.  If you can start coding a client to this interface, I can make any changes you need to the JNI code on the C++ side.  It's very simple -- all you have to do is call the method and pass in the appropriate strings.
+
+So far:
+<code>
+<pre>
+
+class OpenTransactionsJNI 
+{     
+
+        public native void checkServerID(String SERVER_ID,
+                                                                         String USER_ID,
+                                                                         String USER_PUBKEY
+                                                                         );
+
+        public native void createUserAccount(String SERVER_ID,
+                                                                                 String USER_ID,
+                                                                                 String USER_PUBKEY
+                                                                                 );
+
+        public native void checkUser(String SERVER_ID,
+                                                                 String USER_ID,
+                                                                 String USER_ID_CHECK
+                                                                 );
+
+        public native void getRequest(String SERVER_ID,
+                                                                  String USER_ID
+                                                                  );
+
+        public native void issueAssetType(String SERVER_ID,
+                                                                          String USER_ID,
+                                                                          String THE_CONTRACT
+                                                                          );
+
+        public native void getContract(String SERVER_ID,
+                                                                   String USER_ID,
+                                                                   String ASSET_ID
+                                                                   );
+
+        public native void getMint(String SERVER_ID,
+                                                           String USER_ID,
+                                                           String ASSET_ID
+                                                           );
+
+        public native void createAssetAccount(String SERVER_ID,
+                                                                                  String USER_ID,
+                                                                                  String ASSET_TYPE
+                                                                                  );
+
+        public native void getAccount(String SERVER_ID,
+                                                                  String USER_ID,
+                                                                  String ACCT_ID
+                                                                  );
+
+        public native void issueBasket(String SERVER_ID,
+                                                                   String USER_ID,
+                                                                   String BASKET_INFO
+                                                                   );
+
+        public native void exchangeBasket(String SERVER_ID,
+                                                                          String USER_ID,
+                                                                          String BASKET_ASSET_ID,
+                                                                          String BASKET_INFO
+                                                                          );
+
+        public native void getTransactionNumber(String SERVER_ID,
+                                                                                        String USER_ID
+                                                                                        );
+
+        public native void notarizeWithdrawal(String SERVER_ID,
+                                                                                  String USER_ID,
+                                                                                  String ACCT_ID,
+                                                                                  String AMOUNT
+                                                                                  );
+
+        public native void notarizeDeposit(String SERVER_ID,
+                                                                           String USER_ID,
+                                                                           String ACCT_ID,
+                                                                           String THE_PURSE
+                                                                           );
+
+        public native void notarizeTransfer(String SERVER_ID,
+                                                                                String USER_ID,
+                                                                                String ACCT_FROM,
+                                                                                String ACCT_TO,
+                                                                                String AMOUNT
+                                                                                );
+
+        public native void getInbox(String SERVER_ID,
+                                                                String USER_ID,
+                                                                String ACCT_ID
+                                                                );
+
+        public native void processInbox(String SERVER_ID,
+                                                                        String USER_ID,
+                                                                        String ACCT_ID,
+                                                                        String ACCT_LEDGER
+                                                                        );
+}
+</pre>
+</code>
