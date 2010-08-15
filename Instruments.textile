@@ -1,0 +1,45 @@
+Open Transactions supports different types of instruments... 
+  - account-to-account transfers, 
+  - digital cheques, 
+  - digital vouchers (like a cashier's cheque),
+  - digital cash, etc. 
+
+Here's a little chart to show some of the differences between these instruments:
+
+<pre>
+<code>
+					Digital Cash	Acct Transfer	Cheques	Vouchers
+Can have a specific recipient:		NO		YES		YES	YES
+Must have a specific recipient:		NO		YES		NO	NO
+Can have a blank recipient:		YES		NO		YES	YES
+Can be cancelled by sender:		NO		YES^		YES^	YES
+
+Creating instrument removes funds:	YES		YES		NO	YES
+Accepting instrument removes funds:	NO		NO		YES	NO
+
+Instrument might bounce:		NO		NO		YES	NO
+Instrument might be already spent:	YES		NO		YES	YES			
+
+Guarantee of receipt:			NO		YES		YES	YES
+Guarantee of funds (when good):		YES		YES		NO	YES
+
+Instrument created online:		YES		YES		NO	YES
+Payment must be online:			NO		YES		NO	NO
+Instrument verified online:		YES		YES		YES	YES
+
+Has an expiration date:			YES		NO		YES	YES
+Money kept by bank upon expire:		YES		NO EXPIRY	NO	YES
+Money kept by user upon expire:		NO		NO EXPIRY	YES	NO
+
+Record created when instrument is:	NO		YES		NO	YES
+Sending a payment creates a record:	NO		YES		NO	NO
+Accepting a payment creates a record:	YES		YES		YES	YES
+
+Untraceable to recipient:		YES		NO		NO	YES^^
+Also untraceable to bank:		YES		NO		NO	NO
+</code>
+</pre>
+
+^ Assuming it is canceled *before* it’s accepted by the recipient. (Once a transfer is accepted, or a cheque is cashed, it cannot be canceled anymore.)
+^^ Unlike digital cash, (which is untraceable by anyone), digital vouchers *are not* untraceable by the bank but the information is hidden from the recipient, who instead sees the bank as the sender, just like a cashier’s check. (In the case of a voucher, the recipient could serve the bank with a subpoena to find out the sender’s identity. But with cash, he could not—that becomes impossible.)
+			
