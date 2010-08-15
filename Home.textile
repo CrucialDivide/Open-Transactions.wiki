@@ -47,4 +47,5 @@ N DETAIL, THE SOFTWARE FEATURES:
 Not only can the server process the currencies according to the issuer’s and operator's wishes (according to their contracts), but the contracts are also fully admissible in court. 
 
 
-(This product includes software developed by Ben Laurie for use in the Lucre project.)
+This product includes software developed by Ben Laurie for use in the Lucre project.
+This product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit.
