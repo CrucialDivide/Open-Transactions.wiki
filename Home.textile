@@ -5,6 +5,7 @@ Welcome to the Open-Transactions wiki!
 [[Sample Currency Contract]]
 [[Sample Purse]]
 [[Sample Token]]
+[[SAMY Hash|The SAMY Hash]]
 [[TODO|TODO --- A list of the most pressing issues.]] 
 
 WHAT IS   “Open Transactions”  ?
