@@ -2,7 +2,11 @@ Mints now have series and expiration. See the [[token page|Sample Cash]] for mor
 
 The Mint is uniquely identified by its [[Asset Type ID|Sample Currency Contract]], as well as its Series.
 
+Each token is signed with, and verified by, the Mint Private Key for a given AssetTypeID, for a given series, and a given [[denomination|Lucre and Denominations]].
+
 You may also find the [[financial instruments|Instruments]] chart interesting, including [[cheques|Sample Cheque]].
+
+Sample Public Mint file:
 
 <pre>
 <code>
