@@ -1,14 +1,12 @@
-See the [[Sample Cash]] page for more details on how tokens are expired, and how mints are rotated out in series in order to keep the spent token database manageable.
+Mints now have series and expiration. See the [[token page|Sample Cash]] for more information on this.
 
-The server generates a Public Mint File, like the one below, for any given asset type. It contains the public mint keys. These are used by the wallet software (and the Open Transactions command-line test client) to generate the blinded prototokens for a cash withdrawal request.
+The Mint is uniquely identified by its [[Asset Type ID|Sample Currency Contract]], as well as its Series.
 
-The server has a Private Mint File. It's similar, but it also contains the private keys. The server uses these for signing the cash tokens when they are first withdrawn (in a blinded state), as well as verifying them when they come back later as they are spent, (unblinded and untraceable.)
-
-Here is a sample Public Mint File:
+You may also find the [[financial instruments|Instruments]] chart interesting, including [[cheques|Sample Cheque]].
 
 <pre>
 <code>
------BEGIN SIGNED MINT-----
+-----BEGIN SIGNED CONTRACT-----
 Hash: SAMY
 
 <?xml version="1.0"?>
@@ -132,10 +130,10 @@ grrUVrzIkV6O44JQiQo4S2cQ00DaWHx+/AdnIXhp
 </mintPublicInfo>
 
 </mint>
------BEGIN MINT SIGNATURE-----
+-----BEGIN CONTRACT SIGNATURE-----
 hLl+yVFoiI9JQlHwhRFMP95kCJ3clvRkIu4vRjOjWNil1LyncwFSysGvMayBjAHJ
 0X/BV03xjrtKGk1clB2C551uy0SXUL65C6IIjDKv+eREMZ31jNCDHhWCLUSb3OgZ
 4CcLgj+da5M8VrdtFjKSyOMqH47wl9awRiLqNKjX7n4=
------END MINT SIGNATURE-----
+-----END CONTRACT SIGNATURE-----
 </code>
 </pre>
