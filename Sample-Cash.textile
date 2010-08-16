@@ -1,4 +1,4 @@
-All cash tokens have the exact same expiration dates as the mints that created them.
+All cash tokens have the exact same expiration dates as the [[mints|Sample Mint]] that created them.
 
 For example, a certain currency may be in its third series, (SERIES 3), with *all* tokens valid from January 1st through June 31st, and the mint itself expiring on March 1st.
 
@@ -12,6 +12,7 @@ Once a specific series has expired, the spent token database for that series can
 
 This is fully-functional now, and makes it much more practical to operate a server.  
 Wallet software can automatically do the job of exchanging tokens if they are close to their expiration dates.
+
 Opportunity for wallet designers: If your wallet is unregistered, you exchange all expiring tokens and keep them for yourself. But if user pays registration fee, then you automatically exchange them for the user. Nifty?
 
 <pre>
