@@ -45,16 +45,6 @@ F4QViwCmlLToMwOCYmwMpm//HFn4eQSLsMcP+gVAXme9YmVTlEKupQGV+EbJ/gnO
 prlZxQ==
 </tokenID>
 
-<tokenSignature>
-eJwNkcmqGDAIRbt+X6PGIS66MA7/0cWjdFPo9P8VghC5Icfj789f/z7//P1K4iGX
-4nEPHBTMw2LYT98jc0SlQ1FxxpElr82DoG132xviCFPrF93Z4OU87XLa7VRycBMy
-t4zvSzzq/g682virNLlMgGKhg+YdShZMgmda7R4frQULSOOqTeplqxIY1TBusJfT
-drXuu9UAaI3YeaD15OhDanNQfYMjynswnJXrhh6g13Pfx58f339++/vv9+fX1ld1
-k0zaTM7tSSa+jmuiIUeyj7gaMIzQCSHL04u7svq9XKpUExeWkldGfUgV9qK4lV2z
-d9aoa6pjRQIWTbMY6ITNNGOWuDHNRJI1mwGF3U3AHMWHoJo119PrdxVTdyrrsBmG
-vO1LK4hkjGxBDC67vROrF/bfYb+rA0oSuVqyKNNlypHg48t//0l7ww==
-</tokenSignature>
-
 </token>
 -----BEGIN CASH SIGNATURE-----
 GAry6ydopTPrPMs1V+9EPvszmZQsRkOtqm+5QeUywyEyOUoFuJJfHhPxMWPbupf/
@@ -74,7 +64,12 @@ signature=9F29D79A07D48D467874DE7F76B5EF02646835A47DD576221612DA1A9C4A531C10DFF2
 
 ---------------------------------------------------------
 
-Decoding the tokenSignature (from Lucre and stored on the Note):
+NOTE: the tokenSignature Lucre data no longer appears in the spendable cash notes.  It's used to unblind the token after the Mint signs and returns it (during the withdrawal process) and then the signature is *discarded* because it's no longer needed and because it could be used to trace the token.  You may notice the Open Transactions cash notes are a little smaller now, because of this fix.
+
+I kept the below signature decode for historical reasons, since this field still occurs in signed tokens, though it is removed by the time they are unblinded and become fully spendable.
+
+Decoding the tokenSignature, from Lucre and stored on the signed, (and still blinded), note:
+
 
 <pre><code>
 request=2331FBA771EB4DF7DFCD3D4DFD9F3DA5F43A90C7A00EC599C557E8C82D9679BB0F2AEF36ECBCA3C551B5C7E134C151AC93779415E695C5CDDD753DE245DF31904EEFC1D3E3D464E5DB27E80AE65355004DC869CF47BBDCD2B79EF2F23A0412826EE9794E9B8BA07E03C417A59EC2CB74195FB2714E1CBAE49EF89D5A672CA6BA
