@@ -11,13 +11,13 @@ WHAT IS   “Open Transactions”  ?
 ................*SECURE NUMBERED ACCOUNTS* (an "account" is a public key.)
 ................*TRIPLE-SIGNED RECEIPTS*
 ................*BASKET CURRENCIES*
-................*SIGNED XML CONTRACTS*
+................*SIGNED XML [[CONTRACTS|Sample Currency Contract]]*
 ................*MANY DIGITAL [[INSTRUMENTS]] SUPPORTED* (transfers, [[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers...)
 
 
 IN DETAIL, THE SOFTWARE FEATURES:
 
-— UNTRACEABLE DIGITAL CASH: Fully implemented! Cash withdrawals of any asset type, using "Lucre.":http://anoncvs.aldigital.co.uk/lucre/ (Ben Laurie’s implementation of Wagner’s variant on Chaumian blinding.) *Once cash is withdrawn, the server has no way of tracking it or linking it back to its next deposit.*
+— UNTRACEABLE DIGITAL CASH: Fully implemented! Cash withdrawals of any asset type, using *"Lucre.":http://anoncvs.aldigital.co.uk/lucre/* (Ben Laurie’s implementation of Wagner’s variant on Chaumian blinding.) *Once cash is withdrawn, the server has no way of tracking it or linking it back to its next deposit.*
 
 REPEAT: *Digital Bearer Certificates*--with denominations, [[mints|Sample Mint]], expiring tokens, spent token database, the works--fully-operational and ready to integrate with your mixnets, your digital gold currency (or silver), your anonymous network nodes, your bittorrent clients, your remailers, your secure voip apps, your nym servers, your snazzy, new, file-sharing client, and your censorship-resistant, distributed data store. This is what you have been waiting for! *Real, open-source, digital cash.*
 
