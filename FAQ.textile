@@ -62,7 +62,7 @@ Lucre calls being made.
 Update: The Spent Token Database is now operational as well.
 ----------------------------------------------------------------------------------------
 
-THE TRANSPORT LAYER...
+*THE TRANSPORT LAYER...*
 
 > What's your take on open web standards? I noticed that OT implements its own
 > low-level protocol. I believe it would help adoption if it worked over
@@ -92,7 +92,7 @@ handled behind the scenes anyway.
 
 ----------------------------------------------------------------------------------------
 
-WHAT DATABASE DOES OPEN TRANSACTIONS USE?
+*WHAT DATABASE DOES OPEN TRANSACTIONS USE?*
 
 - Internally, the software uses signed XML contracts for all messages and all files, 
   so these contracts could be stored anywhere… distributed database, regular database, 
@@ -111,7 +111,7 @@ WHAT DATABASE DOES OPEN TRANSACTIONS USE?
 
 ----------------------------------------------------------------------------------------
 
-WHAT IF I WANT TO EXCHANGE TOKENS, BUT WITHOUT CREATING AN ACCOUNT?
+*WHAT IF I WANT TO EXCHANGE TOKENS, BUT WITHOUT CREATING AN ACCOUNT?*
 
 This is easy: *the server operator just provides an HTTPS interface where people can paste 
 their tokens and receive new ones. This way the super-paranoid people can still exchange 
@@ -136,7 +136,7 @@ it is actually a new token each time. And it has no idea where it came from.
 
 ----------------------------------------------------------------------------------------
 
-WHAT ABOUT CHAUM'S TRICK FOR IDENTIFYING THE DOUBLE-SPENDER?
+*WHAT ABOUT CHAUM'S TRICK FOR IDENTIFYING THE DOUBLE-SPENDER?*
 
 > FellowTraveler, does your blinded digital money work like Chaum's, in that a double-spend 
 > reveals the identity of the double-spender (in as much as a public key is an identity...)
@@ -172,14 +172,14 @@ will be used.
 
 ----------------------------------------------------------------------------------------
 
-LINUX?
+*LINUX?*
 
 GOOD NEWS: Open Transactions is now available for Linux! Make
 sure you download the latest version of the code.
 
 ----------------------------------------------------------------------------------------
 
-C++ SUCKS; CAN YOU CONVERT THE LIBRARY TO C ?
+C++ SUCKS; *CAN YOU CONVERT THE LIBRARY TO C ?*
 
 > You deserve praise for Open-Transaction, a most valuable piece of
 > work. Unfortunately however, for various software engineering reasons,
@@ -224,7 +224,7 @@ So Lucre itself would also need to be converted, whether by hand or using a tool
 
 ----------------------------------------------------------------------------------------
 
-WHAT ABOUT CHAUM'S CUT-AND-CHOOSE PROTOCOL?
+*WHAT ABOUT CHAUM'S CUT-AND-CHOOSE PROTOCOL?*
 
 The OTToken class was originally designed for cut-and-choose, because
 I mistakenly thought it would be necessary with Lucre. You can read more
@@ -237,7 +237,7 @@ that it would be necessary.
 
 ----------------------------------------------------------------------------------------
 
-WHAT ABOUT BRANDS' PROTOCOL?  WHAT ABOUT XYZ PROTOCOL?
+*WHAT ABOUT BRANDS' PROTOCOL?  WHAT ABOUT XYZ PROTOCOL?*
 
 I would like to incorporate as many different digital cash protocols as possible
 into this software.  If you have some good code in C or C++, I would love to
