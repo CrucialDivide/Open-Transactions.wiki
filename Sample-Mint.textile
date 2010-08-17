@@ -142,4 +142,4 @@ hLl+yVFoiI9JQlHwhRFMP95kCJ3clvRkIu4vRjOjWNil1LyncwFSysGvMayBjAHJ
 </code>
 </pre>
 
-The above is a *Public Mint File* which the wallet will download every time a new series is released.  The wallet uses the public keys to generate prototokens (for cash withdrawals).  The *Private Mint File* is stored on the server side, and it also contains the private minting keys. These are used to sign the tokens (while they are blinded), as well as to verify them later when they are unblinded by the withdraw-er and spent by the recipient.
+The above is a *Public Mint File* which the wallet will download every time a new series is released.  The wallet uses the public keys to generate prototokens (for cash withdrawals).  The *Private Mint File* is stored on the server side, and it also contains the private minting keys. These are used to sign the tokens (while they are blinded), as well as to verify them later when they are spent by the recipient (after being unblinded by the wallet.)
