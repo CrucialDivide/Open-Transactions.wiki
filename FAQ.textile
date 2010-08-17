@@ -56,18 +56,10 @@ OTServer.cpp:  void OTServer::NotarizeDeposit(OTPseudonym & theNym,
 OTAccount & theAccount, OTTransaction & tranIn, OTTransaction &
 tranOut)
 
+Also I suggest reading the OTToken and OTMint classes to see the actual 
+Lucre calls being made.
 
-At this point the token ID from Lucre should go into a spent token
-database. Basically I can just make a token/ folder and put them in
-there based on hash of the token, just like all the other folders. But
-I wanted to get some input from the community on the best solution
-for this.  I could use a real DB, or a distributed DB -- or integrate with
-some cool existing cypherpunk-style DB project (which I'd love to do.)
-
-I will release the spent token database at the same time as expiration
-dates, probably in next release, since the tokens really need both, in
-order to be in operation.
-
+Update: The Spent Token Database is now operational as well.
 ----------------------------------------------------------------------------------------
 
 THE TRANSPORT LAYER...
@@ -89,24 +81,14 @@ The transport code is limited to the Open Transactions server and test client.
 
 The server and test client currently communicate over an SSL
 connection, using a header/payload scheme to send the XML messages
-back and forth. But there is no transport code in the library itself,
-which makes up the bulk of the code of Open Transactions. 
+back and forth. 
 
-There's nothing preventing anyone from creating their own server and
-client, including Open Transactions as a library, and using whatever
-transport layer they wish. You could even copy code from the server
-and test client whenever you need to see how to use the library in your
-own software. 
+These messages could be sent over any transport layer you wish, although
+I personally feel fine with SSL (the current implementation.)
 
-This is actually necessary, since a real client will have to be written before
-user adoption; the current test client operates on the UNIX command line.
-
-(This is a great opportunity for developers.) 
-
-One more thing: the actual transport code, in the client and server,
-is rather small. If you are aware of a good HTTP(s) library with some
-sample code, the conversion would be rather painless to do. The actual
-messages going back and forth would not change at all.
+Note: most developers won't care about the transport since they will be using
+the JNI interface or the high-level C++ API. In which case all of that will be
+handled behind the scenes anyway.
 
 ----------------------------------------------------------------------------------------
 
@@ -114,19 +96,43 @@ WHAT DATABASE DOES OPEN TRANSACTIONS USE?
 
 - Internally, the software uses signed XML contracts for all messages and all files, 
   so these contracts could be stored anywhere… distributed database, regular database, 
-  filesystem… the server is agnostic to storage, and the classes all serialize to a string.
+  filesystem… the server is agnostic to storage, 
 
-- Currently files are stored on the filesystem.
-- Files are stored based on ID (hash). There are folders for purse, nyms, certs, mints, 
-   accounts, etc.
-- Meaning any system that supports key/value would work just fine for Open Transactions. 
-   There are only a few places in the code that actually open files, since all the classes
-   serialize to a string.
+- All of the classes all serialize to a STRING, which is then stored to a file. The same string
+  could just as easily be dropped into a Couch DB or a distributed DB, or whatever.
+- The filename is currently the ID (hash of the contract). This same ID can be used as the
+  key, regardless of which DB is being used. 
+- There are folders for purse, nyms, certs, mints, accounts, etc.
 - I assume this will eventually move towards some distributed db / data haven in the cloud. 
    (I would like to integrate with such a project. This is another great opportunity IMO -- 
     integrating digital cash with anonymous networks.)
 - CouchDB seems like a great fit (field / value pairs). But I want this decision to be made
    based on security considerations. 
+
+----------------------------------------------------------------------------------------
+
+WHAT IF I WANT TO EXCHANGE TOKENS, BUT WITHOUT CREATING AN ACCOUNT?
+
+This is easy: *the server operator just provides an HTTPS interface where people can paste 
+their tokens and receive new ones. This way the super-paranoid people can still exchange 
+tokens all they want without creating an "account".* (Notice that it must be the server operator
+who provides this interface, otherwise you now have to trust the interface provider.)
+
+Keep in mind, that an "account" on an Open Transactions server is not like an account at
+a bank. It's not like your name and social security number are on there. It consists of ONLY
+a PGP public key -- and its primary purpose is so the server can encrypt your replies before
+sending them back to you. You can open as many "accounts" as you wish, and each can
+have as many asset accounts as you wish, and you can connect to them over Tor, and...
+
+ *Here is the most critical part: even if you use an account, which you don't have to do, digital
+cash is STILL UNTRACEABLE.* The blinded tokens can be withdrawn and deposited at will,
+(in fact that's all an exchange is) and the server cannot trace where they came from or who
+you will spend them to. Cash is like this whether you use an account or not.
+
+In fact, even if you exchange a thousand tokens, the server doesn't even know whether
+you are just exchanging the same token over and over again a thousand times or whether
+it is actually a new token each time. And it has no idea where it came from.
+
 
 ----------------------------------------------------------------------------------------
 
@@ -140,17 +146,15 @@ mathematics of the digital cash implementation.  I use Wagner's
 scheme, and I don't think the math of the Lucre library gives this
 capability versus Chaum's math.
 
-In my implementation, I don't yet have a spent token database, though
-I will be adding one in the next release. (This was just proof of
-concept). I will only be storing the TokenID into the database when it
-is deposited (by the payee) -- I wasn't planning to store the UserID as well.
+In my implementation, I am only storing the TokenID into the spent token database
+when it is deposited (by the payee) -- I wasn't planning to store the UserID as well.
 
-However, it seems that the server operator certainly COULD store the
-UserID, if he so chose. So that if the token is deposited __again__, you
-now have the UserID (public key) of the new depositor, then when you
-look up the token in the database, you also have the UserID of the original
-depositor... (But what you do NOT have is the ID of the original spender
-who performed the original withdrawal.)
+However, it seems that the server operator certainly COULD CHOOSE to
+store the UserID, if he so chose. So that if the token is deposited __twice__,
+you now have the UserID (public key) of the new depositor. When you look
+up the token in the database, you also have the UserID of the original depositor... 
+(But what you do NOT have is the ID of the original spender who performed the 
+original withdrawal. Because it's untraceable.)
 
 So yes, I suppose the Chaum capability is there in that fashion.  But
 the problem is, there's no way to determine WHICH is the fraudster (in
