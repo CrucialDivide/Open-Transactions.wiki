@@ -1,6 +1,6 @@
-The *JNI interface is working and will be in the next release*. This is a *high level Java interface* to Open Transactions.
+The *JNI interface is working and in the current release*. This is a *high level Java interface* to Open Transactions.
 
-For all those java coders out there who want to get started on a client, the java class is below. If any additional methods are needed, just let me know and I'll add them.
+For all those java coders out there who want to get started on a client, the java class is below. If any additional methods are needed, just let me know and I'll add them. I know you will need a few utility functions and callbacks, I will add whatever you need.
 
 It's very simple -- all you have to do is call the method, and pass in the appropriate strings. A trained monkey could do it!
 
