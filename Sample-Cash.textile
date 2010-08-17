@@ -1,4 +1,4 @@
-All cash tokens have the exact same expiration dates as the [[mints|Sample Mint]] that created them.
+All cash tokens have the exact same expiration dates as the [[mints|Sample Mint]] that created them. Tokens are sent back and forth between the client and server by bundling them into a [[purse|Sample Purse]] and adding them to a withdrawal or deposit transaction.
 
 For example, a certain currency may be in its third series, (SERIES 3), with *all* tokens valid from January 1st through June 31st, and the mint itself expiring on March 1st.
 
