@@ -245,4 +245,25 @@ check it out.  I would like to see the community eventually add whatever new
 protocols they wish to the software over time, so that it supports all the top
 algorithms and protocols.
  
+----------------------------------------------------------------------------------------
 
+*HOW DO I VIEW THE BASE64-ENCODED DATA THAT APPEARS IN THE FILES AND MESSAGES?*
+
+The data is always either encrypted, or just base64-encoded.
+
+If the data is encrypted, it will start with 3 A's ("AAA"). 
+Type "decrypt" on the command-line (testwallet).
+Now paste in the data and hit enter. The decrypted data will be displayed on your screen.
+This will only work if the nym is loaded (as long as you have typed "load" you'll be fine.)
+
+If the data is only base64-encoded, then instead of "decrypt", type "decode" and paste the data.
+Now hit enter and you will see the decoded contents.
+
+----------------------------------------------------------------------------------------
+
+*HOW CAN THE SERVER OPERATOR MAKE MONEY?*
+
+* Transaction fees can easily be added, since transactions consist already of multiple items in a list.
+* He can also make money from expired vouchers and expired cash, which both revert to the bank.
+* He could issue a fractional reserve contract and make money from investments...
+* (I'm just brainstorming here.)
