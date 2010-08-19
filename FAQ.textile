@@ -6,10 +6,41 @@ Yes, Open Transactions provides a full and working implementation of Chaumian
 blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in
 his __Lucre__ project.  You can read more about it here:  "The Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
 
-When the client withdraws cash, he constructs blinded prototokens and sends
+----------------------------------------------------------------------------------------
+
+**EXPLAIN THE DIFFERENCE BETWEEN "NUMBERED ACCOUNTS" and "ANONYMOUS" and "UNTRACEABLE"**
+
+The accounts are *numbered* (they are PGP keys) so in this respect, they are *pseudonymous*. 
+Obviously you can create many of these, and you can do it over Tor, so your identity can be
+completely obscured already. But wait, there's more...
+
+*The digital cash is untraceable.* Meaning, the server can see that account# 38272 exchanged
+a token, but it doesn't know what withdrawal the token originally came from, and it won't know 
+where and when it is eventually spent. (Because the token was blinded when the server first 
+issued it.) 
+In fact, it doesn't even know if he's just exchanging the same token over and over again 
+because he's bored. To learn more about the mathematics, google about Chaumian blinding.
+
+Then by adding an HTTPS interface, *you gain full anonymity for cash token exchanges*
+(as long as the user connects over Tor). But of course, in this case the user doesn't have
+access to cheques, transfers, or cashier's cheques, since he is now operating "cash-only". 
+
+----------------------------------------------------------------------------------------
+
+**HOW DOES THE CASH WORK?**
+
+If you Google about "untraceable digital cash" you will find plenty of articles explaining it,
+including a good article from Wired.
+
+In Open Transactions: 
+
+When the client software withdraws cash, it constructs blinded prototokens and sends
 them to the server. The server signs the prototokens, removes the withdrawal amount
 from the asset account, and then sends them back to the client, who then unblinds the
 tokens, and they are now ready to spend.
+
+(If you are an anonymous user connecting over Tor, then this step will occur through one
+of the server's exchange accounts, over an HTTPS interface for cash exchanges.)
 
 Later, when the token is spent, the payee deposits it into his own account at the
 server. When he does, the server sees the Token ID for the *first time; it has no
@@ -17,7 +48,6 @@ way of tracing it back to the withdrawal.* The server then stores the token ID i
 spent token database, in order to prevent double-spending of the token.
 
 You can see the full progression of the blinding code if you look here:
-
 
 
 1) WITHDRAW (CREATE) PROTOTOKENS
@@ -56,10 +86,10 @@ OTServer.cpp:  void OTServer::NotarizeDeposit(OTPseudonym & theNym,
 OTAccount & theAccount, OTTransaction & tranIn, OTTransaction &
 tranOut)
 
-Also I suggest reading the OTToken and OTMint classes to see the actual 
-Lucre calls being made.
+*Also I suggest reading the OTToken and OTMint classes to see the actual 
+Lucre calls being made.*
 
-Update: The Spent Token Database is now operational as well.
+Update: The Spent Token Database is now operational as well!
 ----------------------------------------------------------------------------------------
 
 *THE TRANSPORT LAYER...*
