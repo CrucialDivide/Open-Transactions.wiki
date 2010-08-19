@@ -193,12 +193,11 @@ And no one will ever exchange the cash without providing you the service in retu
 otherwise you will beat them up. And if the exchange isn't happening in person, then trust will be
 obtained on a trust market and assured through streaming cash protocols.
 
-I don't expect this to be much of an issue in the wild, since the tokens are
-encrypted to the owner's key, so only the owner's passphrase will open
-them.  Tokens are re-encrypted just before transfer so that the new
-owner is also protected.  If users want to export tokens in the clear,
-they will have that option, but that is likely not how the software
-will be used.
+I don't expect this to be much of an issue in the wild, since the tokens are encrypted to the
+owner's key, so only the owner's passphrase will open them.  Tokens are re-encrypted just
+before transfer so that the new owner is also protected. (And he will exchange them as soon
+as he receives them.) If users want to export tokens in the clear, they will have that option,
+but that is likely not how the software will be used.
 
 ----------------------------------------------------------------------------------------
 
