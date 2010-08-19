@@ -1,4 +1,4 @@
-**UNTRACEABLE DIGITAL CASH? ... FOR REAL?**
+&**UNTRACEABLE DIGITAL CASH? ... FOR REAL?**
 
 > Is this the *real* stuff? With blinded tokens? As in, invented by David Chaum?
 
@@ -19,9 +19,9 @@ a token, but it doesn't know what withdrawal the token originally came from, and
 where and when it is eventually spent. (Because the token was blinded when the server first 
 issued it.) 
 In fact, it doesn't even know if he's just exchanging the same token over and over again 
-because he's bored. To learn more about the mathematics, google about Chaumian blinding.
+because he's bored. (To learn more about the mathematics, google about Chaumian blinding.)
 
-Then by adding an HTTPS interface, *you gain full anonymity for cash token exchanges*
+_Then by adding an HTTPS interface, *you gain full anonymity for cash token exchanges*_
 (as long as the user connects over Tor). But of course, in this case the user doesn't have
 access to cheques, transfers, or cashier's cheques, since he is now operating "cash-only". 
 
@@ -56,7 +56,7 @@ requestedCommand) // NOTARIZE WITHDRAWAL
 
 2) SIGN PROTOTOKENS
 OTServer.cpp:  void OTServer::NotarizeWithdrawal(OTPseudonym &
-theNym, OTAccount & theAccount, OTTransaction & tranIn, OTTransaction
+theNym, OTAccount  theAccount, OTTransaction & tranIn, OTTransaction
 & tranOut)
 
 3) UNBLIND TOKENS
