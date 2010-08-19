@@ -1,4 +1,4 @@
-&**UNTRACEABLE DIGITAL CASH? ... FOR REAL?**
+**UNTRACEABLE DIGITAL CASH? ... FOR REAL?**
 
 > Is this the *real* stuff? With blinded tokens? As in, invented by David Chaum?
 
@@ -23,7 +23,7 @@ because he's bored. (To learn more about the mathematics, google about Chaumian 
 
 _Then by adding an HTTPS interface, *you gain full anonymity for cash token exchanges*_
 (as long as the user connects over Tor). But of course, in this case the user doesn't have
-access to cheques, transfers, or cashier's cheques, since he is now operating "cash-only". 
+access to cheques, transfers, or cashier's cheques, since he is now operating *"cash-only".* 
 
 ----------------------------------------------------------------------------------------
 
