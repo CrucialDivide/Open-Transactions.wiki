@@ -172,27 +172,25 @@ it is actually a new token each time. And it has no idea where it came from.
 > FellowTraveler, does your blinded digital money work like Chaum's, in that a double-spend 
 > reveals the identity of the double-spender (in as much as a public key is an identity...)
 
-I believe the answer to this question is NO, at least, regarding the
-mathematics of the digital cash implementation.  I use Wagner's
-scheme, and I don't think the math of the Lucre library gives this
-capability versus Chaum's math.
+The answer is *NO*. 
 
-In my implementation, I am only storing the TokenID into the spent token database
-when it is deposited (by the payee) -- I wasn't planning to store the UserID as well.
+Right now, Open Transactions does not store the User ID of the depositor, though we must 
+accept the fact that the server potentially _could_ store this ID. So that if the token is ever
+deposited twice, you now have the User ID of _both_ depositors. But you don't know which
+one of them is the double-spender.
 
-However, it seems that the server operator certainly COULD CHOOSE to
-store the UserID, if he so chose. So that if the token is deposited __twice__,
-you now have the UserID (public key) of the new depositor. When you look
-up the token in the database, you also have the UserID of the original depositor... 
-(But what you do NOT have is the ID of the original spender who performed the 
-original withdrawal. Because it's untraceable.)
+Also, neither of them could be the double-spender, since maybe the fraudster is the user 
+who performed the original withdrawal, and then who first spent it by giving it to the first
+depositor. This original user is completely untraceable, and may have actually spent it to
+someone else already. Chaum's scheme is designed to prevent against this. (The patent
+has now expired on Chaum's math, so as soon as a free implementation comes along, it
+will probably be incorporated into Open Transactions.)
 
-So yes, I suppose the Chaum capability is there in that fashion.  But
-the problem is, there's no way to determine WHICH is the fraudster (in
-either scheme.)  The fraudster could be the one who quickly got the
-coin deposited before the actual owner deposited it. Thus, the
-double-spending could be the FIRST time it was spent (fraudulently)
-outside of the knowledge of the actual owner.
+In practice, this will not be a problem: No one will ever accept cash without running it through
+and making sure it is valid first. So therefore, they will never be the victims of double-spending.
+No one will ever exchange the cash without providing you the service in return, because other-
+wise you will beat them up. And if the exchange isn't happening in person, then trust will be
+obtained on a trust market and assured through streaming cash protocols.
 
 I don't expect this to happen much in the wild, since the tokens are
 encrypted to the owner's key, so only the owner's passphrase will open
