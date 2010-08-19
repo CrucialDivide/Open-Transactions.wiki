@@ -90,6 +90,7 @@ tranOut)
 Lucre calls being made.*
 
 Update: The Spent Token Database is now operational as well!
+
 ----------------------------------------------------------------------------------------
 
 *THE TRANSPORT LAYER...*
