@@ -188,11 +188,12 @@ will probably be incorporated into Open Transactions.)
 
 In practice, this will not be a problem: No one will ever accept cash without running it through
 and making sure it is valid first. So therefore, they will never be the victims of double-spending.
-No one will ever exchange the cash without providing you the service in return, because other-
-wise you will beat them up. And if the exchange isn't happening in person, then trust will be
+(Because now only the recipient has the new token.)
+And no one will ever exchange the cash without providing you the service in return, because
+otherwise you will beat them up. And if the exchange isn't happening in person, then trust will be
 obtained on a trust market and assured through streaming cash protocols.
 
-I don't expect this to happen much in the wild, since the tokens are
+I don't expect this to be much of an issue in the wild, since the tokens are
 encrypted to the owner's key, so only the owner's passphrase will open
 them.  Tokens are re-encrypted just before transfer so that the new
 owner is also protected.  If users want to export tokens in the clear,
