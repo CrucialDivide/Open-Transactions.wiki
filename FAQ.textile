@@ -93,6 +93,26 @@ Update: The Spent Token Database is now operational as well!
 
 ----------------------------------------------------------------------------------------
 
+*WHY DO YOU USE THE WORD "CASH" -- ISN'T THAT CONFUSING?*
+
+Cash is the most accurate analogy.
+
+When you withdraw cash from the bank, and then later someone else deposits it, the bank has a record of a withdrawal and a deposit, but they don't know that it's the SAME cash, and they don't know who had it in between, or how many hands it passed through along the way. They simply can't trace it.  These traits are also true of digital cash.
+
+The other digital instruments are much the same as the physical equivalents:
+- account transfer (a PGP-signed message, given directly to the bank, transferring funds to some other account),
+- digital cheque (a signed message, given to the recipient, authorizing bank to transfer funds when presented),
+- digital vouchers (like a cashier’s cheque. Funds are transferred to bank, who then issues a cheque. Bank becomes payer.),
+- digital cash (Like a real cash withdrawal. Funds are transferred to bank, who then issues blinded, untraceable, bearer certificates),
+
+*Remember, physical cash is not the actual value, it is only a transfer mechanism.* YOU have to trust your government that your physical cash is BACKED with real value. (Whether that is gold, or silver, or "their full faith and trust" or whatever they claim that their currency is backed with.)
+
+*Digital cash is also NOT actual value, it is ONLY a transfer mechanism.* YOU have to trust the issuer of that cash, and the contract he used to issue it, if it is backed with real value.  And that is why Open Transactions is designed as best possible to distribute risk across multiple issuers (through basket currencies) as well as distributing risk in other ways (across multiple transaction servers, across a diversity of jurisdictions, etc)
+
+_In Open Transactions, anyone can issue a currency type and the users can decide what they want to trade and who they want to trust._
+
+----------------------------------------------------------------------------------------
+
 *THE TRANSPORT LAYER...*
 
 > What's your take on open web standards? I noticed that OT implements its own
