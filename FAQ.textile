@@ -131,7 +131,7 @@ handled behind the scenes anyway.
 
 - All of the classes all serialize to a STRING, which is then stored to a file. The same string
   could just as easily be dropped into a Couch DB or a distributed DB, or whatever.
-- The filename is currently the ID (hash of the contract). This same ID can be used as the
+- The filename is currently the ID (hash of the contract). This same ID can be used as the DB
   key, regardless of which DB is being used. 
 - There are folders for purse, nyms, certs, mints, accounts, etc.
 - I assume this will eventually move towards some distributed db / data haven in the cloud. 
