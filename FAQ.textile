@@ -127,15 +127,23 @@ In that case, people could simply connect to the server and trade those currenci
 
 ----------------------------------------------------------------------------------------
 
-*HOW DOES OPEN TRANSACTIONS COMPARE TO LOOM*
+*HOW DOES OPEN TRANSACTIONS COMPARE TO LOOM?*
 
 Loom was what inspired me that the issuers could be a separate entity from the server operator. The issuer, on Loom, is just another user, who has decided to issue a new currency. There might be hundreds of different currencies issued on Loom. This _separation of powers_ is also used in Open Transactions. Congratulations to Patrick Chkoreff for his excellent work in developing Loom.
 
 ----------------------------------------------------------------------------------------
 
-*HOW DOES OPEN TRANSACTIONS COMPARE TO TRUBANC*
+*HOW DOES OPEN TRANSACTIONS COMPARE TO TRUBANC?*
 
 Open Transactions' protocol for account-to-account transfers is like Trubanc. Bill St. Clair made a big contribution with his work here.
+ 
+----------------------------------------------------------------------------------------
+
+*HOW DOES OPEN TRANSACTIONS COMPARE TO RICARDO BY SYSTEMICS?*
+
+Ian Grigg has commented that Open Transactions is along the same lines as Ricardo.
+
+Open Transactions has definitely adopted the *Ricardian Contract* form, which is one of his innovations.
  
 ----------------------------------------------------------------------------------------
 
