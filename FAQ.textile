@@ -118,9 +118,9 @@ _In Open Transactions, anyone can issue a currency type and the users can decide
 Biggest advantage of Bitcoin, IMO:
 * Decentralized and distributed.
 
-Unlike this, Open Transactions still has a client and a server. But I have designed it still to distribute risk as best as possible (using basket currencies to distribute risk across issuers, using wallet software to distribute accounts across multiple servers, etc.)
+Open Transactions still has a client and a server, but is designed to distribute risk as best as possible, using wallet software to distribute accounts across multiple servers, using basket currencies to distribute risk across different issuers, etc.)
 
-Ultimately, fully-decentralized and distributed is where things are going, so Open Transactions will evolve to become more and more like this. In my opinion, this will happen first on the client side. An OT client could be written that is also a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/node/wallet side where all these sorts of technologies will start to be tied together.
+Ultimately, fully-decentralized and distributed is where things are going, so Open Transactions will evolve to become more and more like this. *In my opinion, this will happen first on the client side.* An OT client could be written that is also a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/node/wallet side where all these sorts of technologies will start to be tied together.
 
 Another advantage of Bitcoin: 
 * Currency backing cannot be counterfeited.
@@ -141,13 +141,43 @@ Blinded cash issuers (using for example this system) and the bitcoin system coul
 
 * Use bitcoin or a modified bitcoin/RPOW/bitgold like system to create a securely auditable, unforgeable, public, non-anonymous "high power money" analogous to gold.
 
-* Issuers (or "banks") of securely anonymous (blinded) bank notes keep bitcoins as reserves.  By analyzing their public bitcoin chains, any customer can audit the reserves of any of these issuers.
+* Issuers (or "banks") of securely anonymous (blinded) bank notes keep bitcoins as reserves.  *By analyzing their public bitcoin chains, any customer can audit the reserves of any of these issuers.*
 
-Those who don't care about their privacy or who want to be issuers with trustworthy reserves can use bitcoins directly, while cash customers who like their privacy can use the securely anonymous blinded cash.   That forms a two-tier system, analogous to the old privately issued money system that involved mining and storing gold (bitcoins) and issuing bank notes backed by gold (anonymous cash backed by bitcoin reserves).
+Those who don't care about their privacy or who want to be issuers with trustworthy reserves can use bitcoins directly, while cash customers who like their privacy can use the securely anonymous blinded cash. *That forms a two-tier system, analogous to the old privately issued money system that involved mining and storing gold (bitcoins) and issuing bank notes backed by gold (anonymous cash backed by bitcoin reserves).*
 
 The whole system could be far more secure than the old gold-reserve + banknote system, because the "gold" is more difficult to steal but far easier to securely audit, and the "bank notes" far harder to counterfeit and (especially against modern investigation techniques) more difficult to trace/identify users.   The "gold window" for these banks could be far more secure from various threats than in the old private bank note issuers.  And it's all conveniently online.
 
 So my take is to take advantage of the public and basically non-anonymous nature of bitcoin/RPOW type systems to securely audit people who claim to own X of them (such as currency issuers), while using blinded digital cash for transactions where privacy is more important than public audit.
+
+----------------------------------------------------------------------------------------
+
+*I THINK THE GNU LICENSE IS TOO RESTRICTIVE*
+
+I didn't understand the GNU license very well until I started researching the best license to use for this software.
+
+Now that I have researched the issue, I'm a big fan of Stallman and the whole "Free Software Movement":http://www.fsf.org/
+
+Here is the basic meaning of the Open Transactions license:
+
+1) This software was written by me and therefore I start out owning all the rights to it.
+
+2) I release it open source, so that YOU can use it too, for FREE.
+
+3) You can download it, and read it, and run it, and modify it, and redistribute it, and have your own users, and even run your own commercial business based on it, and make MONEY off of it -- and even *keep all the money to yourself!*
+
+*4) ...But only under the condition that your code is ALSO open source!*
+
+5) In this way, others can benefit from your open source code the same as you may benefit from THIS open source code.
+
+6) This GNU license is only optional, and if you don't like it, you can always contact the developer and arrange for a different license.
+
+7) The software is also intended for an audience of users who may choose to run it in an anonymous and untraceable manner. Due to this, obviously, it won't always be possible to enforce the license.
+
+8) Also, if you develop software that uses Open Transactions, but your users download the two separately, then you are not bound by any of the license terms at all (only your users are.)
+
+Makes sense? 
+
+Everyone has their favorite license, just like everyone has their favorite language. I think GNU APGL one is pretty fair and unrestrictive, and it's supportive of any efforts to run OT servers. It also supports the free software movement while protecting the developer in cases where proprietary, closed-source outfits need to arrange a commercial license.
 
 ----------------------------------------------------------------------------------------
 
@@ -173,8 +203,35 @@ Loom was what inspired me that the issuers could be a separate entity from the s
 
 *HOW DOES OPEN TRANSACTIONS COMPARE TO TRUBANC?*
 
-Open Transactions' protocol for account-to-account transfers is like Trubanc. Bill St. Clair made a big contribution with his work here.
- 
+Bill St. Clair made a big contribution with his work on Trubanc. The Open Transactions protocol 
+for account-to-account transfers is like the one in Trubanc.
+
+When using the ACCOUNT TRANSFER instrument (instead of cheques, or cash) these are the
+signatures that are received by all parties:
+
+ALICE
+- Alice gets the server's signature on her transfer request (whether it is accepted or rejected, she still 
+  gets a signed receipt.)
+- She gets Bob's signature (in her inbox) accepting her transfer when he processes his own inbox.
+- She also gets the server's signature on that.
+- Soon she'll also get the server's signature on an agreement of balance at the same time.
+
+THE SERVER
+- The server gets Alice's signature on the transfer request.
+- The server gets Bob's signature accepting Alice's transfer.
+- The server gets Alice's signature acknowledging Bob's acceptance (when she removes his accept notice from her inbox.)
+- Coming soon: the server will also have Alice AND Bob's agreement on both of their balances, allowing the server to destroy any other records.
+
+BOB
+- Bob gets Alice's signature sending the original transfer, which appears in his inbox.
+- He also has the server's signature on that.
+- Then, when he accepts her transfer, he will get a signed receipt from the server when his balance is updated.
+- Soon, he will also have balance agreement from the server at this time.
+
+You can see why we call it "TRIPLE SIGNED RECEIPTS" for account transfer!
+
+For more info, check out Bill St. Clair's document:  [[http://trubanc.com:8080/doc/plain-english.html]]
+
 ----------------------------------------------------------------------------------------
 
 *HOW DOES OPEN TRANSACTIONS COMPARE TO RICARDO BY SYSTEMICS?*
@@ -183,55 +240,6 @@ Ian Grigg has commented that Open Transactions is along the same lines as Ricard
 
 Open Transactions has definitely adopted the *Ricardian Contract* form, which is one of his innovations.
  
-----------------------------------------------------------------------------------------
-
-*THE TRANSPORT LAYER...*
-
-> What's your take on open web standards? I noticed that OT implements its own
-> low-level protocol. I believe it would help adoption if it worked over
-> HTTP(S), don't you agree?
-
-I think open web standards are a load of horse shit.
-
-Just kidding.
-
-Good news: 
-In fact, the *Open Transactions library is entirely agnostic to the transport layer!*
-Although Open Transactions uses XML internally for all of its files and messages,
-notice that there is NO TRANSPORT CODE inside the library itself.
-
-The transport code is limited to the Open Transactions server and test client.
-
-The server and test client currently communicate over an SSL
-connection, using a header/payload scheme to send the XML messages
-back and forth. 
-
-These messages could be sent over any transport layer you wish, although
-I personally feel fine with SSL (the current implementation.)
-
-Note: most developers won't care about the transport since they will be using
-the JNI interface or the high-level C++ API. In which case all of that will be
-handled behind the scenes anyway.
-
-----------------------------------------------------------------------------------------
-
-*WHAT DATABASE DOES OPEN TRANSACTIONS USE?*
-
-- Internally, the software uses signed XML contracts for all messages and all files, 
-  so these contracts could be stored anywhere… distributed database, regular database, 
-  filesystem… the server is agnostic to storage, 
-
-- All of the classes all serialize to a STRING, which is then stored to a file. The same string
-  could just as easily be dropped into a Couch DB or a distributed DB, or whatever.
-- The filename is currently the ID (hash of the contract). This same ID can be used as the DB
-  key, regardless of which DB is being used. 
-- There are folders for purse, nyms, certs, mints, accounts, etc.
-- I assume this will eventually move towards some distributed db / data haven in the cloud. 
-   (I would like to integrate with such a project. This is another great opportunity IMO -- 
-    integrating digital cash with anonymous networks.)
-- CouchDB seems like a great fit (field / value pairs). But I want this decision to be made
-   based on security considerations. 
-
 ----------------------------------------------------------------------------------------
 
 *WHAT IF I WANT TO EXCHANGE TOKENS, BUT WITHOUT CREATING AN ACCOUNT?*
@@ -256,6 +264,64 @@ In fact, even if you exchange a thousand tokens, the server doesn't even know wh
 you are just exchanging the same token over and over again a thousand times or whether
 it is actually a new token each time. And it has no idea where it came from.
 
+----------------------------------------------------------------------------------------
+
+*THE TRANSPORT LAYER...*
+
+> What's your take on open web standards? I noticed that OT implements its own
+> low-level protocol. I believe it would help adoption if it worked over
+> HTTP(S), don't you agree?
+
+I think open web standards are a load of horse shit.
+
+Just kidding.
+
+Good news:
+
+*1) The Open Transactions library is entirely agnostic to the transport layer! Open Transactions uses XML (PGP-signed XML) internally for all of its files and messages. But the actual TRANSPORT of those messages is not described by the library at all.*  So any software could be written using this library, with any transport layer that you wish.
+
+*3) All classes serialize to an XML string, including the messages in the protocol.* (Like the samples posted on this wiki.)
+
+4) The transport code is limited to the server and test client. They communicate by establishing an OpenSSL connection and sending the XML messages back and forth. Here is the structure of it:
+
+CLIENT REQUEST:
+*CLIENT ==> OT Classes ==> Signed XML ==> (TRANSPORT / STORAGE of your choice) ==> Signed XML ==> SERVER*
+
+SERVER RESPONSE:
+*SERVER ==> OT Classes ==> Signed XML ==> (TRANSPORT / STORAGE of your choice) ==> Signed XML ==> CLIENT*
+
+The current implementation uses SSL for transport, and the filesystem for storage. But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.)
+
+*The construction and processing of the messages is handled internally by the Open Transactions library.*
+
+*5) Most developers won't care about the transport since they will be calling a high-level API such as the JNI interface, and those details will be handled below the scenes.  They will just call high-level functions such as DEPOSIT and WITHDRAW.* 
+
+*6) Most likely the first commercial server will feature an HTTPS interface, if for no other reason than to exchange tokens anonymously for people who are too paranoid to open an account.*
+
+----------------------------------------------------------------------------------------
+
+*WHAT DATABASE DOES OPEN TRANSACTIONS USE?*
+
+- Internally, the software uses signed XML contracts for all messages and all files, 
+  so *these contracts could be stored anywhere… distributed database, regular database, 
+  filesystem… the server is agnostic to storage.*
+
+- *All of the classes serialize to a STRING, which is currently stored to a file, though the same string
+  could just as easily be dropped into a Couch DB or a distributed DB, or whatever.*
+
+- There are folders for purse, nyms, certs, mints, accounts, etc. The filename is the ID (hash of the contract). 
+
+- This same ID can be used as the database key, regardless of which database is being used. *(So 
+  "nyms/a6b123874ef2v1cc3.nym" could be the key in a table instead of a filename on a filesystem.)*
+  The current implementation of Open Transactions uses the file system.
+
+- I assume this will eventually move towards some distributed db / data haven in the cloud. 
+   (I would like to integrate with such a project. This is another great opportunity IMO -- 
+    integrating digital cash with anonymous networks.)
+
+- CouchDB seems like a great fit (field / value pairs). But I want this decision to be made
+   based on security considerations. Though it should be safe since everything is signed
+   and/or encrypted.
 
 ----------------------------------------------------------------------------------------
 
@@ -300,7 +366,33 @@ sure you download the latest version of the code.
 
 ----------------------------------------------------------------------------------------
 
-C++ SUCKS; *CAN YOU CONVERT THE LIBRARY TO C ?*
+*WHY WASN'T IT WRITTEN IN RUBY / PYTHON / PHP / PERL ?*
+
+The primary reason is because *Lucre itself is written in C++ and Java,* and Open Transactions
+was original conceived as a usable wrapper for Lucre. (Lucre is what does the actual math for the
+untraceable properties of the digital cash.) Also, I am a skilled C++ programmer and I am already
+comfortable doing crypto work in C++.
+
+
+*What about problems with portability?*
+
+The software now builds and runs on Windows, Mac OS X, and Linux, and also has a Java interface.
+
+
+*What about making the code available to as many programmers as possible?*
+
+There is a high-level API, in Java as well as C++. It is also my understanding that, via the Java
+interface, OT is therefore available to other environments such as Ruby and Python. I  have not
+researched this much yet, but my whole intention in making this a cross-platform library was to 
+make it available to as many developers and environments as possible.
+
+I also expect that the library itself (and the high-level API) can be directly called from many other
+languages, just as it is being called from Java already. So hopefully developers of all stripes, 
+platforms, and languages will find value in Open Transactions for their projects.
+
+----------------------------------------------------------------------------------------
+
+*CAN YOU CONVERT THE LIBRARY TO _C_ ?*
 
 > You deserve praise for Open-Transaction, a most valuable piece of
 > work. Unfortunately however, for various software engineering reasons,
