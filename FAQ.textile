@@ -255,12 +255,12 @@ Good news:
 4) The transport code is limited to the server and test client. They communicate by establishing an OpenSSL connection and sending the XML messages back and forth. Here is the structure of it:
 
 CLIENT REQUEST:
-*CLIENT ==> OT Classes ==> Signed XML ==> (TRANSPORT / STORAGE of your choice) ==> Signed XML ==> SERVER*
+CLIENT ==> *OT Classes ==> Signed XML ==> (TRANSPORT / STORAGE of choice) ==> Signed XML ==> OT Classes* ==> SERVER
 
 SERVER RESPONSE:
-*SERVER ==> OT Classes ==> Signed XML ==> (TRANSPORT / STORAGE of your choice) ==> Signed XML ==> CLIENT*
+SERVER ==> *OT Classes ==> Signed XML ==> (TRANSPORT / STORAGE of choice) ==> Signed XML ==> OT Classes* ==> CLIENT*
 
-The current implementation uses SSL for transport, and the filesystem for storage. But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.)
+*The current implementation uses SSL for transport, and the filesystem for storage.* But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.)
 
 *The actual construction and processing of the messages is handled internally by the Open Transactions library.*
 
