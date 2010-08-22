@@ -262,9 +262,9 @@ SERVER ==> *OT Classes ==> Signed XML ==>* (TRANSPORT / STORAGE of choice) ==> *
 
 *The current implementation uses SSL for transport, and the filesystem for storage.* But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.) 
 
-Why only two messages? *The XML contents, and their construction and processing, are handled internally by the Open Transactions library. As long as the transport layer will send the OTMessages back and forth that it is given to send, then nothing more is necessary.*
+Why only two messages? *The XML contents, and their construction and processing, are handled internally by the Open Transactions library. As long as the transport layer sends the OTMessages back and forth, nothing more is necessary.*
 
-*5) Most developers will be calling the API anyway* such as the JNI interface, and those details will be handled below the scenes. They won't care about the details beneath, they'll just call the high-level functions on the API such as DEPOSIT and WITHDRAW.
+*5) Most developers will be calling the API anyway* such as the JNI interface, and those details will be handled below the scenes. They just call the high-level functions on the API such as _deposit_ and _withdraw_.
 
 *6) Most likely the first commercial server will feature an HTTPS interface,* if for no other reason than to exchange tokens anonymously for people who are too paranoid to open an account.
 
