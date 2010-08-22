@@ -248,7 +248,7 @@ Just kidding.
 
 Good news:
 
-*1) The Open Transactions library is entirely agnostic to the transport layer! Open Transactions uses XML (PGP-signed XML) internally for all of its files and messages. But the actual TRANSPORT of those messages is not described by the library at all.*  So any software could be written using this library, with any transport layer that you wish.
+*1) The Open Transactions library is entirely agnostic to the transport layer!* Open Transactions uses XML (PGP-signed XML) internally for all of its files and messages. But the actual TRANSPORT of those messages is not described by the library at all.  So any software could be written using this library, with any transport layer that you wish.
 
 *3) All classes serialize to an XML string, including the messages in the protocol.* (Like the samples posted on this wiki.)
 
@@ -262,11 +262,11 @@ SERVER RESPONSE:
 
 The current implementation uses SSL for transport, and the filesystem for storage. But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.)
 
-*The construction and processing of the messages is handled internally by the Open Transactions library.*
+*The actual construction and processing of the messages is handled internally by the Open Transactions library.*
 
-*5) Most developers won't care about the transport since they will be calling a high-level API such as the JNI interface, and those details will be handled below the scenes.  They will just call high-level functions such as DEPOSIT and WITHDRAW.* 
+5) Most developers won't care about the transport since they will be calling a high-level API such as the JNI interface, and those details will be handled below the scenes.  They will just call high-level functions such as DEPOSIT and WITHDRAW.
 
-*6) Most likely the first commercial server will feature an HTTPS interface, if for no other reason than to exchange tokens anonymously for people who are too paranoid to open an account.*
+*6) Most likely the first commercial server will feature an HTTPS interface,* if for no other reason than to exchange tokens anonymously for people who are too paranoid to open an account.
 
 ----------------------------------------------------------------------------------------
 
