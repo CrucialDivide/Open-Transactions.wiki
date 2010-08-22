@@ -254,17 +254,17 @@ Good news:
 
 4) The transport code is limited to the server and test client. They communicate by establishing an OpenSSL connection and sending the XML messages back and forth. Here is the structure of it:
 
-CLIENT REQUEST:
-CLIENT ==> *OT Classes ==> Signed XML ==> (TRANSPORT / STORAGE of choice) ==> Signed XML ==> OT Classes* ==> SERVER
+Client request:
+CLIENT ==> *OT Classes ==> Signed XML ==>* (TRANSPORT / STORAGE of choice) ==> *Signed XML ==> OT Classes* ==> SERVER
 
-SERVER RESPONSE:
-SERVER ==> *OT Classes ==> Signed XML ==> (TRANSPORT / STORAGE of choice) ==> Signed XML ==> OT Classes* ==> CLIENT*
+Server response:
+SERVER ==> *OT Classes ==> Signed XML ==>* (TRANSPORT / STORAGE of choice) ==> *Signed XML ==> OT Classes* ==> CLIENT
 
-*The current implementation uses SSL for transport, and the filesystem for storage.* But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.)
+*The current implementation uses SSL for transport, and the filesystem for storage.* But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.) 
 
-*The actual construction and processing of the messages is handled internally by the Open Transactions library.*
+Why only two messages? *The XML contents, and their construction and processing, are handled internally by the Open Transactions library. As long as the transport layer will send the OTMessages back and forth that it is given to send, then nothing more is necessary.*
 
-5) Most developers won't care about the transport since they will be calling a high-level API such as the JNI interface, and those details will be handled below the scenes.  They will just call high-level functions such as DEPOSIT and WITHDRAW.
+*5) Most developers will be calling the API anyway* such as the JNI interface, and those details will be handled below the scenes. They won't care about the details beneath, they'll just call the high-level functions on the API such as DEPOSIT and WITHDRAW.
 
 *6) Most likely the first commercial server will feature an HTTPS interface,* if for no other reason than to exchange tokens anonymously for people who are too paranoid to open an account.
 
