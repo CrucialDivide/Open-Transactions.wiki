@@ -116,7 +116,7 @@ _In Open Transactions, anyone can issue a currency type and the users can decide
 *HOW DOES THIS COMPARE TO BITCOIN?*
 
 Biggest advantage of Bitcoin, IMO:
--- Decentralized and distributed.
+* Bullet list item Decentralized and distributed.
 
 Unlike this, Open Transactions still has a client and a server. But I have designed it still to distribute risk as best as possible (using basket currencies to distribute risk across issuers, using wallet software to distribute accounts across multiple servers, etc.)
 
@@ -136,7 +136,7 @@ Disadvantages of Bitcoin:
 With Bitcoin you can't choose to issue a currency based on gold, or based on silver, or based on a basket of dollars, bitcoins, and gold. You are restricted to one backing: computing power. This is all well and good, and in fact I think it's a really cool idea, but it also means that there will still be a demand for software that allows people to issue specific currency contracts and trade in them--especially if they have the option to do so untraceably.
 
 
-One user from the Bitcoin forum had this idea:
+*One user from the Bitcoin forum had this idea:*
 Blinded cash issuers (using for example this system) and the bitcoin system could make a pretty good combination.  It could be similar to how private banks kept gold reserves and issued bank notes:
 
 * Use bitcoin or a modified bitcoin/RPOW/bitgold like system to create a securely auditable, unforgeable, public, non-anonymous "high power money" analogous to gold.
