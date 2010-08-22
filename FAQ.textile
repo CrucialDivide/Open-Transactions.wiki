@@ -113,6 +113,44 @@ _In Open Transactions, anyone can issue a currency type and the users can decide
 
 ----------------------------------------------------------------------------------------
 
+*HOW DOES THIS COMPARE TO BITCOIN?*
+
+Biggest advantage of Bitcoin, IMO:
+-- Decentralized and distributed.
+
+Unlike this, Open Transactions still has a client and a server. But I have designed it still to distribute risk as best as possible (using basket currencies to distribute risk across issuers, using wallet software to distribute accounts across multiple servers, etc.)
+
+Ultimately, fully-decentralized and distributed is where things are going, so Open Transactions will evolve to become more and more like this. In my opinion, this will happen first on the client side. An OT client could be written that is also a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/node/wallet side where all these sorts of technologies will start to be tied together.
+
+Another advantage of Bitcoin: 
+* Bullet list itemCurrency backing cannot be counterfeited.
+
+Bitcoin is curiously similar to gold -- perfectly fungible, evenly divisible, stores value in some esoteric way (so far), can't be counterfeited, can't be printed en masse by national governments...
+
+
+Disadvantages of Bitcoin:
+* More traceable (then again not EVERY instrument has to be untraceable)
+* Bullet list itemno choice of backing
+
+
+With Bitcoin you can't choose to issue a currency based on gold, or based on silver, or based on a basket of dollars, bitcoins, and gold. You are restricted to one backing: computing power. This is all well and good, and in fact I think it's a really cool idea, but it also means that there will still be a demand for software that allows people to issue specific currency contracts and trade in them--especially if they have the option to do so untraceably.
+
+
+One user from the Bitcoin forum had this idea:
+Blinded cash issuers (using for example this system) and the bitcoin system could make a pretty good combination.  It could be similar to how private banks kept gold reserves and issued bank notes:
+
+* Use bitcoin or a modified bitcoin/RPOW/bitgold like system to create a securely auditable, unforgeable, public, non-anonymous "high power money" analogous to gold.
+
+* Issuers (or "banks") of securely anonymous (blinded) bank notes keep bitcoins as reserves.  By analyzing their public bitcoin chains, any customer can audit the reserves of any of these issuers.
+
+Those who don't care about their privacy or who want to be issuers with trustworthy reserves can use bitcoins directly, while cash customers who like their privacy can use the securely anonymous blinded cash.   That forms a two-tier system, analogous to the old privately issued money system that involved mining and storing gold (bitcoins) and issuing bank notes backed by gold (anonymous cash backed by bitcoin reserves).
+
+The whole system could be far more secure than the old gold-reserve + banknote system, because the "gold" is more difficult to steal but far easier to securely audit, and the "bank notes" far harder to counterfeit and (especially against modern investigation techniques) more difficult to trace/identify users.   The "gold window" for these banks could be far more secure from various threats than in the old private bank note issuers.  And it's all conveniently online.
+
+So my take is to take advantage of the public and basically non-anonymous nature of bitcoin/RPOW type systems to securely audit people who claim to own X of them (such as currency issuers), while using blinded digital cash for transactions where privacy is more important than public audit.
+
+----------------------------------------------------------------------------------------
+
 *HOW DOES THIS COMPARE TO E-GOLD OR PECUNIX?*
 
 The first big difference is that E-Gold and Pecunix are actual __companies__, whereas Open Transactions is merely a piece of software, that could be downloaded and used by anyone.
