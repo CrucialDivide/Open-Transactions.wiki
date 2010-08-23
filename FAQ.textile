@@ -8,7 +8,7 @@ his __Lucre__ project.  You can read more about it here:  "The Lucre Project":ht
 
 ----------------------------------------------------------------------------------------
 
-**EXPLAIN THE DIFFERENCE BETWEEN "NUMBERED ACCOUNTS" and "ANONYMOUS" and "UNTRACEABLE"**
+**EXPLAIN THE DIFFERENCE BETWEEN "NUMBERED ACCOUNTS" and "UNTRACEABLE" and "ANONYMOUS"**
 
 The accounts are *numbered* (they are PGP keys) so in this respect, they are *pseudonymous*. 
 Obviously you can create many of these, and you can do it over Tor, so your identity can be
@@ -39,9 +39,9 @@ The other digital instruments are much the same as the physical equivalents:
 - digital vouchers (like a cashier’s cheque. Funds are transferred to bank, who then issues a cheque. Bank becomes payer.),
 - digital cash (Like a real cash withdrawal. Funds are transferred to bank, who then issues blinded, untraceable, bearer certificates),
 
-*Remember, physical cash is not the actual value, it is only a transfer mechanism.* YOU have to trust your government that your physical cash is BACKED with real value. (Whether that is gold, or silver, or "their full faith and trust" or whatever they claim that their currency is backed with.)
+*Remember, _physical_ cash is not the actual value, it is only a transfer mechanism.* YOU have to trust your government that your physical cash is BACKED with real value. (Whether that is gold, or silver, or "their full faith and credit" or whatever they claim that their currency is backed with.)
 
-*Digital cash is also NOT actual value, it is ONLY a transfer mechanism.* YOU have to trust the issuer of that cash, and the contract he used to issue it, if it is backed with real value.  And that is why Open Transactions is designed as best possible to distribute risk across multiple issuers (through basket currencies) as well as distributing risk in other ways (across multiple transaction servers, across a diversity of jurisdictions, etc)
+*_Digital_ cash is ALSO NOT actual value, it is ONLY a transfer mechanism.* YOU have to trust the issuer of that cash, and the contract he used to issue it, if it is backed with real value.  And that is why Open Transactions is designed as best possible to distribute risk across multiple issuers (through basket currencies) as well as distributing risk in other ways (across multiple transaction servers, across a diversity of jurisdictions, etc)
 
 _In Open Transactions, anyone can issue a currency type and the users can decide what they want to trade and who they want to trust._
 
@@ -276,13 +276,12 @@ Why only two messages? *The XML contents, and their construction and processing,
   so *these contracts could be stored anywhere… distributed database, regular database, 
   filesystem… the server is agnostic to storage.*
 
-- *All of the classes serialize to a STRING, which is currently stored to a file, though the same string
-  could just as easily be dropped into a Couch DB or a distributed DB, or whatever.*
+- *All of the classes serialize to a STRING, which is currently stored to a FILE.*
 
 - There are folders for purse, nyms, certs, mints, accounts, etc. The filename is the ID (hash of the contract). 
 
-- This same ID can be used as the database key, regardless of which database is being used. *(So 
-  "nyms/a6b123874ef2v1cc3.nym" could be the key in a table instead of a filename on a filesystem.)*
+- *This same folder/ID combination could also be used as the database key, with the same, signed-XML contents as the value.*
+  *(So "nyms/a6b123874ef2v1cc3.nym" could be the key in a table instead of a name on a filesystem.)*
   The current implementation of Open Transactions uses the file system.
 
 - I assume this will eventually move towards some distributed db / data haven in the cloud. 
