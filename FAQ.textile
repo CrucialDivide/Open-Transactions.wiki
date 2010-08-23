@@ -118,9 +118,9 @@ Update: The Spent Token Database is now operational as well!
 Biggest advantage of Bitcoin, IMO:
 * Decentralized and distributed.
 
-Open Transactions still has a client and a server, but is designed to distribute risk as best as possible, using wallet software to distribute accounts across multiple servers, using basket currencies to distribute risk across different issuers, etc.) Whereas Bitcoin is fully distributed, as far as I know. 
+Unlike Bitcoin, Open Transactions still has a client and a server, but it is still designed to distribute risk as best as possible, using wallet software to distribute accounts across multiple servers, using basket currencies to distribute risk across different issuers, etc. Whereas Bitcoin is fully distributed, as far as I know. 
 
-With OT, in my opinion, *this will happen first on the client side.* An OT client could be written that is also a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/node/wallet side where all these sorts of technologies will start to be tied together.
+With OT, in my opinion, *this will happen first on the client side.* An OT client could be written that is simultaneously a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/wallet/anonymous-node side where all these sorts of technologies will start to be tied together.
 
 Another advantage of Bitcoin: 
 * Currency backing cannot be counterfeited.
@@ -264,7 +264,7 @@ SERVER ==> *OT Classes ==> Signed XML ==>* (TRANSPORT / STORAGE of choice) ==> *
 
 Why only two messages? *The XML contents, and their construction and processing, are handled internally by the Open Transactions library. As long as the transport layer sends the OTMessages back and forth, nothing more is necessary.*
 
-*5) Most developers will be calling the API anyway* such as the JNI interface, and those details will be handled below the scenes. They just call the high-level functions on the API such as _deposit_ and _withdraw_.
+*5) Most developers will be calling the API anyway* (such as the JNI interface,) and in those cases, the transport details will be handled behind the scenes anyway. They'll just call the high-level functions on the API such as _"deposit"_ and _"withdraw"_.
 
 *6) Most likely the first commercial server will feature an HTTPS interface,* if for no other reason than to exchange tokens anonymously for people who are too paranoid to open an account.
 
@@ -352,9 +352,9 @@ The software now builds and runs on Windows, Mac OS X, and Linux, and also has a
 *What about making the code available to as many programmers as possible?*
 
 There is a high-level API, in Java as well as C++. It is also my understanding that, via the Java
-interface, OT is therefore available to other environments such as Ruby and Python. I  have not
+interface, OT is therefore available to other environments such as Ruby and Python. (I have not
 researched this much yet, but my whole intention in making this a cross-platform library was to 
-make it available to as many developers and environments as possible.
+make it available to as many developers and environments as possible.)
 
 I also expect that the library itself (and the high-level API) can be directly called from many other
 languages, just as it is being called from Java already. So hopefully developers of all stripes, 
