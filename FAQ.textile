@@ -301,30 +301,29 @@ Why only two messages? *The XML contents, and their construction and processing,
 
 The answer is *NO*. 
 
-Right now, Open Transactions does not store the User ID of the depositor, though we must 
-accept the fact that the server potentially _could_ store this ID. So that if the token is ever
-deposited twice, you now have the User ID of _both_ depositors. But you don't know which
-one of them is the double-spender.
+Right now, Open Transactions does not store the User ID of the depositor. Even if it did, this wouldn't
+prove ANYTHING. Maybe he is exchanging an old token before it expires. Maybe he is exchanging the
+same token over and over again for fun. Maybe he is exchanging a token for a friend. In any case, if
+the token is good, the exchange will be successful and the user will be issued a new token, which ONLY
+he knows the token ID of. No crime or double-spend has occurred.
 
-Also, neither of them could be the double-spender, since maybe the fraudster is the user 
-who performed the original withdrawal, and then who first spent it by giving it to the first
-depositor. This original user is completely untraceable, and may have actually spent it to
-someone else already. Chaum's scheme is designed to prevent against this. (The patent
-has now expired on Chaum's math, so as soon as a free implementation comes along, it
-will probably be incorporated into Open Transactions.)
+But if the user exchanges the token and the server refuses it (because it was found in the spent token
+database -- it had already been spent...) in THIS case, you clearly see the victim (at least, the PGP key
+that he uses to connect, and maybe his IP address, if he's not using Tor.) _*But you cannot see the perpetrator
+who originally withdrew it. This is untraceable.*_
 
-In practice, this will not be a problem: No one will ever accept cash without running it through
-and making sure it is valid first. So therefore, they will never be the victims of double-spending.
-(Because now only the recipient has the new token.)
-And no one will ever exchange the cash without providing you the service in return, because
-otherwise you will beat them up. And if the exchange isn't happening in person, then trust will be
-obtained on a trust market and assured through streaming cash protocols.
+What the server _could_ do is leave a message in the inbox of the victims, warning them that a certain 
+piece of cash they ALL tried to process was double-spent and fraudulent, and via this, try to find out the 
+common source of the cash in real life, (if that was the server policy to do such a thing.)
 
-I don't expect this to be much of an issue in the wild, since the tokens are encrypted to the
-owner's key, so only the owner's passphrase will open them.  Tokens are re-encrypted just
-before transfer so that the new owner is also protected. (And he will exchange them as soon
-as he receives them.) If users want to export tokens in the clear, they will have that option,
-but that is likely not how the software will be used.
+Although this would likely lead to the perpetrator in real life, it will probably not ever be necessary.
+In practice, this will not be a problem:
+*No one will ever accept cash in the first place without exchanging the tokens first to validate and secure them.*
+If you are standing in front of me, I will not accept your cash (or your purchase) if the cash doesn't validate.
+
+Similarly, if you are somewhere else on the internet, then we are probably communicating through a
+"cash streaming protocol." As soon as the little pieces of digital postage stop verifying, then I will stop serving
+you the high-speed anonymous download that you were doing through my computer's anonymous network node.
 
 ----------------------------------------------------------------------------------------
 
