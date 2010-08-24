@@ -15,8 +15,9 @@ WHAT IS   “Open Transactions”  ?
 ................*SIGNED XML [[CONTRACTS|Sample Currency Contract]]*
 ................*MANY DIGITAL [[INSTRUMENTS]] SUPPORTED* (transfers, [[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers...)
 
+Please see the *[[FAQ]]* and the *[[Release Notes]]*  
 
-(For answers to all of your questions, please read the [[FAQ]].)  For a broad overview, the software features:
+For a broad overview, the software features:
 
 — UNTRACEABLE DIGITAL CASH: Fully implemented! Cash withdrawals of any asset type, using *"Lucre.":http://anoncvs.aldigital.co.uk/lucre/* (Ben Laurie’s implementation of Wagner’s variant on Chaumian blinding.) *Once cash is withdrawn, the server has no way of tracking it or linking it back to its next deposit.*
 
