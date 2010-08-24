@@ -1,7 +1,7 @@
 WHAT IS   “Open Transactions”  ?
 
 — It’s a solid, easy-to-use, **CRYPTO and [[DIGITAL CASH|Sample Cash]] [[LIBRARY|List of Classes]].**
-— Including an *operational CLIENT and SERVER*...
+— Including an *operational [[CLIENT|Test Wallet commands]] and SERVER*...
 — It’s OPEN SOURCE, and encapsulates a COMPLETE PROTOCOL for *transactions*.
 — It's object-oriented, and written in C++ using OpenSSL.
 — There's a *high-level API* in C++ as well as Java ([[JNI interface]])
