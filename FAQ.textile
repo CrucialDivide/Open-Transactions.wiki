@@ -191,16 +191,17 @@ In that case, people could simply connect to the server and trade those currenci
 
 ----------------------------------------------------------------------------------------
 
-*HOW DOES OPEN TRANSACTIONS COMPARE TO LOOM?*
+*HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _LOOM_?*
 
-Loom was what inspired me that the issuers could be a separate entity from the server operator. The issuer, on Loom, is just another user, who has decided to issue a new currency. There might be hundreds of different currencies issued on Loom. This _separation of powers_ is also used in Open Transactions. Congratulations to Patrick Chkoreff for his excellent work in developing Loom.
+Loom was what inspired me that the issuers could be a separate entity from the server operator. The issuer, on Loom, is just another user, who has decided to issue a new currency. There might be hundreds of different currencies issued on Loom. This _separation of powers_ is also used in Open Transactions. Congratulations to Patrick Chkoreff for his excellent work in developing "Loom":http://loom.cc/
 
 ----------------------------------------------------------------------------------------
 
 *HOW DOES OPEN TRANSACTIONS COMPARE TO TRUBANC?*
 
-Bill St. Clair made a big contribution with his work on Trubanc. The Open Transactions protocol 
-for account-to-account transfers is like the one in Trubanc.
+Bill St. Clair made a big contribution with his work on "Trubanc":http://trubanc.com:8080/
+
+The Open Transactions protocol for account-to-account transfers is like the one in Trubanc.
 
 When using the ACCOUNT TRANSFER instrument (instead of cheques, or cash) these are the
 signatures that are received by all parties:
@@ -232,9 +233,9 @@ For more info, check out Bill St. Clair's document:  [[http://trubanc.com:8080/d
 
 *HOW DOES OPEN TRANSACTIONS COMPARE TO RICARDO BY SYSTEMICS?*
 
-Ian Grigg has commented that Open Transactions is along the same lines as Ricardo.
+"Ian Grigg":http://iang.org has commented that Open Transactions is along the same lines as Ricardo.
 
-Open Transactions has definitely adopted the *Ricardian Contract* form, which is one of his innovations.
+Open Transactions has definitely adopted the *"Ricardian Contract":http://iang.org/papers/ricardian_contract.html* form, which is one of his innovations.
  
 ----------------------------------------------------------------------------------------
 
@@ -357,6 +358,7 @@ you the high-speed anonymous download that you were doing through my computer's 
 
 GOOD NEWS: Open Transactions is now available for Linux! Make sure you download the latest version of the code.
 
+----------------------------------------------------------------------------------------
 
 *WINDOWS?*
 
