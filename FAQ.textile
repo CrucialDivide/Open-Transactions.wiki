@@ -329,8 +329,18 @@ you the high-speed anonymous download that you were doing through my computer's 
 
 *LINUX?*
 
-GOOD NEWS: Open Transactions is now available for Linux! Make
-sure you download the latest version of the code.
+GOOD NEWS: Open Transactions is now available for Linux! Make sure you download the latest version of the code.
+
+
+*WINDOWS?*
+
+GOOD NEWS: Open Transactions is now available for Windows, in addition to Linux and Mac OS X.
+
+The same code compiles and runs on all three platforms...
+
+I have also supplied Makefiles (for Mac OS X and Linux)
+As well as XCode project files (for MAC OS X)
+As well as MS VC++ project files (for Windows.)
 
 ----------------------------------------------------------------------------------------
 
