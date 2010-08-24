@@ -206,8 +206,8 @@ work of mutual friends. (Sort of like Hawala.)
 
 I believe that Ripple, or something like it, will be built into a future version of the client software for Open Transactions
 (or something like it.) It's just obviously on the horizon, as far as I can tell. This will allow users all over to send funds
-into different payment systems *without having to involve a central authority or do a wire transfer.* Instead, the transfer
-will just flow through other users and cut out any "banking system transfer" entirely.
+into different payment systems *without having to involve a central authority or do a wire transfer.* Instead, the
+transfer will just flow through other users and cut out any "banking system transfer" entirely.
 
 With users incorporating such software, it will not longer even be necessary to add "server transfer" features to Open
 Transactions. Users will do their own transfers using Ripple. I can't wait to see the first really cool client software that
