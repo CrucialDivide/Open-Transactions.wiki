@@ -52,12 +52,12 @@ Maybe I just don't get it.*
 
 Imagine an eco-system with various different entities...
 
-Open Transactions is the software itself. Therefore it would be running on the *transaction server.*
+Open Transactions is the software itself. It's what would be running on the *transaction server.*
 Whereas the *issuer* is a different entity. Anyone can connect to a transaction server and issue a currency.
 MOREOVER, there will be a *multiplicity* of issuers _and_ transaction servers, all operating in a *diversity* of jurisdictions.
 
 To answer your question:
-Most people will _not_ issue any currency -- they will merely trade in established currencies, or baskets of those currencies.
+Most users will _not_ issue any currency -- they will merely trade in established currencies, or baskets of those currencies.
 But anyone _could_ issue a currency if he wanted to -- the market decides which currencies to trade in.
 
 In Open Transactions, a user can distribute his currency across multiple issuers (through basket currencies),
