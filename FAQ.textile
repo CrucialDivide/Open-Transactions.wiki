@@ -2,9 +2,7 @@
 
 > Is this the *real* stuff? With blinded tokens? As in, invented by David Chaum?
 
-Yes, Open Transactions provides a full and working implementation of Chaumian 
-blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in
-his __Lucre__ project.  You can read more about it here:  "The Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
+Yes, Open Transactions provides a full and working implementation of Chaumian blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in his __Lucre__ project.  You can read more about it here:  "The Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
 
 ----------------------------------------------------------------------------------------
 
@@ -547,6 +545,6 @@ Here is the basic meaning of the Open Transactions license:
 
 Makes sense? 
 
-Everyone has their favorite license, just like everyone has their favorite language. I think GNU APGL one is pretty fair and unrestrictive, and it's supportive of any efforts to run OT servers. It also supports the free software movement while protecting the developer in cases where proprietary, closed-source outfits need to arrange a commercial license.
+Everyone has their favorite license, just like everyone has their favorite language. I think GNU AGPL one is pretty fair and unrestrictive, and it's supportive of any efforts to run OT servers. It also supports the free software movement while protecting the developer in cases where proprietary, closed-source outfits need to arrange a commercial license.
 
 
