@@ -215,25 +215,22 @@ incorporates all of these ideas.
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _TRUBANC_?*
 
-Bill St. Clair made a big contribution with his work on "Trubanc":http://trubanc.com:8080/
+The Open Transactions protocol for account-to-account transfers is like the one in Trubanc. Bill St. Clair made a big contribution with his work on "Trubanc":http://trubanc.com:8080/
 
-The Open Transactions protocol for account-to-account transfers is like the one in Trubanc.
-
-When using the ACCOUNT TRANSFER instrument (instead of cheques, or cash) these are the
-signatures that are received by all parties:
+When using the ACCOUNT TRANSFER instrument (instead of cheques, or cash) these are the signatures that are received by all parties:
 
 ALICE
 - Alice gets the server's signature on her transfer request (whether it is accepted or rejected, she still 
   gets a signed receipt.)
 - She gets Bob's signature (in her inbox) accepting her transfer when he processes his own inbox.
 - She also gets the server's signature on that.
-- Soon she'll also get the server's signature on an agreement of balance at the same time.
+- Coming soon: she'll also get the server's signature on an agreement of balance at the same time.
 
 BOB
 - Bob gets Alice's signature sending the original transfer, which appears in his inbox.
 - He also has the server's signature on that.
 - Then, when he accepts her transfer, he will get a signed receipt from the server when his balance is updated.
-- Soon, he will also have balance agreement from the server at this time.
+- Coming soon: he will also have a signed balance agreement from the server at this time.
 
 THE SERVER
 - The server gets Alice's signature on the transfer request.
@@ -257,15 +254,11 @@ Open Transactions has definitely adopted the *"Ricardian Contract":http://iang.o
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _eCache_?*
 
-*eCache* is an actual, anonymous internet bank, whereas Open Transactions is the _sort 
-of software_ that such a bank might run.
+*eCache* is an actual, anonymous internet bank, whereas Open Transactions is the _sort of software_ that such a bank might run.
 
-As far as I know, eCache supports a *"Tor / HTTPS, Cash-Only Interface" like the one 
-described below,* and their users exchange bearer tokens through it, *backed in gold* and 
-other precious metals.
+As far as I know, eCache supports a *"Tor / HTTPS, Cash-Only Interface" like the one described below,* and their users exchange bearer tokens through it, *backed in gold* and other precious metals.
 
-(What actual software they use over at eCache, and their math implementation, 
-I have no idea -- I haven't seen their code. I wonder if it's the old cypherpunks release?)
+(What actual software they use over at eCache, and their math implementation, I have no idea -- I haven't seen their code.)
  
 ----------------------------------------------------------------------------------------
 
@@ -305,7 +298,7 @@ Just kidding.
 
 Good news:
 
-*1) The Open Transactions library is entirely agnostic to the transport layer!* Open Transactions uses XML (PGP-signed XML) internally for all of its files and messages. But the actual TRANSPORT of those messages is not described by the library at all.  So any software could be written using this library, with any transport layer that you wish.
+*1) The Open Transactions library is entirely agnostic to the transport layer!* Open Transactions uses PGP-signed XML internally for all of its files and messages. But the actual TRANSPORT of those messages is not described by the library at all.  So any software could be written using this library, with any transport layer that you wish.
 
 *3) All classes serialize to an XML string, including the messages in the protocol.* (Like the samples posted on this wiki.)
 
@@ -521,11 +514,7 @@ Now hit enter and you will see the decoded contents.
 
 *I THINK THE GNU LICENSE IS TOO RESTRICTIVE...*
 
-I didn't understand the GNU license very well until I started researching the best license to use for this software.
-
-Now that I have researched the issue, I'm a big fan of Stallman and the whole "Free Software Movement":http://www.fsf.org/
-
-Here is the basic meaning of the Open Transactions license:
+I didn't understand the GNU license very well until I started researching the best license to use for this software. Now that I have researched the issue, I'm a big fan of Stallman and the whole "Free Software Movement.":http://www.fsf.org/ Here is the basic meaning of the Open Transactions license:
 
 1) This software was written by me and therefore I start out owning all the rights to it.
 
@@ -533,15 +522,15 @@ Here is the basic meaning of the Open Transactions license:
 
 3) You can download it, and read it, and run it, and modify it, and redistribute it, and have your own users, and even run your own commercial business based on it, and make MONEY off of it -- and even *keep all the money to yourself!*
 
-*4) ...But only under the condition that your code is ALSO open source!*
+*4) ...But only under the condition that the code YOU write, using mine, is ALSO open source!*
 
-5) In this way, others can benefit from your open source code the same as you may benefit from THIS open source code.
+5) In this way, others may benefit from YOUR open source, just as you will benefit from THIS open source.
 
-6) This GNU license is only optional, and if you don't like it, you can always contact the developer and arrange for a different license.
+6) This GNU license is optional. If you don't like it, you can always contact the developer and arrange for a different license.
 
-7) The software is also intended for an audience of users who may choose to run it in an anonymous and untraceable manner. Due to this, obviously, it won't always be possible to enforce the license.
+7) The OT software is intended for an audience of users who may choose to run it in an anonymous and untraceable manner. Due to this, obviously, it won't always be possible to enforce the license.
 
-8) Also, if you develop software that uses Open Transactions, but your users download the two separately, then you are not bound by any of the license terms at all (only your users are.)
+8) Also, if you develop software that uses Open Transactions, but your users download the two separately, then you are not bound by any of the license terms at all (only your users are.) For example, users of FireGPG must download GPG _itself_ separately, and install that first, before they can download and install FireGPG. In this way, FireGPG is able to be offered under the Mozilla License, even though GPG itself is offered under the GNU license. This is because the FireGPG developer was not bound by the terms of the GPL, since users download the two separately.
 
 Makes sense? 
 
