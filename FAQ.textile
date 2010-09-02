@@ -375,6 +375,7 @@ Open Transactions now supports a high-level interface...
 
 OTLib
 The OTLib folder contains the main library, libOTLib.a, which includes most of the classes (but no socket code.)
+(OTLib is the "low level interface.")
 
 CPP_API
 Once you build that, the testwallet folder can be built EITHER as a command-line test client (testwallet.exe), OR as
