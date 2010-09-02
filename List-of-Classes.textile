@@ -1,5 +1,5 @@
-API:  OpenTransactions.cpp  (C++)
-API:  OpenTransactionsJNI.java (Java / JNI interface)
+API:  OpenTransactions.h + libOTAPI.lib  (C++)
+API:  OpenTransactionsJNI.java + libOT_JNI_API.jnilib (Java / JNI interface)
 
 BASIC DATA TYPES
 OTData
@@ -14,7 +14,6 @@ CONTRACTS / INSTRUMENTS
 OTContract
 OTServerContract
 OTAssetContract
-OTBasket
 OTInstrument
 OTCheque
 
@@ -30,6 +29,7 @@ OTLedger
 OTTransaction
 OTItem
 OTAccount
+OTBasket
 
 CRYPTO UTILITY CLASSES
 OTEnvelope
