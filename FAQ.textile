@@ -369,6 +369,29 @@ you the high-speed anonymous download that you were doing through my computer's 
 
 ----------------------------------------------------------------------------------------
 
+*HIGH LEVEL INTERFACE?*
+
+Open Transactions now supports a high-level interface...
+
+OTLib
+The OTLib folder contains the main library, libOTLib.a, which includes most of the classes (but no socket code.)
+
+CPP_API
+Once you build that, the testwallet folder can be built EITHER as a command-line test client (testwallet.exe), OR as
+ANOTHER library, libOTAPI.a, which includes the first lib PLUS the socket code in SSL as well as the high-level
+interface in C++.  (Just include "OpenTransactions.h" whenever you link to this.)
+
+JNI_API
+Once you build that, the testwallet folder also contains a JNI project that builds a native code DLL for Java that
+wraps the above library, called libOT_JNI_API.jnilib.  Once you build that, you can call it using the included Java
+class, OpenTransactionsJNI.java.
+
+For the high-level functions available to you, check out OpenTransactionsJNI.java or OpenTransactions.h.
+
+NOTE: I will be very responsible to developer needs on this high-level interface.
+
+----------------------------------------------------------------------------------------
+
 *LINUX?*
 
 GOOD NEWS: Open Transactions is now available for Linux! Make sure you download the latest version of the code.
