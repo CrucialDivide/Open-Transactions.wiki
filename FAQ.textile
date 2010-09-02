@@ -378,7 +378,7 @@ The OTLib folder contains the main library, libOTLib.a, which includes most of t
 
 CPP_API
 Once you build that, the testwallet folder can be built EITHER as a command-line test client (testwallet.exe), OR as
-ANOTHER library, libOTAPI.a, which includes the first lib PLUS the socket code in SSL as well as the high-level
+ANOTHER library, libOTAPI.a, which includes the first lib PLUS the socket code in SSL, as well as the high-level
 interface in C++.  (Just include "OpenTransactions.h" whenever you link to this.)
 
 JNI_API
@@ -388,7 +388,7 @@ class, OpenTransactionsJNI.java.
 
 For the high-level functions available to you, check out OpenTransactionsJNI.java or OpenTransactions.h.
 
-NOTE: I will be very responsible to developer needs on this high-level interface.
+NOTE: I will be very responsive to developer needs on this high-level interface.
 
 ----------------------------------------------------------------------------------------
 
