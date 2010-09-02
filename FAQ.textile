@@ -8,20 +8,12 @@ Yes, Open Transactions provides a full and working implementation of Chaumian bl
 
 **EXPLAIN THE DIFFERENCE BETWEEN "NUMBERED ACCOUNTS" and "UNTRACEABLE" and "ANONYMOUS"**
 
-The accounts are *numbered* (they are PGP keys) so in this respect, they are *pseudonymous*. 
-Obviously you can create many of these, and you can do it over Tor, so your identity can be
-completely obscured already. But wait, there's more...
+The accounts are *numbered* (they are PGP keys) so in this respect, they are *pseudonymous*. Obviously you can create many of these, and you can do it over Tor, so your identity can be completely obscured already. But wait, there's more...
 
-*The digital cash is untraceable.* Meaning, the server can see that account# 38272 exchanged
-a token, but it doesn't know what withdrawal the token originally came from, and it won't know 
-where and when it is eventually spent. (Because the token was blinded when the server first 
-issued it.) 
-In fact, it doesn't even know if he's just exchanging the same token over and over again 
-because he's bored. (To learn more about the mathematics, google about Chaumian blinding.)
+*The digital cash is untraceable.* Meaning, the server can see that account# 38272 exchanged a token, but it doesn't know what withdrawal the token originally came from, and it won't know where and when it is eventually spent. (Because the token was blinded when the server first issued it.) 
+In fact, it doesn't even know if he's just exchanging the same token over and over again because he's bored. (To learn more about the mathematics, google about Chaumian blinding.)
 
-_Then by adding an HTTPS interface, *you gain full anonymity for cash token exchanges*_
-(as long as the user connects over Tor). But of course, in this case the user doesn't have
-access to cheques, transfers, or cashier's cheques, since he is now operating *"cash-only".* 
+_Then by adding an HTTPS interface, *you gain full anonymity for cash token exchanges*_ (as long as the user connects over Tor). But of course, in this case the user doesn't have access to accounts, cheques, transfers, or cashier's cheques, since he is now operating *"cash-only".* 
 
 ----------------------------------------------------------------------------------------
 
@@ -385,7 +377,7 @@ GOOD NEWS: Open Transactions is now available for Linux! Make sure you download 
 
 *WINDOWS?*
 
-GOOD NEWS: Open Transactions is now available for Windows, in addition to Linux and Mac OS X.
+GOOD NEWS: Open Transactions is now available for Windows!
 
 The same code compiles and runs on all three platforms...
 
@@ -463,6 +455,10 @@ a demonstration of the math.) And the Lucre library (by Ben Laurie) is
 also written in C++ (and Java.)
 
 So Lucre itself would also need to be converted, whether by hand or using a tool.
+
+NOTE: Now that the high-level interface is available in C++ and Java, it would
+be easy to make this interface available in C as well. But of course, the rest of
+the library internally would still be in C++.
 
 ----------------------------------------------------------------------------------------
 
