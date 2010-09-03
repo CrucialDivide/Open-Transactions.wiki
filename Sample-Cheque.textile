@@ -42,9 +42,10 @@ DKVKA9bawxd4w7KWlmibYM5X8nYr40s+H+6dyvD5C1mXAg1jjlm+XWl/JtvVxP2w
 
 -----------------------------------------------------------------
 
-A voucher is a cheque, but it's drawn on an account that is operated by the server. It's the same as a cashier's cheque. You withdraw funds from your account, but instead of giving you cash, the money is transferred to a server account, and then you are issued a cheque drawn against it.
+*VOUCHERS*
+A voucher is also a cheque, but it's drawn on a server account instead of a personal account. It's like a cashier's cheque. You withdraw funds from your account, but instead of giving you cash, the money is transferred to one of the bank's accounts, and then you are issued a cheque drawn against that account.
 
-Vouchers have slightly different properties than cheques -- they are more trusted, because they never bounce. Often, if you bounce a cheque, a creditor will demand a cashier's cheque to settle the payment. Also, a voucher allows you to "pay by cheque" while at the same time, pulling the money out of your account immediately into a trusted form (like cash) but with the receipt properties of a cheque. See the chart on the [[Instruments]] page for more details.
+Vouchers have slightly different properties than cheques. They are more trusted, because they never bounce. Often, if you bounce a cheque, a creditor will demand a cashier's cheque to settle payments in the future. A voucher allows you to "pay by cheque" while at the same time, pulling the money out of your account immediately into a trusted form. Vouchers have the same receipt properties as any other cheque. See the chart on the [[Instruments]] page for more details.
 
 SAMPLE VOUCHER:
 
