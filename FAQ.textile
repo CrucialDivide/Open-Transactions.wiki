@@ -427,11 +427,11 @@ The software now builds and runs on Windows, Mac OS X, and Linux, and also has a
 
 There is now a high-level API, in Java (JNI)  as well as C++. 
 
-Ruby developers can use Open Transactions by writing their code in JRuby, which makes the JNI
+_*Ruby developers can use Open Transactions by writing their code in JRuby, which makes the JNI
 interface available to software written in Ruby.
 
 Similarly, Python developers can use Open Transactions by writing their code in Jython, which
-makes the JNI interface available to software written in Python.
+makes the JNI interface available to software written in Python.*_
 
 The library itself (and the high-level API) can also be directly called from many other languages,
 just as it is being called from Java already. So hopefully developers of all stripes, platforms, and
