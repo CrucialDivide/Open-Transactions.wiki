@@ -1,4 +1,3 @@
-
 1. Operate a transaction server (running Open Transactions) in return for transaction fees. These can be earned anonymously, and thus the server has the option to run anonymously (on Tor or I2P, etc.)
 
 2. Integrated with an anonymous network, Open Transactions solves problems of resource allocation. College kids will leave their computers running all date while they're in class, so that anonymous file-sharing can occur through their computer while they're away (collecting digital cash postage in return.) When they get home, the postage is theirs to keep -- or they can use it to pay for their own downloads. Voila! **Anonymous networks can now be drastically sped-up through the anonymous contribution of resources.** If you don't want to contribute computing resources, that's fine: just pay for those resources with anonymous digital cash instead, and the network will provide you those resources from someone else.
@@ -20,11 +19,12 @@
 Finally these services can be offered for profit, instead of relying on hobbyists and enthusiasts!
 
 ALSO:
--- Issue a currency and/or operate a transaction server SO THAT YOU CAN OFFER THE ABOVE SERVICES, and be paid for them anonymously.
--- Anonymous donations and tips.
--- Secure, online transactions for community currencies.
--- Secure and private transactions for artificial currencies, such as for multi-user online games, MUDs, Bitcoin, etc.
--- Secure and private financial transactions in countries with oppressive financial laws or unstable currencies...
+* Issue a currency and/or operate a transaction server SO THAT YOU CAN OFFER THE ABOVE SERVICES, and be paid for them anonymously.
+* Anonymous donations and tips.
+* Secure, online transactions for community currencies.
+* Secure and private transactions for artificial currencies, such as for multi-user online games, MUDs, Bitcoin, etc.
+* Secure and private financial transactions in countries with oppressive financial laws or unstable currencies...
+
 
 
 
