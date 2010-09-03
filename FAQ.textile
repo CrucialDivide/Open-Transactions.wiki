@@ -415,25 +415,29 @@ As well as MS VC++ project files (for Windows.)
 
 The primary reason is because *Lucre itself is written in C++ and Java,* and Open Transactions
 was original conceived as a usable wrapper for Lucre. (Lucre is what does the actual math for the
-untraceable properties of the digital cash.) Also, I am a skilled C++ programmer and I am already
-comfortable doing crypto work in C++.
+untraceable properties of the digital cash.) 
 
 
 *What about problems with portability?*
 
-The software now builds and runs on Windows, Mac OS X, and Linux, and also has a Java interface.
+The software now builds and runs on Windows, Mac OS X, and Linux, and also has a Java JNI interface.
 
 
 *What about making the code available to as many programmers as possible?*
 
-There is a high-level API, in Java as well as C++. It is also my understanding that, via the Java
-interface, OT is therefore available to other environments such as Ruby and Python. (I have not
-researched this much yet, but my whole intention in making this a cross-platform library was to 
-make it available to as many developers and environments as possible.)
+There is now a high-level API, in Java (JNI)  as well as C++. 
 
-I also expect that the library itself (and the high-level API) can be directly called from many other
-languages, just as it is being called from Java already. So hopefully developers of all stripes, 
-platforms, and languages will find value in Open Transactions for their projects.
+Ruby developers can use Open Transactions by writing their code in JRuby, which makes the JNI
+interface available to software written in Ruby.
+
+Similarly, Python developers can use Open Transactions by writing their code in Jython, which
+makes the JNI interface available to software written in Python.
+
+The library itself (and the high-level API) can also be directly called from many other languages,
+just as it is being called from Java already. So hopefully developers of all stripes, platforms, and
+languages will find value in Open Transactions for their projects.
+
+NOTE: I will be very responsive to developer requests regarding the API.
 
 ----------------------------------------------------------------------------------------
 
