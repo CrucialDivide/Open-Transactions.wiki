@@ -15,8 +15,7 @@ WHAT IS   “Open Transactions”  ?
 
 — Comes with Makefiles and project files for *Windows, Mac OS X* and *LINUX*.
 — Object-oriented, and written in C++ using OpenSSL.
-— With a *high-level API* in C++ as well as *Java ([[JNI interface]])*
-— (JNI Interface available to *Ruby* and *Python* developers via JRuby and Jython.)
+— With a *high-level API* in *Java ([[JNI interface]])*, (also available to Ruby and Python developers via JRuby and Jython.)
 
 Please see the *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*  
 
