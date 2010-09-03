@@ -19,10 +19,15 @@
 Finally these services can be offered for profit, instead of relying on hobbyists and enthusiasts!
 
 ALSO:
+
 * Issue a currency and/or operate a transaction server SO THAT YOU CAN OFFER THE ABOVE SERVICES, and be paid for them anonymously.
+
 * Anonymous donations and tips.
+
 * Secure, online transactions for community currencies.
+
 * Secure and private transactions for artificial currencies, such as for multi-user online games, MUDs, Bitcoin, etc.
+
 * Secure and private financial transactions in countries with oppressive financial laws or unstable currencies...
 
 
