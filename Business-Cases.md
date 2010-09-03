@@ -4,9 +4,7 @@
 
 3. Operate a Nym server, services paid for in digital cash. 
 
-4. Operate a Tor outproxy, services paid for in digital cash.
-
-Finally these services can be offered for profit, instead of relying on hobbyists and enthusiasts!
+4. Operate a Tor outproxy, services paid for in digital cash. Finally these sorts of services can be offered for profit, instead of relying on hobbyists and enthusiasts!
 
 5. Integrated with an anonymous network, Open Transactions solves problems of resource allocation. College kids will leave their computers running all day while they're in class, so that anonymous file-sharing can occur through their computer while they're away (collecting digital cash postage in return.) When they get home, the postage is theirs to keep -- or they can use it to pay for their own downloads. Voila! **Anonymous networks can now be drastically sped-up through the anonymous contribution of resources.** If you don't want to contribute computing resources, that's fine: just pay for those resources with anonymous digital cash instead, and the network will provide you those resources from someone else.
 
