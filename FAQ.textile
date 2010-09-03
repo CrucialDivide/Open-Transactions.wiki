@@ -262,10 +262,10 @@ tokens all they want without creating an "account".* (Notice that it must be the
 who provides this interface, otherwise you now have to trust the interface provider.)
 
 Keep in mind, that an "account" on an Open Transactions server is not like an account at
-a bank. It's not like your name and social security number are on there. It consists of ONLY
-a PGP public key -- and its primary purpose is so the server can encrypt your replies before
-sending them back to you. You can open as many "accounts" as you wish, and each can
-have as many asset accounts as you wish, and you can connect to them over Tor, and...
+a bank. It's just a communication key. It consists of ONLY a PGP public key -- and its primary
+purpose is so the server can encrypt your replies before sending them back to you. You can
+open as many "accounts" as you wish, and each of these can open as many asset accounts
+as you wish, and you can connect to them over Tor, and...
 
 *Here is the most critical part: even if you use an account, which you don't have to do, digital
 cash is STILL UNTRACEABLE.* The blinded tokens can be withdrawn and deposited at will,
