@@ -1,19 +1,22 @@
 WHAT IS   “Open Transactions”  ?
 
 — It’s a solid, easy-to-use, **CRYPTO and [[DIGITAL CASH|Sample Cash]] [[LIBRARY|List of Classes]].**
-— Including an *operational [[CLIENT|Test Wallet commands]] and SERVER*...
+— Including an *operational API, [[CLIENT|Test Wallet commands]] and SERVER*...
 — It’s OPEN SOURCE, and encapsulates a COMPLETE PROTOCOL for *transactions*.
-— It's object-oriented, and written in C++ using OpenSSL.
-— There's a *high-level API* in C++ as well as Java ([[JNI interface]])
-— Supports *Windows, Mac OS X* and *LINUX*.
+
 — Featuring: 
 ................*UNTRACEABLE DIGITAL CASH* (real blinded tokens.)
-................*SECURE NUMBERED ACCOUNTS* (an "account" is a public key.)
+................*SECURE NUMBERED ACCOUNTS* ("account" == PGP key.)
 ................*TRIPLE-SIGNED RECEIPTS*
 ................*BASKET CURRENCIES*
 ................*ANYONE AN ISSUER*
 ................*SIGNED XML [[CONTRACTS|Sample Currency Contract]]*
-................*MANY DIGITAL [[INSTRUMENTS]] SUPPORTED* (transfers, [[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers...)
+................*MANY DIGITAL [[INSTRUMENTS]]:* transfers, [[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers...
+
+— Comes with Makefiles and project files for *Windows, Mac OS X* and *LINUX*.
+— Object-oriented, and written in C++ using OpenSSL.
+— With a *high-level API* in C++ as well as *Java ([[JNI interface]])*
+— (JNI Interface available to *Ruby* and *Python* developers via JRuby and Jython.)
 
 Please see the *[[FAQ]]* and the *[[Release Notes]]*  
 
