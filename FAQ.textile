@@ -49,7 +49,7 @@ Most users will _not_ issue any currency -- they will merely trade in establishe
 
 In Open Transactions, a user can distribute his currency across multiple issuers (through basket currencies), and he can distribute his funds across multiple servers (using his wallet software.) *Most likely the currency he chooses to trade in will be some sort of Pecunix or other digital gold currency, not weaselbucks.*
 
-There are other entities in this eco-system as well. The *exchange* companies in the local markets perform the work of exchanging between the various currencies, including whatever the local "coin of the realm" happens to be. (Exchangers always pop up wherever there are multiple currencies. In fact, you could buy chinese video game money right now, if you wanted to.) 
+There are other entities in this eco-system as well. The *exchange* companies in the local markets perform the work of exchanging digital currencies for the local "coin of the realm." (Exchangers always pop up wherever there are multiple currencies. In fact, you could buy chinese video game money right now, if you wanted to.) 
 
 Digital currencies such as Pecunix, E-Gold (or Bitcoin) could all be used as backing for currencies issued on Open Transactions. It's all up to the issuer, who may or may not also be one of those entities. Users will take advantage of baskets in order to distribute risk across their favorite issuers.
 
