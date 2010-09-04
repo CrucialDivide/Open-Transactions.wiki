@@ -33,7 +33,7 @@ The other digital instruments are much the same as the physical equivalents:
 
 *_Digital_ cash is ALSO NOT actual value, it is ONLY a transfer mechanism.* YOU have to trust the issuer of that cash, and the contract he used to issue it, if it is backed with real value.  And that is why Open Transactions is designed as best possible to distribute risk across multiple issuers (through basket currencies) as well as distributing risk in other ways (across multiple transaction servers, across a diversity of jurisdictions, etc)
 
-_In Open Transactions, anyone can issue a currency and the users can decide what they want to trade and who they want to trust._
+_In Open Transactions, anyone can issue a currency. The _users_ can decide _what they want to trade_ and _who they want to trust._
 
 ----------------------------------------------------------------------------------------
 
