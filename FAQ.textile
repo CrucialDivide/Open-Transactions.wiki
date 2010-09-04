@@ -42,24 +42,16 @@ Maybe I just don't get it.*
 
 Imagine an eco-system with various different entities...
 
-Open Transactions is the software itself. It's what would be running on the *transaction server.*
-Whereas the *issuer* is a different entity. Anyone can connect to a transaction server and issue a currency.
-MOREOVER, there will be a *multiplicity* of issuers _and_ transaction servers, all operating in a *diversity* of jurisdictions.
+Open Transactions is the software itself. It's what would be running on the *transaction server.* Whereas the *issuer* is a different entity. Anyone can connect to a transaction server and issue a currency. MOREOVER, there will be a *multiplicity* of issuers _and_ transaction servers, all operating in a *diversity* of jurisdictions.
 
 To answer your question:
-Most users will _not_ issue any currency -- they will merely trade in established currencies, or baskets of those currencies.
-But anyone _could_ issue a currency if he wanted to -- the market decides which currencies to trade in.
+Most users will _not_ issue any currency -- they will merely trade in established currencies, or baskets of those currencies. But anyone _could_ issue a currency if he wanted to -- the market decides which currencies to trade in.
 
-In Open Transactions, a user can distribute his currency across multiple issuers (through basket currencies),
-and he can distribute his funds across multiple servers (using his wallet software.) *Most likely the currency he
-chooses to trade in will be some sort of Pecunix or other digital gold currency, not weaselbucks.*
+In Open Transactions, a user can distribute his currency across multiple issuers (through basket currencies), and he can distribute his funds across multiple servers (using his wallet software.) *Most likely the currency he chooses to trade in will be some sort of Pecunix or other digital gold currency, not weaselbucks.*
 
-There are other entities in this eco-system as well. The *exchange* companies in the local markets perform the work
-of exchanging between the various currencies. (Exchangers always pop up wherever there are multiple currencies.) 
+There are other entities in this eco-system as well. The *exchange* companies in the local markets perform the work of exchanging between the various currencies, including whatever the local "coin of the realm" happens to be. (Exchangers always pop up wherever there are multiple currencies. In fact, you could buy chinese video game money right now, if you wanted to.) 
 
-Digital currencies such as Pecunix, E-Gold (or Bitcoin) could all be used as backing for currencies issued on Open
-Transactions. It's all up to the issuer, who may or may not also be one of those entities. Users will take advantage of
-baskets in order to distribute risk across their favorite issuers.
+Digital currencies such as Pecunix, E-Gold (or Bitcoin) could all be used as backing for currencies issued on Open Transactions. It's all up to the issuer, who may or may not also be one of those entities. Users will take advantage of baskets in order to distribute risk across their favorite issuers.
 
 ----------------------------------------------------------------------------------------
 
