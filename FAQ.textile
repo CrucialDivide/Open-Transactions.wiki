@@ -191,7 +191,7 @@ I believe that Ripple, or something like it, will be built into a future version
 into different payment systems *without having to involve a central authority or do a wire transfer.* Instead, the transfer
 will just flow through other users and cut out any "banking system transfer" entirely.
 
-With users incorporating such software, it will not longer even be necessary to add "server transfer" features to Open
+With users incorporating such software, it will no longer even be necessary to add "server transfer" features to Open
 Transactions. Users will do their own transfers using Ripple. I can't wait to see the first really cool client software that
 incorporates all of these ideas.
  
@@ -524,7 +524,7 @@ This will only work if the nym is loaded (as long as you have typed "load" you'l
 * Transaction fees can easily be added, since transactions consist already of multiple items in a list.
 * He can also make money from expired vouchers and expired cash, which both revert to the bank.
 * He could issue a fractional reserve contract and make money from investments...
-* (I'm just brainstorming here.)
+* UPDATE: See the [[Business Cases]] page for more on this...
 
 ----------------------------------------------------------------------------------------
 
