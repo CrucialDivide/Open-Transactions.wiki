@@ -14,7 +14,7 @@
 
 8. Or partner with someone else who issues the currency, in order to keep the two businesses entirely separate.
 
-9. Write a Wallet software that is also a file-sharing client, that allows users to pay for faster anonymous resources using digital postage. The wallet also contains an anonymous network node internally, so it has the capability to collect postage as well. If the Wallet software is unregistered, then the postage is sent home to the software company. Also, expired cash reverts to the software company. But once the wallet is registered (with a payment to the software company) then postage is retained by the user and expiring cash is exchanged for the user. The wallet software itself can be distributed for free. This constitutes a great example for the next generation of file-sharing integrated with digital cash.
+9. Write a Wallet software that is also a file-sharing client, that allows users to pay for faster anonymous resources using digital postage. The wallet also contains an anonymous network node internally, so it has the capability to collect postage as well. If the Wallet software is unregistered, then the postage is sent home to the software company. Also, expired cash reverts to the software company. But once the wallet is registered (with a payment to the software company) then postage is retained by the user and expiring cash is exchanged for the user. The wallet software itself can be distributed for free. **This constitutes a great example for the next generation of file-sharing integrated with digital cash.**
 
 
 
