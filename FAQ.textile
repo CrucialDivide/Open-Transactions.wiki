@@ -298,9 +298,9 @@ SERVER ==> *OT Classes ==> Signed XML ==>* (TRANSPORT / STORAGE of choice) ==> *
 
 *The current implementation uses SSL for transport, and the filesystem for storage.* But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.) 
 
-Why only two messages? *The XML contents, and their construction and processing, are handled internally by the Open Transactions library. As long as the transport layer sends the OTMessages back and forth, nothing more is necessary.*
+Why only two messages? *The XML contents, and their construction and processing, are handled internally by the Open Transactions library.* As long as the transport layer sends the OTMessages back and forth, nothing more is necessary. My point? You can transport the messages however you want, but _you will still need to use the Open Transactions library to process those messages on either end, since it implements the digital cash and other instruments._
 
-*5) Most developers will be calling the API anyway* (such as the JNI interface,) and in those cases, the transport details will be handled behind the scenes anyway. They'll just call the high-level functions on the API such as _"deposit"_ and _"withdraw"_.
+*5) Most developers will be calling the API anyway* (such as the JNI interface,) and in those cases, the transport details will be handled behind the scenes anyway. Those developers will just call the high-level functions on the API such as _"deposit"_ and _"withdraw"_.
 
 *6) Most likely the first commercial server will feature an HTTPS interface,* if for no other reason than to exchange tokens anonymously for people who are too paranoid to open an account.
 
@@ -419,13 +419,23 @@ The software now builds and runs on Windows, Mac OS X, and Linux, and also has a
 
 *What about making the code available to as many programmers as possible?*
 
-There is now a high-level API, in Java (JNI)  as well as C++. 
+There is now a _high-level API_ available to _*Ruby, Python, Java, C++,*_ and other developers... (The API is written in C++)
 
-_*Ruby developers can use Open Transactions* by writing their code in JRuby, which makes the JNI
-interface available to software written in Ruby_
+_Ruby developers can call the OT API like any other native library._ In fact the Ruby libraries themselves are 
+written in C. You can use Open Transactions in exactly the same way. Here are easy instructions from ruby.org: 
+[[http://ruby-doc.org/docs/ProgrammingRuby/html/ext_ruby.html]]
 
-_Similarly, *Python developers can use Open Transactions* by writing their code in Jython, which
-makes the JNI interface available to software written in Python._
+The same is true of Python: [[http://docs.python.org/extending/index.html]]
+
+There is also a great tool for helping you to interface with these languages: [[http://www.swig.org/]]
+
+...Open Transactions also comes with a JNI interface, making the API available also within the 
+_*Java Virtual Machine*_, in the Java language.
+
+_*Ruby developers can also use JRuby*, which makes the JNI interface available to Ruby developers who prefer the JVM._
+
+_Similarly, *Python developers can also use OT with the JVM* by writing their code in Jython, which
+makes the JNI interface available to software written in Python:_ [[http://jython.org/]]
 
 The library itself (and the high-level API) can also be directly called from many other languages,
 just as it is being called from Java already. So hopefully developers of all stripes, platforms, and
