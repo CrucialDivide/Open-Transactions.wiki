@@ -25,7 +25,7 @@ import java.util.Set;
 
 public class OpenTransactionsJNI 
 {     
-	
+	// This main() function is only provided to give you example code so you can see how to call this interface.
 	public static void main(String args[]) {
 		
 		OpenTransactionsJNI.InitOT("/Users/REDACTED/Projects/Open-Transactions/testwallet");
