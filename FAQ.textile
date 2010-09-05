@@ -422,7 +422,7 @@ The software now builds and runs on Windows, Mac OS X, and Linux, and also has a
 There is now a _high-level API_ available to _*Ruby, Python, Java, C++,*_ and other developers... (The API is written in C++)
 
 _Ruby developers can call the OT API like any other native library._ In fact the Ruby libraries themselves are 
-written in C. You can use Open Transactions in exactly the same way. Here are easy instructions from ruby.org: 
+written in C. You can use Open Transactions in exactly the same way. Here are easy instructions from ruby-doc.org: 
 [[http://ruby-doc.org/docs/ProgrammingRuby/html/ext_ruby.html]]
 
 The same is true of Python: [[http://docs.python.org/extending/index.html]]
