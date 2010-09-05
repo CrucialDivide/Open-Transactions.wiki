@@ -419,7 +419,7 @@ The software now builds and runs on Windows, Mac OS X, and Linux, and also has a
 
 ----------------------------------------------------------------------------------------
 
-*WHAT IF I WANT TO USE _OPEN TRANSACTIONS_ FROM A _RUBY_ PROJECT, OR _PYTHON_, OR _JAVA_?*
+*HOW DO I USE IT WITH A _RUBY_ PROJECT, OR _PYTHON_, OR _JAVA_?*
 
 There is now a _high-level API_ available to _*Ruby, Python, Java, C++,*_ and other developers... (The API is written in C++)
 
