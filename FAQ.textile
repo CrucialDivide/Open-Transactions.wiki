@@ -59,23 +59,13 @@ Digital currencies such as Pecunix, E-Gold (or Bitcoin) could all be used as bac
 
 **HOW DOES THE CASH WORK?**
 
-If you Google about "untraceable digital cash" you will find plenty of articles explaining it,
-including a good article from Wired.
+If you Google about "untraceable digital cash" you will find plenty of articles explaining it, including a good article from Wired.
 
-In Open Transactions: 
+In Open Transactions, when the client software withdraws cash, it constructs blinded prototokens and sends them to the server. The server debits the asset account, signs the prototokens, and then sends those tokens back to the client, who unblinds them. (Now they are now ready to spend.)
 
-When the client software withdraws cash, it constructs blinded prototokens and sends
-them to the server. The server signs the prototokens, removes the withdrawal amount
-from the asset account, and then sends them back to the client, who then unblinds the
-tokens, and they are now ready to spend.
+(If you are an anonymous user connecting over Tor, then this step will occur through one of the server's exchange accounts, over an HTTPS interface specially set up for cash exchanges.)
 
-(If you are an anonymous user connecting over Tor, then this step will occur through one
-of the server's exchange accounts, over an HTTPS interface for cash exchanges.)
-
-Later, when the token is spent, the payee deposits it into his own account at the
-server. When he does, the server sees the Token ID for the *first time; it has no
-way of tracing it back to the withdrawal.* The server then stores the token ID into a
-spent token database, in order to prevent double-spending of the token.
+Later, when the token is spent, the payee deposits it into his own account at the server. When he does, the server sees the Token ID for the *first time; it has no way of tracing it back to the withdrawal.* The server then stores the token ID into a spent token database, in order to prevent double-spending of the token.
 
 You can see the full progression of the blinding code if you look here:
 
