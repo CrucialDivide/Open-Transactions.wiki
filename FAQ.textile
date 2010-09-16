@@ -387,11 +387,13 @@ GOOD NEWS: Open Transactions is now available for Linux! Make sure you download 
 
 GOOD NEWS: Open Transactions is now available for Windows!
 
-The same code compiles and runs on all three platforms...
+----------------------------------------------------------------------------------------
 
-I have also supplied Makefiles (for Mac OS X and Linux)
-As well as XCode project files (for MAC OS X)
-As well as MS VC++ project files (for Windows.)
+*ANDROID?*
+
+GOOD NEWS: Open Transactions is now available for Android!
+
+All supported platforms come with easy makefiles, project files, and instructions.
 
 ----------------------------------------------------------------------------------------
 
