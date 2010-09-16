@@ -2,6 +2,8 @@ NOTES on the Version:
 
  // ---------------------------------------------------------------------
 
+   0.23 --- Android version! (In support of our upcoming Android client.)
+
            Now it's easier than ever to use Open Transactions in your
             Java and C++ applications, for Mac, Linux, and Windows!
 
