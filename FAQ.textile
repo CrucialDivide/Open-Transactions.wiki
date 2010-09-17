@@ -558,4 +558,8 @@ Makes sense?
 
 Everyone has their favorite license, just like everyone has their favorite language. I think GNU AGPL one is pretty fair and unrestrictive, and it's supportive of any efforts to run OT servers. It also supports the free software movement while protecting the developer in cases where proprietary, closed-source outfits need to arrange a commercial license.
 
+*IMPORTANT SECURITY NOTE ON THE LICENSE:*  The GPL license is also an important security precaution, because it requires people to release their source code for any project that includes the Open Transactions library. Under other open-source licenses, anyone could download OT and incorporate it into closed-source projects, making it possible to skim or perform other skullduggery, _on users' computers_ where the open-source community could not audit and verify the quality of the code.  
+
+Imagine a fancy new anonymous p2p wallet and file-sharing software that you get for free, not realizing that it skims 1% of the resource allocation from your wallet and sends it back to the software developer. These things can happen when source is closed... And where OT is concerned, we're talking about software that's designed to transfer value securely and untraceably. People will have trouble trusting the name "Open Transactions" if they associate it with one scandal after another. The best solution is to force developers to open their code -- just like GPG.
+
 
