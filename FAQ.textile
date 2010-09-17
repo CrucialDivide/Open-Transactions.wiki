@@ -122,6 +122,8 @@ Unlike Bitcoin, Open Transactions still has a client and a server, but it is sti
 
 With OT, in my opinion, *this will happen first on the client side.* An OT client could be written that is simultaneously a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/wallet/anonymous-node side where all these sorts of technologies will start to be tied together.
 
+I would like to see the server side of OT become completely distributed as well. However, remember that even Tor has directory servers, as well as special bridge nodes and relay nodes. An Open Transactions server would be a simliar service, and could even help solve problems of resource allocation on such anonymous networks.
+
 Another advantage of Bitcoin: 
 * Currency backing cannot be counterfeited.
 
