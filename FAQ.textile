@@ -408,7 +408,7 @@ All supported platforms come with easy makefiles, project files, and instruction
 *WHY WASN'T IT WRITTEN IN RUBY / PYTHON / PHP / PERL ?*
 
 The primary reason is because *Lucre itself is written in C++ and Java,* and Open Transactions
-was original conceived as a usable wrapper for Lucre. (Lucre is what does the actual math for the
+was originally conceived as a usable wrapper for Lucre. (Lucre is what does the actual math for the
 untraceable properties of the digital cash.) 
 
 
