@@ -13,7 +13,7 @@ WHAT IS   “Open Transactions”  ?
 ................*SIGNED XML [[CONTRACTS|Sample Currency Contract]]*
 ................*MANY DIGITAL [[INSTRUMENTS]]:* transfers, [[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers...
 
-— Comes with Makefiles and project files for *Android, Windows, Mac OS X* and *LINUX*.
+— Comes with Makefiles and instructions for *Android, Windows, Mac OS X, FreeBSD* and *LINUX*.
 — Object-oriented, and written in C++ using OpenSSL.
 — With a *high-level API* in *Java ([[JNI interface]])* and C++, 
     (also available to *Ruby* and *Python* developers via JNI calls using JRuby and Jython.)
