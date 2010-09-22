@@ -385,6 +385,12 @@ GOOD NEWS: Open Transactions is now available for Linux! Make sure you download 
 
 ----------------------------------------------------------------------------------------
 
+*FreeBSD?*
+
+GOOD NEWS: Open Transactions is now available for FreeBSD!
+
+----------------------------------------------------------------------------------------
+
 *WINDOWS?*
 
 GOOD NEWS: Open Transactions is now available for Windows!
@@ -408,7 +414,7 @@ untraceable properties of the digital cash.)
 
 *What about problems with portability?*
 
-The software now builds and runs on Windows, Mac OS X, and Linux, and also has a Java JNI interface.
+The software now builds and runs on Android, Windows, Mac OS X, FreeBSD, and Linux. It also has a Java JNI interface.
 
 
 ----------------------------------------------------------------------------------------
