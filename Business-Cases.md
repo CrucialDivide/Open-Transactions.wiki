@@ -8,7 +8,7 @@
 
 5. Integrated with an anonymous network, Open Transactions solves problems of resource allocation. College kids will leave their computers running all day while they're in class, so that anonymous file-sharing can occur through their computer while they're away (collecting digital cash postage in return.) When they get home, the postage is theirs to keep -- or they can use it to pay for their own downloads. Voila! **Anonymous networks can now be drastically sped-up through the anonymous contribution of resources.** If you don't want to contribute computing resources, that's fine: just pay for those resources with anonymous digital cash instead, and the network will provide you those resources from someone else.
 
-6. Issue a digital gold-based currency (whether or not you actually run the server itself, which could be run by another entity) and earn transaction fees (if you operate it yourself) or issuer fees from the server operator (if someone else operates it.) These fees can be earned anonymously and untraceably. 
+6. Issue a digital gold-based currency (whether or not you actually run the server itself, which could be run by another entity) and earn transaction fees (if you operate it yourself) or issuer fees from the server operator (if someone else operates it.) These fees can be earned anonymously and untraceably. (Make sure to follow the laws in your jurisdiction.)
 
 7. If you already run businesses that value privacy, such as porn or gaming, issue a currency so that you can offer anonymity to your customers, thus making you more competitive in your own market.
 
@@ -20,15 +20,21 @@
 
 ALSO:
 
-* Issue a currency and/or operate a transaction server SO THAT YOU CAN OFFER THE ABOVE SERVICES, and be paid for them anonymously.
+* The software could be licensed to a legitimate bank. In fact, this has actually happened once before, if you Google the history of DigiCash and Mark Twain bank. (I think the software has better potential uses.)
 
-* Anonymous donations and tips.
+* The software could be licensed for horse racing or concert tickets.
+
+* It could be used for payments on toll roads, since many countries have strict privacy laws.
+
+* It could be used for video games.  StarCraft II could license this software to track and control their star credits.  Warcraft 2 could license this software to track and secure their warcraft gold. Etc.
+
+* Anonymous donations and tips online.
 
 * Secure, online transactions for community currencies.
 
-* Secure and private transactions for artificial currencies, such as for multi-user online games, MUDs, Bitcoin, etc.
+* Secure system for issuing other online currencies such as Bitcoin. (Enables you to write cheques in Bitcoins, withdraw untraceable cash in Bitcoins, get cashier's cheques in Bitcoins, etc.)
 
-* Secure and private financial transactions in countries with oppressive financial laws or unstable currencies...
+* Secure and private financial transactions made possible even in countries with oppressive financial laws or unstable currencies...
 
 
 
