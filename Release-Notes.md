@@ -2,6 +2,18 @@ NOTES on the Version:
 
  // ---------------------------------------------------------------------
 
+   0.25 --- All FILE pointers were removed and replaced with C++ fstreams.
+            
+            An all new logging class, with errors, asserts, and multi-
+            verbosity output. See the OTLog.h and .cpp files for more.
+            (Centralizing the output and logging also helps porting efforts.)
+
+            All the test certs were regenerated, and the contracts were
+            re-signed, etc. This time they will last for 10 years, instead
+            of 30 days. Slight fix to the Open-Transactions/ssl Makefile.
+
+   0.24 --- FreeBSD working!
+
    0.23 --- Android version! (In support of our upcoming Android client.)
 
            Now it's easier than ever to use Open Transactions in your
