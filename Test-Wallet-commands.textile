@@ -1,4 +1,4 @@
-The number one project now, IMO, is a nice client, such as a Mac client or Java client.  In the meantime, you have a command-line test client.  This what was I used to build the server and test the protocol:
+The number one project now, IMO, is a nice client, such as a Mac client or Java client.  In the meantime, you have a command-line test client.  This was what I used to build the server and test the protocol:
 ============================================================
 
 load         -- Load wallet.xml from testwallet directory. (Do this first.)
@@ -32,7 +32,7 @@ a            -- create asset account. (Of any type, including any Basket Type.)
 get          -- Get latest copy of one of my asset accounts by account ID.
 
 n            -- Ask the server to send me a new transaction number.
-                If you ever get a "you don't have any transaction numbers" error,, just use this.
+                If you ever get a "you don't have any transaction numbers" error, just use this.
 
 t            -- Initiate transfer from my account to another account's inbox. (and my outbox). 
 
