@@ -19,7 +19,7 @@ Please see the *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*
 
 The server itself is a transaction processor in the cypherpunk tradition. In more detail:
 
-  * Many **financial instruments** are supported: Users can write **cheques**, purchase **cashier's cheques** ("vouchers"), and withdraw in **[[untraceable digital cash|Sample Cash]]**. The software uses Chaumian-style, blinded tokens courtesy of the [[Lucre]] library by Ben Laurie.
+  * Many **financial instruments** are supported: Users can write **cheques**, purchase **cashier's cheques** ("vouchers"), and withdraw in **[[untraceable digital cash|Sample Cash]]**. The software uses Chaumian-style, blinded tokens courtesy of the *"Lucre.":http://anoncvs.aldigital.co.uk/lucre/* library by Ben Laurie.
 
   * It's like **PGP FOR MONEY**. The idea is to have many cash algorithms, not just Lucre. I’d like to add Chaum’s version, Brands’ version, etc. So that, just like PGP, the software should support as many of the top algorithms as possible, and make it easy to swap them out when necessary.
 
