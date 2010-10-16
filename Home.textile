@@ -12,6 +12,7 @@ Featuring:
   * NEW! **Markets with Trades**
   * NEW! **Payment Plans**
   * Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
+  * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
 
 Please see the *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*  
 
