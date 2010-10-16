@@ -15,6 +15,8 @@ Featuring:
 
 Please see the *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*  
 
+---------------------------------------------------------------------------------------------------------------------------------------------
+
 The server itself is a transaction processor in the cypherpunk tradition. In more detail:
 
   * Many **financial instruments** are supported: Users can write **cheques**, purchase **cashier's cheques** ("vouchers"), and withdraw in **[[untraceable digital cash]]**. The software uses Chaumian-style, blinded tokens courtesy of the [[Lucre]] library by //Ben Laurie//.
