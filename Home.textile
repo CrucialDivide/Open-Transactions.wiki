@@ -35,7 +35,7 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * Open Transactions also supports **basket currencies**. Users can define their own, and the server handles the process of exchanging in and out of basket accounts. Baskets are treated by the software like any other asset type, (you can open accounts, transfer funds, withdraw cash, write cheques, and even **trade basket currencies on markets**.)
 
-  * Open Transactions also supports **payment plans**. Users can sign contracts with each other, and the server will carry out the terms and implement the payment plan. (A future goal is to //issue new asset types// based on revenue from payment plans--so they can also be traded on markets.) 
+  * Open Transactions also supports **payment plans**. Users can sign contracts with each other, and the server will carry out the terms and implement the payment plan. (A future goal is to issue new asset types based on revenue from payment plans--so they can also be traded on markets.) 
 
   * **Contracts**, in general, are very important to Open Transactions; they are the building block of the entire library. Open Transactions uses a Ricardian-style contract, and all the various instruments, data files, and messages resemble **[[PGP]]-signed XML files**. All objects serialize to a string.
 
