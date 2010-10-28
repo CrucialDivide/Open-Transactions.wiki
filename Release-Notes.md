@@ -1,4 +1,27 @@
 NOTES on the Version:
+// ---------------------------------------------------------------------
+
+   0.30 --- MAJOR RELEASE! Markets, Web Service, Payment Plans, and more...
+
+          *** Open Transactions is now officially a WEB SERVICE! The server,
+              client, and API now support *XML-RPC/HTTP*, in addition to the
+              TCP/SSL mode from before. Open Transactions also now comes with
+              an easy mechanism for substituting your own transport mechanism,
+              using a callback function. (ALL transport protocols are welcome.)
+
+          *** Open Transactions now supports real MARKETS with 2-way trades!
+              These markets are full-featured, and allow for LIMIT orders,
+              STOP orders, DAY orders, FILL-OR-KILL orders, STOP LIMITS, etc.
+              Markets also have SCALE, which means bulk pricing and arbitrage.
+
+          *** Open Transactions now supports PAYMENT PLANS. As long as both
+              parties have signed the contract, the server will continue
+              processing it according to its terms, placing receipts in the
+              inboxes of the two parties until the payments are done.
+
+          *** All data files were removed to a data folder, and all file
+              paths were removed from data files (filenames are generated
+              now, when needed.)  This all means datafiles are much easier now.
 
  // ---------------------------------------------------------------------
 
