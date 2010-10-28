@@ -1,7 +1,7 @@
 NOTES on the Version:
 // ---------------------------------------------------------------------
 
-   0.30 --- MAJOR RELEASE! Markets, Web Service, Payment Plans, and more...
+   0.30 --- MAJOR RELEASE! Markets, Payment Plans, and OT as a Web Service!
 
           *** Open Transactions is now officially a WEB SERVICE! The server,
               client, and API now support *XML-RPC/HTTP*, in addition to the
