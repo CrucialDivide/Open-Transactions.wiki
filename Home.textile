@@ -26,11 +26,11 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * User accounts are **pseudonymous**. **A user account is a public key**. (This is like [[PKTP|http://pktp.co.cc/]].) You can open as many user accounts as you want. *Full anonymity* is possible only for "cash-only" transactions (where users only perform token exchanges), whereas *pseudonymity* means that transactions can be linked to the key that signed them. (While the real life identity of the owner is hidden, continuity of reputation becomes possible.)
 
-  * **Any user can issue new digital currencies** and digital asset types, by uploading the new **currency contract** to the server.
+  * **Any user can issue new digital currencies** and digital asset types, by uploading the new **currency contract** to the server. (This functionality is comparable to [[Ricardo|http://www.systemics.com/docs/ricardo/execsummary.html]] by [[IanG|http://financialcryptography.com/]].)
 
-  * **Users can open asset accounts of any type.** You can have as many as you want, associated with each user account. (This functionality is comparable to [[Loom|http://loom.cc/]].)
+  * **Users can open asset accounts of any type.** You can have as many as you want, associated with each user account. 
 
-  * **Triple-Signed Receipts**. Client and server are able to agree on balances while simultaneously not storing any transaction history. No digital assets can ever be transferred or withdrawn without an authorizing signature from the account owner. (Account transfers are received via inbox. See Bill St. Clair's excellent [[Trubanc|http://trubanc.com:8080/]] for an [[example of this|http://trubanc.com:8080/doc/plain-english.html]].)
+  * **Triple-Signed Receipts**. Client and server are able to agree on balances while simultaneously not storing any transaction history. No digital assets can ever be transferred or withdrawn without an authorizing signature from the account owner. (Account transfers are received via inbox. See [[Loom|http://loom.cc/]] or Bill St. Clair's excellent [[Trubanc|http://trubanc.com:8080/]] for an [[example of this|http://trubanc.com:8080/doc/plain-english.html]].)
 
   * Open Transactions also features **markets**. Any two asset types can be traded against each other. The markets are full-featured and include **limit orders, stop orders, fill-or-kill, day orders** (date ranges), and **stop limits**.
 
