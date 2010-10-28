@@ -5,7 +5,7 @@ WHAT IS **"Open Transactions"** ?
 Featuring:
   * **Untraceable Digital Cash** (real blinded tokens).
   * **Pseudonymous User Accounts** ("account" == PGP key).
-  * Many **Financial Instruments** ([[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers, invoices, etc).
+  * Many **Financial Instruments** ([[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers, invoices, transfers, etc).
   * **Anyone An Issuer** ([[Ricardian-style Contracts|Sample Currency Contract]])
   * **Triple-Signed Receipts**
   * **Basket Currencies**
