@@ -266,35 +266,13 @@ it is actually a new token each time. And it has no idea where it came from.
 
 *THE TRANSPORT LAYER...*
 
-> What's your take on open web standards? I noticed that OT implements its own
-> low-level protocol. I believe it would help adoption if it worked over
-> HTTP(S), don't you agree?
+-- *The Open Transactions library itself is entirely agnostic to transport!* All messages serialize to a string and you can transport them however you wish. 
 
-I think open web standards are a load of horse shit.
+-- The Server, API, and Test Client currently have build options for *two different modes of transport*: (*OTMessage->Xml-Rpc->HTTP*), which is the preferred mode, and (*OTMessage->TCP->SSL*) which is the default mode.
 
-Just kidding.
+-- So yes, Open Transactions is available as a Web Service, and the library does all the heavy lifting of generating and processing the OTMessages.
 
-Good news:
-
-*1) The Open Transactions library is entirely agnostic to the transport layer!* Open Transactions uses PGP-signed XML internally for all of its files and messages. But the actual TRANSPORT of those messages is not described by the library at all.  So any software could be written using this library, with any transport layer that you wish.
-
-*3) All classes serialize to an XML string, including the messages in the protocol.* (Like the samples posted on this wiki.)
-
-4) The transport code is limited to the server and test client. They communicate by establishing an OpenSSL connection and sending the XML messages back and forth. Here is the structure of it:
-
-Client request:
-CLIENT ==> *OT Classes ==> Signed XML ==>* (TRANSPORT / STORAGE of choice) ==> *Signed XML ==> OT Classes* ==> SERVER
-
-Server response:
-SERVER ==> *OT Classes ==> Signed XML ==>* (TRANSPORT / STORAGE of choice) ==> *Signed XML ==> OT Classes* ==> CLIENT
-
-*The current implementation uses SSL for transport, and the filesystem for storage.* But there's no reason why the library couldn't be used with HTTP and CouchDB, or Freenet, or any other protocols. In fact this would be very easy to do, since in that case the entire protocol would consist of only two messages: REQUEST and RESPONSE (as above.) 
-
-Why only two messages? *The XML contents, and their construction and processing, are handled internally by the Open Transactions library.* As long as the transport layer sends the OTMessages back and forth, nothing more is necessary. My point? You can transport the messages however you want, but _you will still need to use the Open Transactions library to process those messages on either end, since it implements the digital cash and other instruments._
-
-*5) Most developers will be calling the API anyway* (such as the JNI interface,) and in those cases, the transport details will be handled behind the scenes anyway. Those developers will just call the high-level functions on the API such as _"deposit"_ and _"withdraw"_.
-
-*6) Most likely the first commercial server will feature an HTTPS interface,* if for no other reason than to exchange tokens anonymously for people who are too paranoid to open an account.
+-- In most cases, the developers will make easy calls to the API, which will abstract away the HTTP calls that are being made behind the scenes to transfer the messages. 
 
 ----------------------------------------------------------------------------------------
 
