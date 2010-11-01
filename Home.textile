@@ -14,7 +14,8 @@ Featuring:
   * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now available.)
   * Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
   * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
-
+  * Soon: Multi-signer Escrow
+ 
 Please see the *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*  
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
