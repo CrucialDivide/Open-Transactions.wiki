@@ -383,43 +383,27 @@ All supported platforms come with easy makefiles, project files, and instruction
 
 ----------------------------------------------------------------------------------------
 
-*WHY WASN'T IT WRITTEN IN RUBY / PYTHON / PHP / PERL ?*
+*RUBY / PYTHON / PHP / PHP ?*
 
-The primary reason is because *Lucre itself is written in C++ and Java,* and Open Transactions
-was originally conceived as a usable wrapper for Lucre. (Lucre is what does the actual math for the
-untraceable properties of the digital cash.) 
+Open Transactions now comes with Native APIs for:
+
+Java, Ruby, Python, Perl, PHP, C, C++, Obj-C, C#, Tcl, and Lisp.
+
+Open Transactions was written in C++ because *Lucre itself is written in C++ and Java,* and Open Transactions was originally conceived as a usable wrapper for Lucre. (Lucre is what does the actual math for the untraceable properties of the digital cash.) 
 
 
-*What about problems with portability?*
+*How about portability?*
 
-The software now builds and runs on Android, Windows, Mac OS X, FreeBSD, and Linux. It also has a Java JNI interface.
+The software now builds and runs on Mac OS X, FreeBSD, Linux, Android, and Windows. 
+It also comes with Native APIs for many languages (see above.)
 
 
 ----------------------------------------------------------------------------------------
 
 *HOW DO I USE IT WITH A _RUBY_ PROJECT, OR _PYTHON_, OR _JAVA_?*
 
-There is now a _high-level API_ available to _*Ruby, Python, Java, C++,*_ and other developers... (The API is written in C++)
-
-_Ruby developers can call the OT API like any other native library._ In fact the Ruby libraries themselves are 
-written in C. You can use Open Transactions in exactly the same way. Here are easy instructions from ruby-doc.org: 
-[[http://ruby-doc.org/docs/ProgrammingRuby/html/ext_ruby.html]]
-
-The same is true of Python: [[http://docs.python.org/extending/index.html]]
-
-There is also a great tool for helping you to interface with these languages: [[http://www.swig.org/]]
-
-...Open Transactions also comes with a JNI interface, making the API available also within the 
-_*Java Virtual Machine*_, in the Java language.
-
-_*Ruby developers can also use JRuby*, which makes the JNI interface available to Ruby developers who prefer the JVM._
-
-_Similarly, *Python developers can also use OT with the JVM* by writing their code in Jython, which
-makes the JNI interface available to software written in Python:_ [[http://jython.org/]]
-
-The library itself (and the high-level API) can also be directly called from many other languages,
-just as it is being called from Java already. So hopefully developers of all stripes, platforms, and
-languages will find value in Open Transactions for their projects.
+See the API instructions available here:
+https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/A-README.txt
 
 NOTE: I will be very responsive to developer requests regarding the API.
 
@@ -468,9 +452,7 @@ also written in C++ (and Java.)
 
 So Lucre itself would also need to be converted, whether by hand or using a tool.
 
-NOTE: Now that the high-level interface is available in C++ and Java, it would
-be easy to make this interface available in C as well. But of course, the rest of
-the library internally would still be in C++.
+NOTE: There is now a C function API that comes with Open Transactions.
 
 ----------------------------------------------------------------------------------------
 
