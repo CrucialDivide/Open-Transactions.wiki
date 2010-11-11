@@ -49,7 +49,7 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * **All communications are secured with OpenSSL.** All messages are also signed and encrypted. All transactions require signatures from relevant parties including the server. 
 
-  * Open Transactions is **open-source**, written in C++, object-oriented, and includes a **high-level API** in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.** (Also supporting JRuby for Ruby developers, Jython for Python, and any other language that supports the JVM.)
+  * Open Transactions is **open-source**, written in C++, object-oriented, and includes **Native APIs** for **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.** (Also supporting JRuby, Jython, and any other language that works on the JVM.)
 
   * The software is fully **cross-platform**: **Linux, Mac OS X, FreeBSD, Android, and Windows** are supported with makefiles, project files, and instructions.
 
