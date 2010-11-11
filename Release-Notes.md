@@ -12,6 +12,9 @@ NOTES on the Version:
             transport (though XmlRpc is probably the last form we'll ever
             need.)
 
+            The build process has been greatly simplified, and many Makefiles
+            were made redundant and removed.
+
    0.30 --- MAJOR RELEASE! Markets, Payment Plans, and OT as a Web Service!
 
           *** Open Transactions is now officially a WEB SERVICE! The server,
