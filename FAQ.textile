@@ -338,20 +338,23 @@ you the high-speed anonymous download that you were doing through my computer's 
 Open Transactions now supports a high-level interface...
 
 OTLib
-The OTLib folder contains the main library, libOTLib.a, which includes most of the classes (but no socket code.)
+The OTLib folder contains the main library, libOTLib.a, which includes most of the classes (but no transport code.)
 (OTLib is the "low level interface.")
 
-CPP_API
+API
 Once you build that, the testwallet folder can be built EITHER as a command-line test client (testwallet.exe), OR as
-ANOTHER library, libOTAPI.a, which includes the first lib PLUS the socket code in SSL, as well as the high-level
-interface in C++.  (Just include "OpenTransactions.h" whenever you link to this.)
+ANOTHER library, libOTAPI.a, which includes the first lib PLUS the transport code, as well as the C and C++ APIs.
+Whenever you link to this static lib, include OTAPI.h for the C functions, and OpenTransactions.h for the C++ class.
 
-JNI_API
-Once you build that, the testwallet folder also contains a JNI project that builds a native code DLL for Java that
-wraps the above library, called libOT_JNI_API.jnilib.  Once you build that, you can call it using the included Java
-class, OpenTransactionsJNI.java.
+Other languages...
+You can also build the testwallet folder for other languages, like this:
+make -f Makefile.API PLATFORM=darwin LANGUAGE=perl5
+make -f Makefile.API PLATFORM=linux LANGUAGE=java
+make -f Makefile.API PLATFORM=freebsd LANGUAGE=lisp TRANSPORT=XmlRpc
+Etc...
 
-For the high-level functions available to you, check out OpenTransactionsJNI.java or OpenTransactions.h.
+See the API instructions available here:
+https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/A-README.txt
 
 NOTE: I will be very responsive to developer needs on this high-level interface.
 
