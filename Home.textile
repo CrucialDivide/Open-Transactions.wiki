@@ -11,8 +11,8 @@ Featuring:
   * **Basket Currencies**
   * NEW! **Markets with Trades**
   * NEW! **Payment Plans**
-  * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now available.)
   * NEW! *Native API* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
+  * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now available.)
   * Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
   * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
   * Soon: Multi-signer Escrow
