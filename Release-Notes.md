@@ -1,6 +1,7 @@
 WHAT IS **"Open Transactions"** ?
-* It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
-* Including an operational **API**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
+
+It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
+Including an operational **API**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
 
 Featuring:
 **Untraceable Digital Cash** (real blinded tokens).
