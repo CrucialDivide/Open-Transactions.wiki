@@ -3,7 +3,7 @@
 WHAT IS 'Open Transactions' ?
 
 It's a solid, easy-to-use, FINANCIAL CRYPTO and DIGITAL CASH LIBRARY.
-Including an operational API, SERVER and CLIENT.
+Including an operational API, SERVER and testCLIENT.
 
 Featuring: 
     -- Untraceable Digital Cash (real blinded tokens). 
