@@ -12,6 +12,7 @@ Featuring:
   * NEW! **Markets with Trades**
   * NEW! **Payment Plans**
   * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now available.)
+  * NEW! Native API now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
   * Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
   * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
   * Soon: Multi-signer Escrow
@@ -48,7 +49,7 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * **All communications are secured with OpenSSL.** All messages are also signed and encrypted. All transactions require signatures from relevant parties including the server. 
 
-  * Open Transactions is **open-source**, written in C++, object-oriented, and includes a **high-level API** in C++ as well as a **[[JNI Interface]]** for Java. (Also supporting JRuby for Ruby developers, Jython for Python, and any other language that supports the JVM.)
+  * Open Transactions is **open-source**, written in C++, object-oriented, and includes a **high-level API** in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.** (Also supporting JRuby for Ruby developers, Jython for Python, and any other language that supports the JVM.)
 
   * The software is fully **cross-platform**: **Linux, Mac OS X, FreeBSD, Android, and Windows** are supported with makefiles, project files, and instructions.
 
