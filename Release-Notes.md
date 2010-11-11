@@ -1,27 +1,25 @@
 WHAT IS **"Open Transactions"** ?
-  * It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
-  * Including an operational **API**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
+* It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
+* Including an operational **API**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
 
 Featuring:
-  * **Untraceable Digital Cash** (real blinded tokens).
-  * **Pseudonymous User Accounts** ("account" == PGP key).
-  * Many **[[Financial Instruments|Instruments]]** ([[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers, invoices, transfers, etc).
-  * **Anyone An Issuer** ([[Ricardian-style Contracts|Sample Currency Contract]])
-  * **Triple-Signed Receipts**
-  * **Basket Currencies**
-  * NEW! **Markets with Trades**
-  * NEW! **Payment Plans**
-  * NEW! *Native API* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
-  * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now available.)
-  * Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
-  * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
-  * Soon: Multi-signer Escrow
+**Untraceable Digital Cash** (real blinded tokens).
+**Pseudonymous User Accounts** ("account" == PGP key).
+Many **[[Financial Instruments|Instruments]]** ([[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers, invoices, transfers, etc).
+**Anyone An Issuer** ([[Ricardian-style Contracts|Sample Currency Contract]])
+**Triple-Signed Receipts**
+**Basket Currencies**
+NEW! **Markets with Trades**
+NEW! **Payment Plans**
+NEW! *Native API* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
+NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now available.)
+Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
+Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
+Soon: Multi-signer Escrow
  
 Please see the *[[Wiki|Home]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
 NOTES on the Version:
-
-// ---------------------------------------------------------------------
 
   0.31 --- Native API, with easy Makefiles, added for: 
             Java, Lisp, Ruby, Python, Perl, PHP, C, C++, Objective-C, C#,
