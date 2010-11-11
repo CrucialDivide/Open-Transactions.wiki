@@ -1,3 +1,4 @@
+<pre>
 <code>
 WHAT IS **"Open Transactions"** ?
 
@@ -19,6 +20,7 @@ Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Deb
 Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
 Soon: Multi-signer Escrow
  </code>
+</pre>
 
 Please see the *[[Wiki|Home]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
