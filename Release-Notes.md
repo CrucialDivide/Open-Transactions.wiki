@@ -19,9 +19,7 @@ NOTES on the Version:
 
           *** Open Transactions is now officially a WEB SERVICE! The server,
               client, and API now support *XML-RPC/HTTP*, in addition to the
-              TCP/SSL mode from before. Open Transactions also now comes with
-              an easy mechanism for substituting your own transport mechanism,
-              using a callback function. (ALL transport protocols are welcome.)
+              TCP/SSL mode from before.
 
           *** Open Transactions now supports real MARKETS with 2-way trades!
               These markets are full-featured, and allow for LIMIT orders,
