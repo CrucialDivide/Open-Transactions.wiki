@@ -1,5 +1,14 @@
-API:  OpenTransactions.h + libOTAPI.lib  (C++)
-API:  OpenTransactionsJNI.java + libOT_JNI_API.jnilib (Java / JNI interface)
+
+NEW CLASSES (v0.31):
+OTCron
+OTCronItem
+OTPaymentPlan
+OTTrade
+OTMarket
+OTOffer
+OTAgreement
+OTTrackable
+
 
 BASIC DATA TYPES
 OTData
