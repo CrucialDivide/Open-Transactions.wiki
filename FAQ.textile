@@ -386,7 +386,7 @@ All supported platforms come with easy makefiles, project files, and instruction
 
 ----------------------------------------------------------------------------------------
 
-*RUBY / PYTHON / PHP / PHP ?*
+*RUBY / PYTHON / PHP / Java ?*
 
 Open Transactions now comes with Native APIs for:
 
