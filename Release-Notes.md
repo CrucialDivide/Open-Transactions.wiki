@@ -1,3 +1,4 @@
+<code>
 WHAT IS **"Open Transactions"** ?
 
 It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
@@ -17,7 +18,8 @@ NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now ava
 Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
 Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
 Soon: Multi-signer Escrow
- 
+ </code>
+
 Please see the *[[Wiki|Home]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
 NOTES on the Version:
