@@ -1,24 +1,39 @@
 <pre>
 <code>
-WHAT IS **"Open Transactions"** ?
+WHAT IS 'Open Transactions' ?
 
-It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
-Including an operational **API**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
+It's a solid, easy-to-use, FINANCIAL CRYPTO and DIGITAL CASH LIBRARY.
+Including an operational API, SERVER and CLIENT.
 
-Featuring:
-**Untraceable Digital Cash** (real blinded tokens).
-**Pseudonymous User Accounts** ("account" == PGP key).
-Many **[[Financial Instruments|Instruments]]** ([[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers, invoices, transfers, etc).
-**Anyone An Issuer** ([[Ricardian-style Contracts|Sample Currency Contract]])
-**Triple-Signed Receipts**
-**Basket Currencies**
-NEW! **Markets with Trades**
-NEW! **Payment Plans**
-NEW! *Native API* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
-NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now available.)
-Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
-Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
-Soon: Multi-signer Escrow
+Featuring: 
+    -- Untraceable Digital Cash (real blinded tokens). 
+    -- Pseudonymous User Accounts ('account' == PGP key). 
+    -- Many Financial Instruments (cheques, cash, vouchers, invoices...)
+    -- Anyone An Issuer (Ricardian-style Contracts) 
+    -- Triple-Signed Receipts 
+    -- Basket Currencies
+    -- NEW! Markets with Trades
+    -- NEW! Payment Plans 
+    -- NEW! Native API for Java, Ruby, Python, PHP, Perl, C, 
+       C++, Objective-C, C#, Tcl, and LISP
+    -- NEW! XmlRpc/HTTP transport layer (build option)
+    -- Soon: Stocks that pay dividends, Bonds that pay interest,
+       and even Collateralized Debt Obligations.
+    -- Soon: 2-D Barcodes to make possible 'Any screen a cash
+       register' and 'Any camera phone a customer.'
+
+Please see the Project page:
+http://github.com/FellowTraveler/Open-Transactions/wiki
+
+FAQ:
+http://github.com/FellowTraveler/Open-Transactions/wiki/FAQ
+
+Business Cases:
+http://github.com/FellowTraveler/Open-Transactions/wiki/Business-Cases
+
+"Seeking developers to contribute by writing client software and doing
+other integrations!  I will support you on the OT API. Let's make this
+happen!" -Fellow Traveler
  </code>
 </pre>
 
