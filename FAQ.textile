@@ -191,9 +191,9 @@ incorporates all of these ideas.
  
 ----------------------------------------------------------------------------------------
 
-*HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _TRUBANC_?*
+*HOW DOES _OPEN TRANSACTIONS_ COMPARE TO TRULEDGER (formerly _TRUBANC_)?*
 
-The Open Transactions protocol for account-to-account transfers is like the one in Trubanc. Bill St. Clair made a big contribution with his work on "Trubanc":http://trubanc.com:8080/
+The Open Transactions protocol for account-to-account transfers is like the one in Truledger. Bill St. Clair made a big contribution with his work on "Truledger":http://truledger.com:8080/
 
 When using the ACCOUNT TRANSFER instrument (instead of cheques, or cash) these are the signatures that are received by all parties:
 
@@ -218,7 +218,7 @@ THE SERVER
 
 You can see why we call it "TRIPLE SIGNED RECEIPTS" for account transfer!
 
-For more info, check out Bill St. Clair's document:  [[http://trubanc.com:8080/doc/plain-english.html]]
+For more info, check out Bill St. Clair's document:  [[http://truledger.com:8080/doc/plain-english.html]]
 
 ----------------------------------------------------------------------------------------
 
@@ -292,7 +292,7 @@ it is actually a new token each time. And it has no idea where it came from.
 
 - I assume this will eventually move towards some distributed db / data haven in the cloud. 
    (I would like to integrate with such a project. This is another great opportunity IMO -- 
-    integrating digital cash with anonymous networks.)
+    integrating digital cash with distributed data stores and anonymous networks.)
 
 - CouchDB seems like a great fit (field / value pairs). But I want this decision to be made
    based on security considerations. Though it should be safe since everything is signed
