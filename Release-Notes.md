@@ -41,8 +41,43 @@ Please see the *[[Wiki|Home]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
 NOTES on the Version:
 
-  0.31 --- Native API, with easy Makefiles, added for: 
-            Java, Lisp, Ruby, Python, Perl, PHP, C, C++, Objective-C, C#,
+ 0.33 --- Slicker build process. This release is all about having an EASY BUILD PROCESS, 
+            and is based on real-world feedback I've been getting from YOU, my testers: 
+
+        *   For ALL users: XmlRpc++ is now part of the distribution, and is part of the 
+             build process. Various users had trouble installing this library separately, 
+             so I integrated it into the project. Now it's built-in! 
+        *   For ALL users: Platform now auto-detected by MUCH easier/slicker Makefiles. 
+             (And as with the last release, I was able to eliminate several Makefiles.) 
+             To build (from main folder), just type: 
+             make 
+             (You may prefer 'make rpc', to build in the preferred XmlRpc mode.) 
+         *   To build the API: 
+             cd testwallet; 
+             make -f Makefile.API TRANSPORT=XmlRpc LANGUAGE=c 
+             make -f Makefile.API TRANSPORT=XmlRpc LANGUAGE=ruby 
+             make -f Makefile.API TRANSPORT=XmlRpc LANGUAGE=java 
+             make -f Makefile.API TRANSPORT=XmlRpc LANGUAGE=python 
+             make -f Makefile.API TRANSPORT=XmlRpc LANGUAGE=perl5 
+             make -f Makefile.API TRANSPORT=XmlRpc LANGUAGE=php5 
+             make -f Makefile.API TRANSPORT=XmlRpc LANGUAGE=lisp 
+             Etc... 
+             Slick, eh? In all the above cases, the platform is automatically detected. 
+             See testwallet/API-README.txt for more notes. 
+
+        *   For MAC users: The Makefiles had been using the wrong location for OpenSSL 
+             (at least, for the Macports 1.0.0a version) so I fixed this. The previous 
+             Makefiles referenced the default location, where (the wrong) version 0.9.8 
+             can be found. (The new version looks in /opt, as used by MacPorts.) 
+
+         *   For LINUX users: Now, OT attempts to link 64-bit libs where appropriate. 
+
+         *   For FREEBSD users: The full new Makefile is now FULLY operational on 
+             FreeBSD, including the utilities "createmint.exe" and "signcontract.exe", 
+             which were previously unsupported on FreeBSD. 
+
+  0.31 --- **Native API**, with easy Makefiles, added for: 
+            **Java, Lisp, Ruby, Python, Perl, PHP, C, C++, Objective-C, C#,**
             and Tcl. Also supporting JRuby, Jython, and any other languages
             on the JVM. 
 
