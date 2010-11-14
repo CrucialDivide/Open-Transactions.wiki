@@ -29,7 +29,7 @@ The other digital financial instruments are much the same as their paper equival
 - digital *cheque* (a signed message, given to the recipient, authorizing bank to transfer funds when presented),
 - digital *vouchers* (like a cashier’s cheque. Funds are transferred to bank, who then issues a cheque. Bank becomes payer.),
 - digital *cash* (Like a real cash withdrawal. Funds are transferred to bank, who then issues blinded, untraceable, bearer certificates),
-*Coming soon: 2-way trades and re-occurring billing.*
+*New: 2-way trades and re-occurring billing* are also now functional!
 
 *Remember, _physical_ cash is not the actual value, it is only a transfer mechanism.* YOU have to trust your government that your physical cash is BACKED with real value. (Whether that is gold, or silver, or "their full faith and credit" or whatever they claim that their currency is backed with.)
 
