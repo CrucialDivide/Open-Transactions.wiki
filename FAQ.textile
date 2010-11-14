@@ -127,7 +127,7 @@ I would like to see the server side of OT become completely distributed as well.
 Another advantage of Bitcoin: 
 * Currency backing cannot be counterfeited.
 
-Bitcoin is curiously similar to gold -- perfectly fungible, evenly divisible, stores value in some esoteric way (so far), can't be counterfeited, can't be printed en masse by national governments...
+Bitcoin is curiously similar to gold -- perfectly fungible, stores value in some esoteric way (so far), can't be counterfeited, can't be printed en masse by national governments...
 
 
 Disadvantages of Bitcoin:
