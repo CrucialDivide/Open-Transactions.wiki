@@ -161,7 +161,7 @@ As far as I know, e-gold and other outfits like it specialize primarily in one s
 
 Open Transactions supports account transfer, _and_ digital cheques, _and_ digital cash.
 
-An outfit like Pecunix (btw, they are no relation to this project) could potentially _use_ this software to issue cash backed in their gold. Also, there is nothing to prevent other, 3rd-party entities from issuing "Pecunix and E-Gold BASED" currencies on an Open Transaction server. In that case, the issuer is merely a third party whose currency contract promises to be backed with [name your favorite digital gold currency].
+An outfit like Pecunix (btw, they are no relation to this project) could potentially _use_ this software to issue cash backed in their gold. Also, there is nothing to prevent other, 3rd-party entities from issuing Pecunix or E-Gold _backed_ currencies on an Open Transaction server. In that case, the issuer is merely a third party whose currency contract promises to be backed with [name your favorite digital gold currency].
 
 In that case, people could simply connect to the server and trade those currencies, even without the direct involvement of entities such as E-Gold or Pecunix. It's now between the trader, the server operator, and the issuer (and the exchanger.)  *Pecunix, in this scenario, would serve as the backing for the currency, but would have no direct involvement with the operation of the transaction server itself* (or, even, with the issuer, since the two could deal through the various exchangers in the various local jurisdictions.)
 
