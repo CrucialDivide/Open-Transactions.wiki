@@ -1,7 +1,4 @@
 
-* [[Read about cheques.|Sample Cheque]]
-* [[Read about cash.|Sample Cash]]
-
 THE FUNCTIONS available in this API are also available in many other languages, since Open Transactions uses SWIG to auto-generate wrappers. Thus, these functions are available in Java, Ruby, Python, C, Objective-C, C#, Perl, PHP, Tcl, LISP, etc...
 
 You will notice that nearly all of the parameters are passed via string, which makes things easier.
@@ -697,3 +694,9 @@ int OT_API_ProcessSockets(void);	// Probably not necessary in HTTP mode.
 // --------------------------------------------------------------------
 </code>
 </pre>
+
+
+* [[Read about cheques.|Sample Cheque]]
+* [[Read about cash.|Sample Cash]]
+
+
