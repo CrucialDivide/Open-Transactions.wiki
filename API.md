@@ -1,4 +1,3 @@
-
 THE FUNCTIONS available in this API are also available in many other languages, since Open Transactions uses SWIG to auto-generate wrappers. Thus, these functions are available in Java, Ruby, Python, C, Objective-C, C#, Perl, PHP, Tcl, LISP, etc...
 
 You will notice that nearly all of the parameters are passed via string, which makes things easier.
@@ -449,7 +448,7 @@ void OT_API_notarizeTransfer(const char * SERVER_ID,
 // If a pending transfer is in my inbox, or a new receipt, I might want to see
 // that.  This message asks the server to send me the latest copy of the inbox
 // for any given account (and will save it to my local storage, so I can then
-// load it using OT_API_LoadInbox, which I haven't written yet.
+// load it using OT_API_LoadInbox.)
 /* 
  NOTE: the test client, upon receiving a @getInbox response from the server, 
  will automatically process that into a processInbox command back to the server, 
