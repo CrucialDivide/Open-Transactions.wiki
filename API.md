@@ -7,7 +7,7 @@ See API-Readme.txt for instructions on building for your language.
 
 If you want a high level interface in C++, include OpenTransactions.h instead of OTAPI.h; the interface will be a C++ class.
 
-If you want to go deeper, OT itself is a C++ class library, and you can look at the code in OTAPI.cpp and OpenTransactions.cpp to see exactly how those classes are used to accomplish the various functions of the API. I hope to have all of the classes documented on this Wiki or somewhere soon, but in the meantime, the API documentation provided here should be a great help to developers...
+If you want to go deeper, OT itself is a C++ [[class library|List of Classes]], and you can look at the code in OTAPI.cpp and OpenTransactions.cpp to see exactly how those classes are used to accomplish the various functions of the API. I hope to have all of the classes documented on this Wiki or somewhere soon, but in the meantime, the API documentation provided here should be a great help to developers...
 
 <pre>
 <code>
@@ -39,40 +39,6 @@ int OT_API_Init(const char * szClientPath); // actually returns BOOL
 
 int OT_API_LoadWallet(const char * szPath); // actually returns BOOL
 
-
-
-
-// --------------------------------------------------
-
-// NOTE:  THE BELOW FUNCTIONS *DO NOT* SEND ANY MESSAGE TO THE SERVER,
-//        BUT RATHER, THEY ONLY QUERY FOR DATA FROM LOCAL STORAGE.
-//
-// Often a server response will cause a change to the data in local storage.
-// These functions allow you to re-load that data so your GUI can reflect
-// the updates to those files.
-
-int OT_API_GetNymCount(void);
-int OT_API_GetServerCount(void);
-int OT_API_GetAssetTypeCount(void);
-int OT_API_GetAccountCount(void);
-
-const char * OT_API_GetNym_ID(int nIndex); // based on Index (above 4 functions) this returns the Nym's ID
-const char * OT_API_GetNym_Name(const char * NYM_ID); // Returns Nym Name (based on NymID)
-
-const char * OT_API_GetServer_ID(int nIndex); // based on Index (above 4 functions) this returns the Server's ID
-const char * OT_API_GetServer_Name(const char * SERVER_ID); // Return's Server's name (based on server ID)
-
-const char * OT_API_GetAssetType_ID(int nIndex); // returns Asset Type ID (based on index from GetAssetTypeCount)
-const char * OT_API_GetAssetType_Name(const char * ASSET_TYPE_ID); // Returns asset type name based on Asset Type ID
-
-// You already have accounts in your wallet (without any server communications)
-// and these functions allow you to query the data members of those accounts.
-//
-const char * OT_API_GetAccountWallet_ID(int nIndex);	 // returns a string containing the account ID, based on index.
-const char * OT_API_GetAccountWallet_Name(const char * ACCOUNT_ID);	 // returns the account name, based on account ID.
-const char * OT_API_GetAccountWallet_Balance(const char * ACCOUNT_ID);	 // returns the account balance, based on account ID.
-const char * OT_API_GetAccountWallet_Type(const char * ACCOUNT_ID);	 // returns the account type (simple, issuer, etc)
-const char * OT_API_GetAccountWallet_AssetTypeID(const char * ACCOUNT_ID);	 // returns asset type of the account
 
 
 /*
@@ -169,113 +135,6 @@ const char * OT_API_LoadOutbox(const char * SERVER_ID,
 
 
 // --------------------------------------------------------------
-/*
- SO HOW WOULD YOU **USE** THIS?  To process your inbox...
- 
- -- First you call OT_API_getInbox to grab the latest inbox from the server.
- 
- -- Then you call OT_API_LoadInbox to load it from local storage.
- 
- (During this time, your user has the opportunity to peruse the
- inbox, and to decide which transactions therein he wishes to 
- accept or reject.)
- 
- -- Then call OT_API_Ledger_CreateResponse in order to create a
- 'response' ledger for that inbox, which will be send to the server.
- 
- -- Then call OT_API_Ledger_GetCount (pass it the inbox) to find out how many 
- transactions are inside of it.  Use that count to LOOP through them...
- 
- -- Use OT_API_Ledger_GetTransactionByIndex to grab each transaction as
- you iterate through the inbox.
- 
- -- Call OT_API_Transaction_CreateResponse to create a response for each
- transaction, accepting or rejecting it, and adding it to the response
- ledger.
- 
- -- Finally, call OT_API_processInbox to send that response ledger to the
- server and process the various items.
- */
-
-int OT_API_Ledger_GetCount(const char * SERVER_ID,
-						   const char * USER_ID,
-						   const char * ACCOUNT_ID,
-						   const char * THE_LEDGER); // Returns number of transactions within.
-
-
-// -----------------------------------------------------------------------
-// Creates a new 'response' ledger, set up with the right Server ID, etc, so you can
-// add the 'response' transactions to it, one by one. (Pass in the original ledger  
-// that you are responding to, as it uses the data from it to set up the response.)
-//
-const char * OT_API_Ledger_CreateResponse(const char * SERVER_ID,
-										  const char * USER_ID,
-										  const char * ACCOUNT_ID,
-										  const char * ORIGINAL_LEDGER); 
-
-
-// -------------------------------------------------------------------------
-// Lookup a transaction or its ID (from within a ledger) based on index or
-// transaction number.
-//
-const char * OT_API_Ledger_GetTransactionByIndex(const char * SERVER_ID,
-												 const char * USER_ID,
-												 const char * ACCOUNT_ID,
-												 const char * THE_LEDGER,
-												 int nIndex); // returns transaction by index.
-
-const char * OT_API_Ledger_GetTransactionByID(const char * SERVER_ID,
-											  const char * USER_ID,
-											  const char * ACCOUNT_ID,
-											  const char * THE_LEDGER,
-											  const char * TRANSACTION_NUMBER); // returns transaction by ID.
-
-const char * OT_API_Ledger_GetTransactionIDByIndex(const char * SERVER_ID,
-												   const char * USER_ID,
-												   const char * ACCOUNT_ID,
-												   const char * THE_LEDGER,
-												   int nIndex); // returns transaction number by index.
-
-
-// --------------------------------------------------------------
-// Add a transaction to a ledger.
-//
-const char * OT_API_Ledger_AddTransaction(const char * SERVER_ID,
-										  const char * USER_ID,
-										  const char * ACCOUNT_ID,
-										  const char * THE_LEDGER,
-										  const char * THE_TRANSACTION);
-
-
-// --------------------------------------------------------------
-// Create a 'response' transaction, that will be used to indicate my
-// acceptance or rejection of another transaction. Usually an entire
-// ledger full of these is sent to the server as I process the various
-// transactions in my inbox.
-//
-const char * OT_API_Transaction_CreateResponse(const char * SERVER_ID,
-											   const char * USER_ID,
-											   const char * ACCOUNT_ID,
-											   const char * RESPONSE_LEDGER, // To be sent to the server...
-											   const char * ORIGINAL_TRANSACTION, // Responding to...?
-											   int BOOL_DO_I_ACCEPT);   // 0 or 1  (OT_TRUE or OT_FALSE.)
-
-
-
-
-// Get Transaction Type  (internally uses GetTransactionTypeString().)
-const char * OT_API_Transaction_GetType(const char * SERVER_ID,
-										const char * USER_ID,
-										const char * ACCOUNT_ID,
-										const char * THE_TRANSACTION);
-
-
-
-
-
-
-// --------------------------------------------------------------------
-
 
 
 
@@ -673,6 +532,148 @@ void OT_API_depositCheque(const char * SERVER_ID,
 // So feel free to ask for what you need on the API, and I'll add it for you.
 //
 
+
+
+
+
+
+
+/ --------------------------------------------------
+
+// NOTE:  THE BELOW FUNCTIONS *DO NOT* SEND ANY MESSAGE TO THE SERVER,
+//        BUT RATHER, THEY ONLY QUERY FOR DATA FROM LOCAL STORAGE.
+//
+
+
+
+// Often a server response will cause a change to the data in local storage.
+// These functions allow you to re-load that data so your GUI can reflect
+// the updates to those files.
+
+int OT_API_GetNymCount(void);
+int OT_API_GetServerCount(void);
+int OT_API_GetAssetTypeCount(void);
+int OT_API_GetAccountCount(void);
+
+const char * OT_API_GetNym_ID(int nIndex); // based on Index (above 4 functions) this returns the Nym's ID
+const char * OT_API_GetNym_Name(const char * NYM_ID); // Returns Nym Name (based on NymID)
+
+const char * OT_API_GetServer_ID(int nIndex); // based on Index (above 4 functions) this returns the Server's ID
+const char * OT_API_GetServer_Name(const char * SERVER_ID); // Return's Server's name (based on server ID)
+
+const char * OT_API_GetAssetType_ID(int nIndex); // returns Asset Type ID (based on index from GetAssetTypeCount)
+const char * OT_API_GetAssetType_Name(const char * ASSET_TYPE_ID); // Returns asset type name based on Asset Type ID
+
+// You already have accounts in your wallet (without any server communications)
+// and these functions allow you to query the data members of those accounts.
+//
+const char * OT_API_GetAccountWallet_ID(int nIndex);	 // returns a string containing the account ID, based on index.
+const char * OT_API_GetAccountWallet_Name(const char * ACCOUNT_ID);	 // returns the account name, based on account ID.
+const char * OT_API_GetAccountWallet_Balance(const char * ACCOUNT_ID);	 // returns the account balance, based on account ID.
+const char * OT_API_GetAccountWallet_Type(const char * ACCOUNT_ID);	 // returns the account type (simple, issuer, etc)
+const char * OT_API_GetAccountWallet_AssetTypeID(const char * ACCOUNT_ID);	 // returns asset type of the account
+
+
+
+/*
+ SO HOW WOULD YOU **USE** THIS?  To process your inbox...
+ 
+ -- First you call OT_API_getInbox to grab the latest inbox from the server.
+ 
+ -- Then you call OT_API_LoadInbox to load it from local storage.
+ 
+ (During this time, your user has the opportunity to peruse the
+ inbox, and to decide which transactions therein he wishes to 
+ accept or reject.)
+ 
+ -- Then call OT_API_Ledger_CreateResponse in order to create a
+ 'response' ledger for that inbox, which will be send to the server.
+ 
+ -- Then call OT_API_Ledger_GetCount (pass it the inbox) to find out how many 
+ transactions are inside of it.  Use that count to LOOP through them...
+ 
+ -- Use OT_API_Ledger_GetTransactionByIndex to grab each transaction as
+ you iterate through the inbox.
+ 
+ -- Call OT_API_Transaction_CreateResponse to create a response for each
+ transaction, accepting or rejecting it, and adding it to the response
+ ledger.
+ 
+ -- Finally, call OT_API_processInbox to send that response ledger to the
+ server and process the various items.
+ */
+
+int OT_API_Ledger_GetCount(const char * SERVER_ID,
+						   const char * USER_ID,
+						   const char * ACCOUNT_ID,
+						   const char * THE_LEDGER); // Returns number of transactions within.
+
+
+// -----------------------------------------------------------------------
+// Creates a new 'response' ledger, set up with the right Server ID, etc, so you can
+// add the 'response' transactions to it, one by one. (Pass in the original ledger  
+// that you are responding to, as it uses the data from it to set up the response.)
+//
+const char * OT_API_Ledger_CreateResponse(const char * SERVER_ID,
+										  const char * USER_ID,
+										  const char * ACCOUNT_ID,
+										  const char * ORIGINAL_LEDGER); 
+
+
+// -------------------------------------------------------------------------
+// Lookup a transaction or its ID (from within a ledger) based on index or
+// transaction number.
+//
+const char * OT_API_Ledger_GetTransactionByIndex(const char * SERVER_ID,
+												 const char * USER_ID,
+												 const char * ACCOUNT_ID,
+												 const char * THE_LEDGER,
+												 int nIndex); // returns transaction by index.
+
+const char * OT_API_Ledger_GetTransactionByID(const char * SERVER_ID,
+											  const char * USER_ID,
+											  const char * ACCOUNT_ID,
+											  const char * THE_LEDGER,
+											  const char * TRANSACTION_NUMBER); // returns transaction by ID.
+
+const char * OT_API_Ledger_GetTransactionIDByIndex(const char * SERVER_ID,
+												   const char * USER_ID,
+												   const char * ACCOUNT_ID,
+												   const char * THE_LEDGER,
+												   int nIndex); // returns transaction number by index.
+
+
+// --------------------------------------------------------------
+// Add a transaction to a ledger.
+//
+const char * OT_API_Ledger_AddTransaction(const char * SERVER_ID,
+										  const char * USER_ID,
+										  const char * ACCOUNT_ID,
+										  const char * THE_LEDGER,
+										  const char * THE_TRANSACTION);
+
+
+// --------------------------------------------------------------
+// Create a 'response' transaction, that will be used to indicate my
+// acceptance or rejection of another transaction. Usually an entire
+// ledger full of these is sent to the server as I process the various
+// transactions in my inbox.
+//
+const char * OT_API_Transaction_CreateResponse(const char * SERVER_ID,
+											   const char * USER_ID,
+											   const char * ACCOUNT_ID,
+											   const char * RESPONSE_LEDGER, // To be sent to the server...
+											   const char * ORIGINAL_TRANSACTION, // Responding to...?
+											   int BOOL_DO_I_ACCEPT);   // 0 or 1  (OT_TRUE or OT_FALSE.)
+
+
+
+
+// Get Transaction Type  (internally uses GetTransactionTypeString().)
+const char * OT_API_Transaction_GetType(const char * SERVER_ID,
+										const char * USER_ID,
+										const char * ACCOUNT_ID,
+										const char * THE_TRANSACTION);
 
 
 
