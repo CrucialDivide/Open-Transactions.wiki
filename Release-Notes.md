@@ -41,7 +41,46 @@ Please see the *[[Wiki|Home]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
 NOTES on the Version:
 
- 0.33 --- Slicker build process. This release is all about having an EASY BUILD PROCESS, 
+   0.35 --- Huge additions to the API! See testwallet/OTAPI_funcdef.h
+            for the complete interface, with NOTES above each function.
+ 
+            That same interface is also wrapped by SWIG, and available
+            in Java, Python, Ruby, Perl, Php, Lisp, etc, so those OTAPI
+            functions are relevant to ALL developers...
+
+            People have asked about documentation so hopefully the API,
+            plus the notes within, will answer any questions for now
+            until more professional docs can be written. As always, feel
+            free to contact me with any questions.
+
+            This release continues my push to make the library EASY and
+            ACCESSIBLE to all developers, in all languages, on all
+            platforms.  There are already multiple developers who are
+            starting to play around with client software using the OTAPI,
+            and I am very responsive to their needs.
+
+            *** The latest SECURITY notes..
+
+            ..Any new software requires testing with users AND peer review!
+              Open Transactions was recently reviewed by Ben Laurie, and
+              I accepted all the changes that he submitted. It's a good
+              start!  This process must continue.
+
+            ..In this release I have replaced all instances of strcpy
+              with strlcpy/strcpy_s, and all instances of sprintf with
+              snprintf/sprintf_s, and all instances of vsprintf with
+              vsnprintf/vsprintf_s, and all instances of strcat with
+              strlcat/strcat_s.  It's important to make sure there are no
+              buffer overflows in this code.
+
+            ..I also set up the code with Valgrind, and went through all
+              the warnings, adding comments, fixes, and exclusions where
+              appropriate or necessary. This process will continue, but
+              it's important to run code scanners on this sort of software!
+            
+   0.34 --- (Various additions to the API at developer request.)
+ 
+   0.33 --- Slicker build process. This release is all about having an EASY BUILD PROCESS, 
             and is based on real-world feedback I've been getting from YOU, my testers: 
 
         *   For ALL users: XmlRpc++ is now part of the distribution, and is part of the 
@@ -76,7 +115,7 @@ NOTES on the Version:
              FreeBSD, including the utilities "createmint.exe" and "signcontract.exe", 
              which were previously unsupported on FreeBSD. 
 
-  0.31 --- **Native API**, with easy Makefiles, added for: 
+    0.31 --- **Native API**, with easy Makefiles, added for: 
             **Java, Lisp, Ruby, Python, Perl, PHP, C, C++, Objective-C, C#,**
             and Tcl. Also supporting JRuby, Jython, and any other languages
             on the JVM. 
