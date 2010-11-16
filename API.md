@@ -34,7 +34,7 @@ int OT_API_Init(const char * szClientPath); // actually returns BOOL
  Next you'll want to load your wallet up. It needs to be in the data_folder.
  Just pass in the filename.  Like this:
  
- OT_API_LoadWallet("wallet.xml");
+ OT_BOOL bLoaded = OT_API_LoadWallet("wallet.xml");
  */
 
 int OT_API_LoadWallet(const char * szPath); // actually returns BOOL
@@ -46,8 +46,8 @@ int OT_API_LoadWallet(const char * szPath); // actually returns BOOL
 
  WRITE A CHEQUE  --- (Returns the cheque in string form.)
  
- ==> OT_API_WriteCheque() internally constructs an OTCheque 
- and issues it, like so:
+ ==> OT_API_WriteCheque() uses the class library internally to construct an OTCheque 
+ and issue it, like so:
  
  OTCheque theCheque( SERVER_ID, ASSET_TYPE_ID );
  
