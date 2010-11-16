@@ -55,7 +55,7 @@ int OT_API_LoadWallet(const char * szPath); // actually returns BOOL
                                // will convert to a long integer. Negative amounts        
                                // allowed, since that is how OT implements invoices.
                                // (An invoice is just a cheque with a negative amount.)
- 
+ // Notice the API call doesn't ask you for the transaction number...
  lTransactionNumber,   // The API will supply this automatically, as long as
                        // there are some transaction numbers in the wallet. (Call
                        // OT_API_getTransactionNumber() if your wallet needs more.)
