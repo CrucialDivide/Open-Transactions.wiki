@@ -4,7 +4,7 @@ Open Transactions supports different types of financial instruments...
 - *[[digital cheque|Sample Cheque]]* (a signed message, given to the recipient, authorizing bank to transfer funds when presented),
 - *digital vouchers* (like a cashier's cheque. Funds are transferred to bank, who then issues a cheque. Bank becomes payer),
 - *[[digital cash|Sample Cash]]* (Like a real cash withdrawal. Funds are transferred to bank, who then issues untraceable bearer certificates),
-- Most likely trades will also be added in the near future...
+- NEW: Now supporting markets (with trades) and payment plans.
 
 Here's a little chart to show some of the differences between these instruments:
 
