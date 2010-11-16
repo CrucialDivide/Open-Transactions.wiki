@@ -52,7 +52,7 @@ An invoice is actually just a cheque with a negative amount. When a creditor han
 *VOUCHERS*
 A voucher is also a cheque, but it's drawn on a server account instead of a personal account. It's like a cashier's cheque. You withdraw funds from your account, but instead of giving you cash, the money is transferred to one of the bank's accounts, and then you are issued a cheque drawn against that account.
 
-Vouchers have slightly different properties than cheques. They are more trusted, because they never bounce. Often, if you bounce a cheque, a creditor will demand a cashier's cheque to settle payments in the future. A voucher allows you to "pay by cheque" while at the same time, pulling the money out of your account immediately into a trusted form. Vouchers have the same receipt properties as any other cheque. See the chart on the [[Instruments]] page for more details.
+Vouchers have slightly different properties than cheques. They are more trusted, because they never bounce. (Often, if you bounce a cheque, a creditor will demand a cashier's cheque to settle payments in the future. Why? Because they are more trusted...) A voucher allows you to "pay by cheque" while at the same time, pulling the money out of your account immediately into a trusted form. Vouchers have the same receipt properties as any other cheque. See the chart on the [[Instruments]] page for more details.
 
 SAMPLE VOUCHER:
 
