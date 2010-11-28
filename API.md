@@ -1,11 +1,11 @@
-THE FUNCTIONS available in this API are also available in many other languages, since Open Transactions uses SWIG to auto-generate wrappers. Thus, these functions are available in Java, Ruby, Python, C, Objective-C, C#, Perl, PHP, Tcl, LISP, etc...
+THE FUNCTIONS available in this API are also available in many other languages, since Open Transactions uses [[SWIG|http://www.swig.org/]] to auto-generate wrappers. Thus, these functions are available in Java, Ruby, Python, C, Objective-C, C#, Perl, PHP, Tcl, LISP, etc...
 
 You will notice that nearly all of the parameters are passed via string, which makes things easier.
 
-To use these functions in a C program, include "OTAPI.h".  There is also OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for each language. 
-See API-Readme.txt for instructions on building for your language.
+To use these functions in a C program, include "OTAPI.h".  For other languages, see OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for each language.
+See API-Readme.txt for instructions on building for your language.  (All of these API files are located in the testwallet folder.)
 
-If you want a high level interface in C++, include OpenTransactions.h instead of OTAPI.h; the interface will be a C++ class.
+If you want a high level interface in C++, include OpenTransactions.h instead of OTAPI.h (the interface will be a C++ class instead of C functions.)
 
 If you want to go deeper, OT itself is a C++ [[class library|List of Classes]], and you can look at the code in OTAPI.cpp and OpenTransactions.cpp to see exactly how those classes are used to accomplish the various functions of the API. I hope to have all of the classes documented on this Wiki or somewhere soon, but in the meantime, the API documentation provided here should be a great help to developers...
 
