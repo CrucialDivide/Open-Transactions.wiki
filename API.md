@@ -3,7 +3,7 @@ THE FUNCTIONS available in this API are also available in many other languages, 
 You will notice that nearly all of the parameters are passed via string, which makes things easier.
 
 To use these functions in a C program, include "OTAPI.h".  For other languages, see OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for each language.
-See API-Readme.txt for instructions on building for your language.  (All of these API files are located in the testwallet folder.)
+See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for instructions on building for your language.  (All of these API files are located in the testwallet folder.)
 
 If you want a high level interface in C++, include OpenTransactions.h instead of OTAPI.h (the interface will be a C++ class instead of C functions.)
 
