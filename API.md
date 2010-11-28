@@ -12,7 +12,6 @@ If you want to go deeper, OT itself is a C++ [[class library|List of Classes]], 
 <pre>
 <code>
 // --------------------------------------------------------------------
-// --------------------------------------------------------------------
 /*
  INITIALIZE the OTAPI
  
