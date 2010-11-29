@@ -33,7 +33,7 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * **Users can open asset accounts of any type.** You can have as many as you want, associated with each user account. (See [[Loom|http://loom.cc/]] by Patrick Chkeroff.)
 
-  * **Triple-Signed Receipts**. Client and server are able to agree on balances while simultaneously not storing any transaction history. No digital assets can ever be transferred or withdrawn without an authorizing signature from the account owner, and signed receipts from the server. (Account transfers and receipts are received via inbox. See Bill St. Clair's excellent [[Truledger|http://truledger.com/]] (formerly _Trubanc_) for an [[example of this|http://truledger.com/doc/plain-english.html]].)
+  * **Triple-Signed Receipts**. Client and server are able to agree on balances while simultaneously not storing any transaction history. No digital assets can ever be transferred or withdrawn without an authorizing signature from the account owner, and signed receipts from the server. (Account transfers and receipts are received via inbox. See Bill St. Clair's excellent [[Truledger|http://truledger.com/]] for an [[example of this|http://truledger.com/doc/plain-english.html]].)
 
   * Open Transactions also features **markets**. Any two asset types can be traded against each other. The markets are full-featured and include **limit orders, stop orders, fill-or-kill, day orders** (date ranges), and **stop limits**.
 
@@ -45,7 +45,7 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * The philosophy of the software is based around **separation of powers** (issuers and transaction servers being separate entities) as well as the **distribution of risk**. For example, Asset accounts can be distributed across multiple servers, and asset types can be distributed across multiple issuers (via baskets.)
 
-  * Future (possible or planned) instruments include: interest-bearing bonds, dividend-paying stocks, and Collateralized Debt Obligations. The CDOs work by grouping a tranch of payment plans together so that the payments flow into an internal server backing account (for a new issuer account, to issue the shares in the CDO.) This is similar to how basket currencies are implemented. The shares can then be traded on markets like any other asset type. Stocks and Bonds will also do their payouts via a similar mechanism.  These features aren't available yet, but they are easy to add given the existing OT infrastructure. 
+  * Future (possible or planned) instruments include: interest-bearing bonds, dividend-paying stocks, and Collateralized Debt Obligations. The CDOs work by grouping a tranch of payment plans together so that the payments flow into an internal server backing account (for a new issuer account, to issue the shares in the CDO.) This is similar to how basket currencies are implemented. The shares can then be traded on markets like any other asset type. Stocks and Bonds will do their payouts by dropping a cheque into your stock (or bond) account's inbox, which means the cheque can be written in any asset type that you wish to use for such payments.  These features aren't available yet, but they are easy to add given the existing OT infrastructure. 
 
   * **All communications are secured with OpenSSL.** All messages are also signed and encrypted. All transactions require signatures from relevant parties including the server. 
 
@@ -55,7 +55,7 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * STORAGE... The library itself is  **storage neutral**, and could be utilized across a variety of different storage systems. All objects serialize to a string, and it is very easy to add support for new storage methods. (Current testserver and testclient use the filesystem with key/value pairs.)
 
-  * TRANSPORT... The library itself is **transfer-protocol neutral**, and could be utilized across a variety of different transfer protocols. The test server and client support two different modes of transport: (*OTMessage->Xml-Rpc->HTTP*) and (*OTMessage->TCP->SSL*). All objects serialize to a string, and it is very easy to add support for new transport methods via a callback function. For example, the XmlRpc/HTTP server is only about 300 lines of code.
+  * TRANSPORT... The library itself is **transfer-protocol neutral**, and can be utilized across a variety of different transfer protocols. The test server and client support two different modes of transport: (*OTMessage->Xml-Rpc->HTTP*) and (*OTMessage->TCP->SSL*). All objects serialize to a string, and it is very easy to add support for new transport methods via a callback function. For example, the XmlRpc/HTTP server is only about 300 lines of code.
 
 The intention is for this software to be integrated as many places as possible... Games, digital cash wallets, distributed data stores, secure voip apps, anonymous bit torrent networks, mixnets, remailers, nym servers, etc. There are many other potential uses.
 
