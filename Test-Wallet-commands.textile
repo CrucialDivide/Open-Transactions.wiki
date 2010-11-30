@@ -28,8 +28,10 @@ Again, it will ask you to enter a password and a path. Don't worry,
 it gives clear instructions. Also see the INSTALL doc for instructions.
 
 
-*THE TEST CLIENT COMMANDS*
-(These commands are also available via the OT API.)
+*THE TEST WALLET COMMANDS*
+
+When you run the testwallet, here are the commands available within.
+(These commands are also available programmatically via the OT API.)
 
 *load*         - Load wallet.xml from the data_folder. (Do this first.)
 *stat*         - Display wallet contents.
