@@ -71,19 +71,21 @@ int OT_API_ProcessSockets(void);	// Probably not necessary in HTTP mode.
 // These functions allow you to re-load that data so your GUI can reflect
 // the updates to those files.
 
-int OT_API_GetNymCount(void);
 int OT_API_GetServerCount(void);
 int OT_API_GetAssetTypeCount(void);
 int OT_API_GetAccountCount(void);
+int OT_API_GetNymCount(void);
 
-const char * OT_API_GetNym_ID(int nIndex); // based on Index (above 4 functions) this returns the Nym's ID
-const char * OT_API_GetNym_Name(const char * NYM_ID); // Returns Nym Name (based on NymID)
+
 
 const char * OT_API_GetServer_ID(int nIndex); // based on Index (above 4 functions) this returns the Server's ID
 const char * OT_API_GetServer_Name(const char * SERVER_ID); // Return's Server's name (based on server ID)
 
+
+
 const char * OT_API_GetAssetType_ID(int nIndex); // returns Asset Type ID (based on index from GetAssetTypeCount)
 const char * OT_API_GetAssetType_Name(const char * ASSET_TYPE_ID); // Returns asset type name based on Asset Type ID
+
 
 // You already have accounts in your wallet (without any server communications)
 // and these functions allow you to query the data members of those accounts.
@@ -95,6 +97,56 @@ const char * OT_API_GetAccountWallet_Name(const char * ACCOUNT_ID);	 // returns 
 const char * OT_API_GetAccountWallet_Balance(const char * ACCOUNT_ID);	 // returns the account balance, based on account ID.
 const char * OT_API_GetAccountWallet_Type(const char * ACCOUNT_ID);	 // returns the account type (simple, issuer, etc)
 const char * OT_API_GetAccountWallet_AssetTypeID(const char * ACCOUNT_ID);	 // returns asset type of the account
+
+// Returns OT_TRUE (1) or OT_FALSE (0)
+// The asset account's name is merely a client-side label.
+int OT_API_SetAccountWallet_Name(const char * ACCT_ID, 
+								 const char * SIGNER_NYM_ID, 
+								 const char * ACCT_NEW_NAME);
+
+
+//----------------------------------------------------------
+// GET NYM TRANSACTION NUM COUNT
+// How many transaction numbers does the Nym have (for a given server?)
+//
+// This function returns the count of numbers available. If 0, then no
+// transactions will work until you call OT_API_getTransactionNumber()
+// to replenish your Nym's supply for that ServerID...
+//
+// Returns a count (0 through N numbers available), 
+// or -1 for error (no nym found.)
+//
+int OT_API_GetNym_TransactionNumCount(const char * SERVER_ID, const char * NYM_ID);
+
+const char * OT_API_GetNym_ID(int nIndex); // based on Index (above 4 functions) this returns the Nym's ID
+const char * OT_API_GetNym_Name(const char * NYM_ID); // Returns Nym Name (based on NymID)
+
+
+// -----------------------------------
+// SET NYM NAME
+//
+// You might have 40 of your friends' public nyms in
+// your wallet. You might have labels on each of them.
+// But whenever you change a label (and thus re-sign the
+// file for that Nym when you save it), you only SIGN
+// using one of your OWN nyms, for which you have a private
+// key available for signing.
+//
+// Signer Nym?
+// When testing, there is only one nym, so you just pass it
+// twice.  But in real production, a user will have a default
+// signing nym, the same way that he might have a default 
+// signing key in PGP, and that must be passed in whenever
+// he changes the name on any of the other nyms in his wallet.
+// (In order to properly sign and save the change.)
+//
+// Returns OT_TRUE (1) or OT_FALSE (0)
+//
+int OT_API_SetNym_Name(const char * NYM_ID, 
+					   const char * SIGNER_NYM_ID, 
+					   const char * NYM_NEW_NAME); // actually returns OT_BOOL.
+
+
 
 
 
@@ -399,7 +451,7 @@ const char * OT_API_LoadOutbox(const char * SERVER_ID,
  accept or reject.)
  
  -- Then call OT_API_Ledger_CreateResponse in order to create a
- 'response' ledger for that inbox, which will be send to the server.
+ 'response' ledger for that inbox, which will be sent to the server.
  
  -- Then call OT_API_Ledger_GetCount (pass it the inbox) to find out how many 
  transactions are inside of it.  Use that count to LOOP through them...
@@ -455,7 +507,6 @@ const char * OT_API_Ledger_GetTransactionIDByIndex(const char * SERVER_ID,
 												   const char * THE_LEDGER,
 												   int nIndex); // returns transaction number by index.
 
-
 // --------------------------------------------------------------
 // Add a transaction to a ledger.
 //
@@ -490,6 +541,18 @@ const char * OT_API_Transaction_GetType(const char * SERVER_ID,
 										const char * THE_TRANSACTION);
 
 
+
+
+// --------------------------------------------------
+//
+// Get Transaction Success   OT_TRUE  (1) == acknowledgment
+//                           OT_FALSE (0) == rejection 
+// Returns OT_BOOL.
+//
+int OT_API_Transaction_GetSuccess(const char * SERVER_ID,
+									  const char * USER_ID,
+									  const char * ACCOUNT_ID,
+									  const char * THE_TRANSACTION); 
 
 
 
@@ -939,7 +1002,7 @@ void OT_API_getInbox(const char * SERVER_ID,
  need to use some other function call first to set up that ledger with
  the various requests (accept transfer, accept receipt, etc) before you 
  can then use THIS function call to actually send those requests to
- the server. Coming soon.
+ the server. (See all the Ledger functions.)
  
  (Try the 'i' command in the test client, if you want to empty out the
  inbox and automatically accept all of the transactions within.)
@@ -1057,6 +1120,25 @@ const char * OT_API_Message_GetCommand(const char * THE_MESSAGE);
 // Also returns OT_FALSE for error.
 //
 int OT_API_Message_GetSuccess(const char * THE_MESSAGE);
+
+
+
+// -----------------------------------------------------------
+// GET MESSAGE LEDGER 
+//
+// If you just received a server response to a transaction, and
+// you want to actually iterate through the response ledger for
+// that transaction, this function will retrieve it for you.
+//
+const char * OT_API_Message_GetLedger(const char * THE_MESSAGE);
+
+
+
+// I am actively supporting developers on the API and will be responsive...
+// So feel free to ask for what you need on the API, and I'll add it for you.
+
+
+
 
 </code>
 </pre>
