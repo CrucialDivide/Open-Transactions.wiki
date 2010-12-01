@@ -29,7 +29,7 @@ The server itself is a transaction processor in the cypherpunk tradition. In mor
 
   * User accounts are **pseudonymous**. **A user account is a public key**. (This is like [[PKTP|http://pktp.co.cc/]] by Andrew McMeikan.) You can open as many user accounts as you want. *Full anonymity* is possible only for "cash-only" transactions (where users only perform token exchanges), whereas *pseudonymity* means that transactions can be linked to the key that signed them. (While the real life identity of the owner is hidden, continuity of reputation becomes possible.)
 
-  * **Any user can issue new digital currencies** and digital asset types, by uploading the new **currency contract** to the server. (This functionality is comparable to [[Ricardo|http://www.systemics.com/docs/ricardo/execsummary.html]] by [[Ian Grigg|http://financialcryptography.com/]].)
+  * **Any user can issue new digital currencies** and digital asset types, by uploading the new **currency contract** to the server. (This functionality is comparable to [[Ricardo|http://www.systemics.com/docs/sox/overview.html]] by [[Ian Grigg|http://financialcryptography.com/]].)
 
   * **Users can open asset accounts of any type.** You can have as many as you want, associated with each user account. (See [[Loom|http://loom.cc/]] by Patrick Chkeroff.)
 
