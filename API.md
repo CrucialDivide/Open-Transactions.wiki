@@ -1,6 +1,6 @@
 THE FUNCTIONS available in this API are also available in many other languages, since Open Transactions uses [[SWIG|http://www.swig.org/]] to auto-generate wrappers. Thus, these functions are available in Java, Ruby, Python, C, Objective-C, C#, Perl, PHP, Tcl, LISP, etc...
 
-You will notice that nearly all of the parameters are passed via string, which makes things easier.
+You will notice that nearly all of the parameters are passed via string, which is easier for cross-platform. Boolean parameters are passed as int, 0 or 1, and normal integers as passed as integers. All other types (strings, IDs, long integers, etc) as passed as a string. 
 
 To use these functions in a C program, include "OTAPI.h".  For other languages, see OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for each language.
 See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for instructions on building for your language.  (All of these API files are located in the testwallet folder.)
