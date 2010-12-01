@@ -1,7 +1,6 @@
-
 Open Transactions is, at its core, a class library. I hope to have documentation for all these classes sometime soon.
 
-In the meantime, be sure to read the detailed notes on the [[API]].
+In the meantime, be sure to read the [[API|detailed notes on the API]].
 
 BASIC DATA TYPES
 OTData
