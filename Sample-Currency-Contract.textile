@@ -1,17 +1,17 @@
 What I find interesting about Ricardian Contracts:
 
 * They provide a consistent Asset Type ID for the same contract across
-all servers. (WITHOUT needing a centralized directory server...)
+all servers. (_without_ needing a centralized directory server...)
 
 * They also provide good evidence that, if a user was using the ID,
 therefore he must have had the contract loaded up into his wallet.
-THEREFORE evidence that the user AGREED to all the terms in the contract
+_therefore_ evidence that the user _agreed_ to all the terms in the contract
  :-)
 
-* Ricardian Contracts encapsulate EVERYTHING you need to know about the
+* Ricardian Contracts encapsulate _everything_ you need to know about the
 currency: the URL and port, the currency symbol, the issuer info, the
-terms and conditions, the rules and type, etc. They can all be SET by
-the issuer, AGREED by the user, and ENFORCED by the server.
+terms and conditions, the rules and type, etc. They can all be _set_ by
+the issuer, _agreed_ by the user, and _enforced_ by the server.
 
 * Since these contracts are just an XML file with signatures at the
 bottom (hashed to form the ID), then they have turned out to become the
