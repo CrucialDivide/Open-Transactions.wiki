@@ -1,8 +1,7 @@
-Let’s say I want to withdraw some cash. In that case, my OTMessage will have an OTLedger attached to it. Here’s what the message looks like:
+Let’s say I want to withdraw some cash. In that case, my OTMessage will have an OTLedger attached to it. Here’s what it looks like:
 
 <pre>
 <code>
-
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -121,7 +120,6 @@ yTr21U8Xldvs+nhDgLQsetWJEtbZQZ+wwaMTzCWQNiVO+vMVbqq0M0rL5M1i//Im
 j35PTAFgHA+StTx5gTPgyWsyPPwveIG5zD6sOUli2nLwZ0w6kR1CJsCmVLqhN3Vi
 tsEq708GsIY8A1YGSppnVTN6FJJWd6bapmtpHebfzWA=
 -----END MESSAGE SIGNATURE-----
-
 </pre>
 </Code>
 
@@ -224,7 +222,6 @@ PH/3gEhhx7K0SyqsEG7+MRxLBXGNcBFF3pjiolekZSU7cAWVeISqp3rDfdYaWBC3
 AjMjW9xWuBTuMYASsjPQpJLmW9lWsZW0sTusK2eOSX6hAA6pappt9qGN2vqR9o+r
 Gzd/wBbRNj9INX9UpqHQZdglVyJW5K6R5WDN5XOsNKc=
 -----END LEDGER SIGNATURE-----
-
 </pre>
 </Code>
 
@@ -312,7 +309,6 @@ WAOQLt+/E3BmituIcFp/XHHT/1A6uq81m5W3a6+UkptcPHNQ1C3+myxBzKMEbN7v
 WCAUJyvlZctANwqVV6fuirwerIU2Gfy/FG5ylpf80g7LfCdqx81gwmwE+b3r0i4T
 GsgmtdeBWBDGiuWpexfxsypklPiMzf49Vg2JfF74ck0=
 -----END TRANSACTION SIGNATURE-----
-
 </pre>
 </code>
 
