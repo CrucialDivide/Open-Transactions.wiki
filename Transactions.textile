@@ -407,9 +407,9 @@ eieW5LaHOeYih8+3lf3gSCXfPW176t9oa2At/1s9lF7LdfVhYJ/8fGWJTaGwfuMt
 
 I’m sure it’s becoming more clear how central contracts really are to the design of OT. So far, we’ve opened an envelope and retrieved a message from within, with a ledger inside, with a transaction inside of that, with a transaction item inside…
 
-Later, the above transaction item will be returned to me by the server as an attachment on my withdrawal receipt...
+Later, a copy of the above transaction item will be included by the server as part of my withdrawal receipt.
 
-So... what is the attachment on the above withdrawal?  It’s an *_OTPurse_*, containing the actual prototokens for the cash withdrawal. (The wallet must _blind_ the tokens before sending them to the server, so that the server won't know their IDs when they are signed... that's how they stay untraceable: their token IDs are only unblinded after being returned to the user's wallet.)
+So... the above withdrawal item has an attachment on it -- what is it?  It’s an *_OTPurse_*, containing the actual prototokens for the cash withdrawal. (The wallet must _blind_ the tokens before sending them to the server, so that the server won't know their IDs when they are signed... that's how they stay untraceable: their token IDs are only unblinded after being returned to the user's wallet.)
 
 In this case, only a single prototoken was necessary for this withdrawal, as you can see if you look inside the purse:
 
