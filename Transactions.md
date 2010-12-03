@@ -1,4 +1,4 @@
-Let’s say I want to withdraw some cash. In that case, my OTMessage will have an OTLedger attached to it. Here’s what it looks like:
+Let’s say I want to withdraw some cash. In that case, my OTMessage will have an OTLedger attached to it. Here’s what the message looks like:
 
 <pre>
 <code>
