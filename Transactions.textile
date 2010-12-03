@@ -229,7 +229,7 @@ Gzd/wBbRNj9INX9UpqHQZdglVyJW5K6R5WDN5XOsNKc=
 </pre>
 </Code>
 
-As you can see, the ledger above is just another contract, nested inside the message. And nested inside the ledger is a single transaction. When you decode it, and the actual withdrawal request appears (below.) 
+As you can see, the ledger above is just another contract. In OT, you can have contracts nested inside contracts--and in this ledger is a single transaction. Upon decoding it, the actual withdrawal request appears (below.) 
 
 Notice that this transaction has a "Transaction Number" (in this case 854) attached to it. This is a security device, similar to the request number:
 
