@@ -2,17 +2,21 @@ Open Transactions is agnostic to transport. Meaning that libOTLib.a, the actual 
 
 Thus, the **OTMessage** class, which **OT uses for all of its messaging**, simply serializes itself into string form (like any other OTContract-derived class), and then you can transport that string using whatever form of transport you wish. When you do, a single OTMessage is sent out, and a single one comes back in reply from the server. **(That is, OT operates on Request / Response model).** This means that OTMessages can be sent over email (if you're willing to wait for the email reply.)  They could be sent even through snail mail. They can be sent over anything.
 
-Using the OT Library, I have written a server, as well as a command-line [[client|Test Wallet commands]] for testing it. (As well as an [[API]] for writing software that uses OT.)  All of these pieces obviously *do* implement transport. Currently, OT transport in these pieces is written to support two modes: **XmlRpc, which is connectionless and runs over HTTP**, as well as TCP, (which requires maintaining a connection, and in current implementation, runs over SSL). 
+The OT Server, Test Client, and API were written using the OT Library. _These_ pieces obviously _do_ implement transport. Currently supporting two modes: **XmlRpc** (preferred), which is connectionless and runs over HTTP, as well as TCP, which requires maintaining a connection, and in current implementation, runs over SSL. 
 
 Transport is implemented as a callback function—meaning that new modes are very easy to add, simply by writing a new callback function. However, I expect development will focus around **the preferred mode: XmlRpc / HTTP**.
 
-What is going on inside these OTMessages? If you’re snooping the wire, you can't see inside them: **whenever a message is sent to the server, it is first encrypted to the public key located in the server contract.** The OTEnvelope class is used for doing this — OT simply adds the message to an OTEnvelope, and then seals it using the Server’s public key—now only the server can open it. And when it does, the plaintext OTMessage is loaded up (from string form) back into memory where the server can process it.
+_What is going on inside these OTMessages?_ If you’re snooping the wire, you can't see inside them: **whenever a message is sent to the server, it is first encrypted to the public key located in the server contract.** 
 
-Eventually the validation of these messages should occur in a _“perimeter service”_ before being passed to the main server, in order to lessen risk. (TODO.)
+The OTEnvelope class is used for doing this — OT simply adds the message to an OTEnvelope, and then seals it using the Server’s public key—now only the server can open it. And when it does, the OTMessage is loaded from string form, back into memory where the server can process it.
 
-One of the central features of all OT contracts is that they are **self-verifying**.  For example, the server contract itself is signed with the server’s private key—and the public key appears in the contract. This means that any user can load up the server contract, read the key out of it, and then use that key to verify the signature on the contract. The user can also encrypt all communications to that key, knowing that only the signer of the contract will be able to read those communications. The user also has pretty good security that any messages he receives, signed with the same server key, are coming from the same entity who signed the original contract. And so on. 
+Eventually the validation of these messages should occur in a _“perimeter server”_ before being passed to the main server. (TODO.)
 
-Since OTMessage is derived from OTContract, these features are also true of OTMessage. **When messaging the transaction server, a new user includes his public key _in the message_ so the server can verify the signature and encrypt the response message**.  Thus, the early messages are self-verifying. If you look at the below “Check Server ID” message, you can see that the user has included his public key so that the server can send a reply back:
+One of the central features of OT is that the **OTContracts are self-verifying**.  For example, the server contract itself is signed with the server’s private key—and the public key appears in the contract. This means that any user can load up the server contract, read the key out of it, and then use that key to verify the signature on the contract. The user can also encrypt all communications to that key, knowing that only the signer of the contract will be able to read those communications. The user also has pretty good security that any messages he receives, signed with the same server key, are coming from the same entity who signed the original contract. And so on. 
+
+Since the OTMessage class is derived from OTContract, these features are also true of OTMessage. Thus, **when messaging the transaction server, a new user includes his public key _in the message_ so that the server can verify his signature and also so it can encrypt its response to him**.
+
+If you look at the below “Check Server ID” message, you can see that the user has included his public key:
 
 <pre>
 <code>
@@ -56,11 +60,11 @@ FmdO3SSTMVzLnUGpt4BKGPSct0xr48Rh0l5o6Za0XDI=
 </code>
 
 
-The user registers his public key so that it can be stored on the server side. He might register with many different keys, depending on his level of paranoia. He might also go “cash only” and therefore not register at all, but this isn’t necessary for untraceability (only for anonymity), since even the pseudonymous accounts are untraceable when you are using digital cash.
+The user registers his public key so that it can be stored on the server side. He might register with many different keys, depending on his level of paranoia. He might also go “cash only” and therefore not register at all, but this isn’t necessary for untraceability (only for anonymity), since even the pseudonymous accounts are untraceable when you use cash.
 
-Your public key is a pseudonym.  You will see the words “User ID” and “Nym ID” and “Nym” and “pseudonym” used interchangeably. They all mean the same thing: a public key, (or an ID used to look it up.)
+Your public key is a pseudonym.  You will see the words “User ID” and “Nym ID” and “Nym” and “pseudonym” used interchangeably in OT. They all mean the same thing: a public key, or an ID used to look it up.
 
-Below is an example of an OTMessage where the user is requesting a copy of his inbox (for one of his asset accounts.) Once you have registered a public key with the server, it does not have to be passed back and forth. Notice the user only includes his Nym ID this time, instead of his entire public key. The server will use the ID to look up the key and verify the messages. **Only messages signed by the appropriate key will be processed.**
+Below is an example of an OTMessage where the user is requesting a copy of his inbox. Notice this message does not include a public key; once you have registered a public key with the server, it does not have to be passed back and forth anymore. Below, the message only includes the Nym ID this time, instead of the entire public key. The server will use the ID to look up the key, and then verify the signature on the message. **Only messages signed by the appropriate key will be processed.**
 
 <pre>
 <code>
@@ -95,7 +99,8 @@ dsvwNyizqbSnidI5knjaJmusknFWA4r3Cp00fvZQWHg=
 </code>
 
 Notice a few things:
-1) The above message includes the ServerID. Why? *To prevent the message being intercepted and sent to a different server, since the signature itself will verify.*
-2) Notice also that the message above includes a “Request Number”. This number must increment with each message. Why? *To prevent the message being intercepted and sent multiple times*. Once a message has been used once, it can never work again, since the request number is now invalid.
 
-[[Click here to read about transaction-specific messages on OT|Transactions]].
+1) The above message includes the ServerID. Why? _To prevent the message being intercepted and sent to a different server, since the signature itself will verify._
+2) Notice also that the message above includes a “Request Number”. This number must increment with each message. Why? _To prevent the message being intercepted and sent multiple times_. Once a message has been used once, it can never work again, since the request number is now invalid.
+
+What about messages that involve transactions?  [[Click here to read about transaction-specific messages on OT|Transactions]].
