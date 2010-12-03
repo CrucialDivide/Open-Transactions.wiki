@@ -12,7 +12,7 @@ Featuring:
   * NEW! **Markets with Trades**
   * NEW! **Payment Plans**
   * NEW! *Native [[API]]* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
-  * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* transport now available.)
+  * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* [[transport|Messaging]] now available.)
   * Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
   * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
   * Soon: Multi-signer Escrow
@@ -21,7 +21,7 @@ Please see the *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-The server itself is a transaction processor in the cypherpunk tradition. In more detail:
+The server itself is a [[transaction processor|Transactions]] in the cypherpunk tradition. In more detail:
 
   * Many **financial instruments** are supported: Users can write **cheques**, purchase **cashier's cheques** ("vouchers"), and withdraw in **[[untraceable digital cash|Sample Cash]]**. The software uses Chaumian-style, blinded tokens courtesy of the *"Lucre":http://anoncvs.aldigital.co.uk/lucre/* library by Ben Laurie.
 
