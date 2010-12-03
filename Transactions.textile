@@ -472,9 +472,9 @@ If you want to write a cheque for a strange amount, such as 1291, or 87622, it's
 
 But with _cash_, the cash tokens come in specific denominations, such as 1, 5, 10, etc. (it's a part of what makes them untraceable. Exact denominations to be configurable in each [[currency contract|Sample Currency Contract]].)  Due to this, *you do not handle tokens directly, but instead, _purses full of tokens_.* This way you can have a purse worth 1291, or 87622, or any amount you wish.  That's why all messages involving cash use an OTPurse.
 
-The token in the purse above cannot be base64-decoded since it was actually encrypted before it was encoded. (Tokens are stored in encrypted form.) As long as you have the right nym loaded, you can use the "decrypt" command in the test wallet. To see a sample cash token, click below:
+The token in the purse above cannot be base64-decoded since it was actually encrypted before it was encoded. (Tokens are stored in encrypted form.) As long as you have the right nym loaded, you can use the "decrypt" command in the test wallet in order to view encrypted contents. 
 
-[[For more on cash tokens, click here|Sample Cash]].
+[[To continue reading about cash tokens, click here|Sample Cash]].
 [[To see another sample purse, click here|Sample purse]].
 [[To read about the OTMint object, click here|Sample Mint]].
 [[To go back to the OTMessage page, click here|Messaging]].
