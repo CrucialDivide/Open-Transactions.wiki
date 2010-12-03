@@ -1,4 +1,4 @@
-Let’s say I want to withdraw some cash. In that case, my OTMessage will have an OTLedger attached to it. Here’s what it looks like:
+Let’s say I want to withdraw some cash. In that case, my OTMessage will have an _OTLedger_ attached to it. Here’s what the message looks like:
 
 <pre>
 <code>
@@ -123,7 +123,9 @@ tsEq708GsIY8A1YGSppnVTN6FJJWd6bapmtpHebfzWA=
 </pre>
 </Code>
 
-You might notice that the ledger (in the message above) looks like a bunch of gibberish. That’s because it is base64-encoded, which makes it very convenient to attach it to the message as though it were just another “blob of data”. But if you run it through a base64-decoder, then you can view the ledger:
+You might notice that the ledger (in the message above) looks like a bunch of gibberish. That’s because it is base64-encoded, which makes it very convenient to attach it to the message as though it were just another “blob of data”. 
+
+But if you run it through a base64-decoder, then you can view the ledger:
 
 <pre>
 <code>
@@ -225,7 +227,15 @@ Gzd/wBbRNj9INX9UpqHQZdglVyJW5K6R5WDN5XOsNKc=
 </pre>
 </Code>
 
-As you can see, inside the ledger above is a single transaction.  Decode the base64-encoding and the actual withdrawal request appears:
+As you can see, inside the ledger above is a single transaction.  Decode it, and the actual withdrawal request appears (below.) 
+
+Notice that this transaction has a "Transaction Number" (in this case 854) attached to it. This is a security device, similar to the request number:
+
+*Every transaction request must include a transaction number, and you may only use one that has been issued to you by the server*. 
+
+Some instruments may be written and signed offline, which means you will want to have a supply of transaction numbers in your wallet, in case you want to write a cheque or sign a payment plan, or whatever. (NOTE: these transaction numbers _cannot_ be used to trace the digital cash transactions, since the cash tokens themselves are untraceable, and cannot be linked from withdrawal back to deposit again. But the withdrawal and deposit _will_ each have a transaction number attached to each message, in order to prevent an attacker from intercepting and sending repeats of signed transactions. This in no way violates the untraceability of the cash, FYI.)
+
+Here's the transaction:
 
 <pre>
 <code>
@@ -312,7 +322,9 @@ GsgmtdeBWBDGiuWpexfxsypklPiMzf49Vg2JfF74ck0=
 </pre>
 </code>
 
-By the way, you can decode these things yourself using the “decode” command on the OT test client. Just paste it in there, and the decoded contract will be displayed on the screen. In this case, the above transaction contains a single item: the actual withdrawal request. (Transactions might have multiple items, covering additional functionality such as server fees, balance agreement, etc that may become necessary for each transaction.)  
+(By the way, you can decode these things yourself using the “decode” command on the OT test client.)
+
+In this case, the above transaction contains a single item: the withdrawal request. (Transactions might have multiple items, covering additional functionality such as server fees, balance agreement, etc that may become necessary for each transaction.)
 
 Here is the withdrawal item:
 
@@ -391,9 +403,11 @@ eieW5LaHOeYih8+3lf3gSCXfPW176t9oa2At/1s9lF7LdfVhYJ/8fGWJTaGwfuMt
 </pre>
 </code>
 
-I’m sure it’s becoming more clear how central contracts really are to the design of OT. So far we’ve opened an envelope and retrieved a message, with a ledger inside, with a transaction inside, with a transaction item inside…
+I’m sure it’s becoming more clear how central contracts really are to the design of OT. So far, we’ve opened an envelope and retrieved a message from within, with a ledger inside, with a transaction inside of that, with a transaction item inside…
 
-So what is the attachment on the above item?  It’s an OTPurse, containing the prototokens for the cash withdrawal. In this case, a single token:
+Later, the above transaction item will be returned to me by the server as an attachment on my withdrawal receipt...
+
+So... what is the attachment on the above withdrawal?  It’s an *_OTPurse_*, containing the actual prototokens for the cash withdrawal. In this case, only a single prototoken was necessary:
 
 <pre>
 <code>
@@ -450,6 +464,6 @@ fAJMAN1/f/xcDtQvc2SSmShUHoKhgU8PBQ6T31Tek/U=
 </pre>
 </code>
 
-The token above cannot be decoded since it is actually encrypted to the server’s public key. (Tokens are stored in encrypted form in their purse.)
+The token above cannot be base64-decoded since it is actually encrypted before it is encoded. (Tokens are stored in encrypted form in their purse.) But as long as you have the right nym loaded, you can use the "decrypt" command in the test wallet. To see a sample cash token, click below:
 
 [[For more on cash tokens, click here|Sample Cash]].
