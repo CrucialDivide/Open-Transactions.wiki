@@ -14,8 +14,7 @@ One of the central features of all OT contracts is that they are **self-verifyin
 
 Since OTMessage is derived from OTContract, these features are also true of OTMessage. **When messaging the transaction server, a new user includes his public key *in the message* so the server can verify the signature and encrypt the response message**.  Thus, the early messages are self-verifying. If you look at the below “Check Server ID” message, you can see that the user has included his public key so that the server can send a reply back:
 
-<pre>
-<code>
+```
 
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
@@ -52,8 +51,7 @@ fbFn9ZAZkFUOqjNE4zPwazRSm93W0SIj1rCyOjWkCYfSFLsGm+YS5oMwRColAqu1
 FmdO3SSTMVzLnUGpt4BKGPSct0xr48Rh0l5o6Za0XDI=
 -----END MESSAGE SIGNATURE-----
 
-</pre>
-</code>
+```
 
 
 The user registers his public key so that it can be stored on the server side. He might register with many different keys, depending on his level of paranoia. He might also go “cash only” and therefore not register at all, but this isn’t necessary for untraceability (only for anonymity), since even the pseudonymous accounts are untraceable when you are using digital cash.
@@ -62,9 +60,7 @@ Your public key is a pseudonym.  You will see the words “User ID” and “Nym
 
 Below is an example of an OTMessage where the user is requesting a copy of his inbox (for one of his asset accounts.) Once you have registered a public key with the server, it does not have to be passed back and forth. Notice the user only includes his Nym ID this time, instead of his entire public key. The server will use the ID to look up the key and verify the messages. **Only messages signed by the appropriate key will be processed.**
 
-<pre>
-<code>
-
+```
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -91,8 +87,7 @@ AarWXdxO5+wlu5ZUW/7uJj0IP5dMJcxjWYh/ZBRDInBTH8zXbg6ZvPp+0Ia4nJOx
 dsvwNyizqbSnidI5knjaJmusknFWA4r3Cp00fvZQWHg=
 -----END MESSAGE SIGNATURE-----
 
-</pre>
-</code>
+```
 
 Notice a few things:
 
