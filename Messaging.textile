@@ -8,7 +8,7 @@ Transport is implemented as a callback function—meaning that new modes are ver
 
 What is going on inside these OTMessages? If you’re snooping the wire, you can't see inside them: **whenever a message is sent to the server, it is first encrypted to the public key located in the server contract.** The OTEnvelope class is used for doing this — OT simply adds the message to an OTEnvelope, and then seals it using the Server’s public key—now only the server can open it. And when it does, the plaintext OTMessage is loaded up (from string form) back into memory where the server can process it.
 
-Eventually the validation of these messages should occur in a *“perimeter service”* before being passed to the main server, in order to lessen risk. (TODO.)
+Eventually the validation of these messages should occur in a _“perimeter service”_ before being passed to the main server, in order to lessen risk. (TODO.)
 
 One of the central features of all OT contracts is that they are **self-verifying**.  For example, the server contract itself is signed with the server’s private key—and the public key appears in the contract. This means that any user can load up the server contract, read the key out of it, and then use that key to verify the signature on the contract. The user can also encrypt all communications to that key, knowing that only the signer of the contract will be able to read those communications. The user also has pretty good security that any messages he receives, signed with the same server key, are coming from the same entity who signed the original contract. And so on. 
 
