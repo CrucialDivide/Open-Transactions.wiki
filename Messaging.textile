@@ -12,7 +12,7 @@ Eventually the validation of these messages should occur in a *“perimeter serv
 
 One of the central features of all OT contracts is that they are **self-verifying**.  For example, the server contract itself is signed with the server’s private key—and the public key appears in the contract. This means that any user can load up the server contract, read the key out of it, and then use that key to verify the signature on the contract. The user can also encrypt all communications to that key, knowing that only the signer of the contract will be able to read those communications. The user also has pretty good security that any messages he receives, signed with the same server key, are coming from the same entity who signed the original contract. And so on. 
 
-Since OTMessage is derived from OTContract, these features are also true of OTMessage. **When messaging the transaction server, a new user includes his public key *in the message* so the server can verify the signature and encrypt the response message**.  Thus, the early messages are self-verifying. If you look at the below “Check Server ID” message, you can see that the user has included his public key so that the server can send a reply back:
+Since OTMessage is derived from OTContract, these features are also true of OTMessage. **When messaging the transaction server, a new user includes his public key _in the message_ so the server can verify the signature and encrypt the response message**.  Thus, the early messages are self-verifying. If you look at the below “Check Server ID” message, you can see that the user has included his public key so that the server can send a reply back:
 
 <pre>
 <code>
