@@ -1,10 +1,9 @@
-
 Whenever [[cash tokens|Sample Cash]] (digital bearer certificates) are exchanged between the client and the server, they are stored in encrypted form, inside a purse. This purse can then be stored to disk or base-64 encoded and attached to a deposit transaction, or exchanged for new tokens, etc. Or you can re-encrypt them to your friend's public key and send them to him.  Etc.
 
 A good wallet software will periodically scan the purses stored on your hard drive for each asset type and make sure none of the tokens are getting close to their expiration period. (And exchange them automatically if they are.)
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED PURSE-----
 Hash: SAMY
 
@@ -129,5 +128,4 @@ FXiCi1+/4GZjRF8otTamzdkxtvoM30V6WYuboR+nY0tAtNITz4210NVVMvOS7AQe
 bLW87EdmoUoSK7No1YSLSX7/5LV194PzBV2dOewJ8mzBTjn+Offpt2L5KukBz4Hg
 G7YCD4pR3EgSiQusaLmPNPCrBT9FTdWlKm6uKCLF0do=
 -----END PURSE SIGNATURE-----
-</code>
-</pre>
+```
