@@ -20,6 +20,8 @@ If you look at the below “Check Server ID” message, you can see that the use
 
 
 ```text
+<pre>
+<code>
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -54,6 +56,8 @@ y0c9qAp9xS7f9/r9HokY70ajoAO92/LhNXvDOqg1Td0TtsvndNX4+rfahat+w2Y5
 fbFn9ZAZkFUOqjNE4zPwazRSm93W0SIj1rCyOjWkCYfSFLsGm+YS5oMwRColAqu1
 FmdO3SSTMVzLnUGpt4BKGPSct0xr48Rh0l5o6Za0XDI=
 -----END MESSAGE SIGNATURE-----
+</code>
+</pre>
 ```
 
 
