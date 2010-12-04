@@ -10,8 +10,8 @@ If you want a high level interface in C++, include OpenTransactions.h instead of
 
 If you want to go deeper, OT itself is a [[C++ class library|List of Classes]], and you can look at the code in OTAPI.cpp and OpenTransactions.cpp and see exactly how the OT classes are used to accomplish the various functions of this API. I hope to have all of the classes documented on this Wiki or somewhere soon, but in the meantime, the notes provided here should be a great help to developers...
 
-<pre>
-<code>
+```cpp
+
 // --------------------------------------------------------------------
 /*
  INITIALIZE the OTAPI
@@ -1208,9 +1208,7 @@ int OT_API_ProcessSockets(void);	// Probably not necessary in HTTP mode.
 //
 
 
-
-</code>
-</pre>
+```
 
 
 * [[Read about cheques.|Sample Cheque]]
