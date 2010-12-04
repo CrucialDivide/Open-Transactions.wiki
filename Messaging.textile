@@ -6,9 +6,7 @@ The OT Server, Test Client, and API were written using the OT Library. _These_ p
 
 Transport is implemented as a callback function—meaning that new modes are very easy to add, simply by writing a new callback function. However, I expect development will focus around **the preferred mode: XmlRpc / HTTP**.
 
-_What is going on inside these OTMessages?_ If you’re snooping the wire, you can't see inside them: **whenever a message is sent to the server, it is first encrypted to the public key located in the server contract.** 
-
-The OTEnvelope class is used for doing this — OT simply adds the message to an OTEnvelope, and then seals it using the Server’s public key—now only the server can open it. And when it does, the OTMessage is loaded from string form, back into memory where the server can process it.
+_What is going on inside these OTMessages?_ If you’re snooping the wire, you can't see inside them: **whenever a message is sent to the server, it is first encrypted inside an OTEnvelope, to the public key located in the server contract.** OT seals the envelope using the Server’s public key, after which only the server can open it. And when it does, the OTMessage is loaded from string form, back into memory where the server can process it.
 
 Eventually the validation of these messages should occur in a _“perimeter server”_ before being passed to the main server. (TODO.)
 
