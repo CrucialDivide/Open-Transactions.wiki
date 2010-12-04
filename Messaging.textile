@@ -18,8 +18,7 @@ Since the OTMessage class is derived from OTContract, these features are also tr
 
 If you look at the below “Check Server ID” message, you can see that the user has included his public key:
 
-<pre>
-<code>
+```xml
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -54,8 +53,7 @@ y0c9qAp9xS7f9/r9HokY70ajoAO92/LhNXvDOqg1Td0TtsvndNX4+rfahat+w2Y5
 fbFn9ZAZkFUOqjNE4zPwazRSm93W0SIj1rCyOjWkCYfSFLsGm+YS5oMwRColAqu1
 FmdO3SSTMVzLnUGpt4BKGPSct0xr48Rh0l5o6Za0XDI=
 -----END MESSAGE SIGNATURE-----
-</pre>
-</code>
+```
 
 
 The user registers his public key so that it can be stored on the server side. He might register with many different keys, depending on his level of paranoia. He might also go “cash only” and therefore not register at all, but this isn’t necessary for untraceability (only for anonymity), since even the pseudonymous accounts are untraceable when you use cash.
