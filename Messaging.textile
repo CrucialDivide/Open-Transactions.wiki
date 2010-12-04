@@ -103,7 +103,7 @@ Notice a few things:
 1) The above message includes the ServerID. Why? _To prevent the message being intercepted and sent to a different server, since the signature itself will verify._
 2) Notice also that the message above includes a “Request Number”. This number must increment with each message. Why? _To prevent the message being intercepted and sent multiple times_. Once a message has been used once, it can never work again, since the request number is now invalid.
 
-If you send a "getInbox" request, the server replies with "@getInbox". Here it is:
+If you send a "getInbox" request, the server replies with "@getInbox". Here is that reply:
 
 <pre>
 <code>
