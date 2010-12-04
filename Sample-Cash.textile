@@ -1,6 +1,6 @@
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED CASH-----
 Hash: SAMY
 
@@ -36,8 +36,7 @@ GAry6ydopTPrPMs1V+9EPvszmZQsRkOtqm+5QeUywyEyOUoFuJJfHhPxMWPbupf/
 cq+vBf0JwK5yy/XA2Pzom80TPTry4JpxXckx/JcmyUikhocTY01sDZNcXzEfBvQJ
 kIeADfmw/4/adTjHhVCy4k+OdGFvdIwfNIdbVfsfKfg=
 -----END CASH SIGNATURE-----
-</code>
-</pre>
+```
 
 
 Decrypting the tokenID (from Lucre and stored on the Note):
