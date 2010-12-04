@@ -2,8 +2,8 @@ Let’s say I want to withdraw some cash. In that case, my OTMessage will have a
 
 Here’s what the message looks like:
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -122,15 +122,14 @@ yTr21U8Xldvs+nhDgLQsetWJEtbZQZ+wwaMTzCWQNiVO+vMVbqq0M0rL5M1i//Im
 j35PTAFgHA+StTx5gTPgyWsyPPwveIG5zD6sOUli2nLwZ0w6kR1CJsCmVLqhN3Vi
 tsEq708GsIY8A1YGSppnVTN6FJJWd6bapmtpHebfzWA=
 -----END MESSAGE SIGNATURE-----
-</pre>
-</Code>
+```
 
 You might notice that the ledger (in the message above) looks like a bunch of gibberish. That’s because it is base64-encoded, which makes it very convenient to attach it to the message as though it were just another “blob of data”. 
 
 But if you run it through a base64-decoder, then you can view the ledger:
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED LEDGER-----
 Hash: SAMY
 
@@ -226,8 +225,7 @@ PH/3gEhhx7K0SyqsEG7+MRxLBXGNcBFF3pjiolekZSU7cAWVeISqp3rDfdYaWBC3
 AjMjW9xWuBTuMYASsjPQpJLmW9lWsZW0sTusK2eOSX6hAA6pappt9qGN2vqR9o+r
 Gzd/wBbRNj9INX9UpqHQZdglVyJW5K6R5WDN5XOsNKc=
 -----END LEDGER SIGNATURE-----
-</pre>
-</Code>
+```
 
 As you can see, the ledger above is just another contract. In OT, you can have contracts nested inside contracts. Inside this ledger you can see there is a single transaction. Upon decoding it, the actual withdrawal request appears (below.) 
 
@@ -239,8 +237,8 @@ Some instruments may be written and signed offline, which means you will want to
 
 Here's the transaction:
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED TRANSACTION-----
 Hash: SAMY
 
@@ -321,8 +319,7 @@ WAOQLt+/E3BmituIcFp/XHHT/1A6uq81m5W3a6+UkptcPHNQ1C3+myxBzKMEbN7v
 WCAUJyvlZctANwqVV6fuirwerIU2Gfy/FG5ylpf80g7LfCdqx81gwmwE+b3r0i4T
 GsgmtdeBWBDGiuWpexfxsypklPiMzf49Vg2JfF74ck0=
 -----END TRANSACTION SIGNATURE-----
-</pre>
-</code>
+```
 
 (By the way, you can decode these things yourself using the “decode” command on the OT test client.)
 
@@ -330,8 +327,8 @@ In this case, the above transaction contains a single item: the withdrawal reque
 
 Here is the withdrawal item:
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED TRANSACTION ITEM-----
 Hash: SAMY
 
@@ -402,8 +399,7 @@ Comment: http://github.com/FellowTraveler/Open-Transactions/wiki
 eieW5LaHOeYih8+3lf3gSCXfPW176t9oa2At/1s9lF7LdfVhYJ/8fGWJTaGwfuMt
 8nESEig0dfMjxipHcOgE+Ts47SK0oMRPv0Pv75sq3/k=
 -----END TRANSACTION ITEM SIGNATURE-----
-</pre>
-</code>
+```
 
 I’m sure it’s becoming more clear how central contracts really are to the design of OT. So far, we’ve opened an envelope and retrieved a message from within, with a ledger inside, with a transaction inside of that, with a transaction item inside…
 
@@ -413,8 +409,7 @@ So... the above withdrawal item has an attachment on it -- what is it?  It’s a
 
 In this case, only a single prototoken was necessary for this withdrawal, as you can see if you look inside the purse:
 
-<pre>
-<code>
+```xml
 -----BEGIN SIGNED PURSE-----
 Hash: SAMY
 
@@ -465,8 +460,7 @@ UwamY+P8JiXkDeA7gsUOAcsPWgSRjPOwR+y2e7RSNAQ5Lt8pXaJqw9etAZHvN76F
 sGDof9MIPguTDK30BhegL5NZQDDqmDWtymhtbvSDoetA6AsmPJ95r/7tezNZpst+
 fAJMAN1/f/xcDtQvc2SSmShUHoKhgU8PBQ6T31Tek/U=
 -----END PURSE SIGNATURE-----
-</pre>
-</code>
+```
 
 If you want to write a cheque for a strange amount, such as 1291, or 87622, it's no problem.
 
