@@ -27,8 +27,8 @@ have really become central to everything in the library.
 
 Here is a sample currency contract:
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED CONTRACT-----
 Hash: SAMY
 
@@ -168,8 +168,7 @@ fm7l4FyMW7p0ayZcBwq2JHGnSzRIwS75tvkNxpEnrvcahwv68RKFmxDr7Hz8000u
 d9oOznZpjga17gwSlTS1AsiX3GAix5CLCZLenAV6dUUsgEBOK2kCnB/6gc8c5FVP
 QH0mF0ICfxDPSY2Y0/lXVww8URis0mmHz3F+NX9S9B4=
 -----END CONTRACT SIGNATURE-----
-</code>
-</pre>
+```
 
 [[To read about the cash tokens, click here|Sample Cash]].
 [[To read about the OTMint object, click here|Sample Mint]].
