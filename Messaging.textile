@@ -65,6 +65,7 @@ Your public key is a pseudonym.  You will see the words “User ID” and “Nym
 Below is an example of an OTMessage where the user is requesting a copy of his inbox. Notice this message does not include a public key; once you have registered a public key with the server, it does not have to be passed back and forth anymore. Below, the message only includes the Nym ID this time, instead of the entire public key. The server will use the ID to look up the key, and then verify the signature on the message. **Only messages signed by the appropriate key will be processed.**
 
 ```xml
+
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -90,6 +91,7 @@ mu6uLNV/OVL42bZbuD5lfUQLKfUcsLqyfy5dGfjPiQ3hzuhge4RXqzs1t0wnuS2F
 AarWXdxO5+wlu5ZUW/7uJj0IP5dMJcxjWYh/ZBRDInBTH8zXbg6ZvPp+0Ia4nJOx
 dsvwNyizqbSnidI5knjaJmusknFWA4r3Cp00fvZQWHg=
 -----END MESSAGE SIGNATURE-----
+
 ```
 
 Notice a few things:
@@ -100,6 +102,7 @@ Notice a few things:
 If you send a "getInbox" request, the server replies with "@getInbox". Here is that reply:
 
 ```xml
+
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -141,12 +144,14 @@ Comment: http://github.com/FellowTraveler/Open-Transactions/wiki
 CFJ+H1uFiS91kreHeqb9Qp7difWL4lBgxNn4I8pP0dKJmkUiS5R9dLAFonJMBZfg
 ybwAEUX6WxVYLEZpDxLFqojXgVP+nPrUcf9LVu89rHg=
 -----END MESSAGE SIGNATURE-----
+
 ```
 
 As you can see, my inbox is attached to the above server reply. (In base64-encoded form.)  Decoding it reveals it to be empty:
 
 
 ```xml
+
 -----BEGIN SIGNED LEDGER-----
 Hash: SAMY
 
@@ -165,6 +170,7 @@ Comment: http://github.com/FellowTraveler/Open-Transactions/wiki
 U5WAGil4/M2Z67XmRZF+Wkl3c/Qv98r6SyKCDc4DB0EP7Ka8+OieYjNYAgwSVBzC
 25Bc1LYtunbkn8ZTogRUx9BG/8sx4mWjFuvt/JOb7iU=
 -----END LEDGER SIGNATURE-----
+
 ```
 
 
