@@ -8,8 +8,8 @@ You may also find the [[financial instruments|Instruments]] chart interesting, i
 
 Sample Public Mint file:
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED CONTRACT-----
 Hash: SAMY
 
@@ -139,7 +139,6 @@ hLl+yVFoiI9JQlHwhRFMP95kCJ3clvRkIu4vRjOjWNil1LyncwFSysGvMayBjAHJ
 0X/BV03xjrtKGk1clB2C551uy0SXUL65C6IIjDKv+eREMZ31jNCDHhWCLUSb3OgZ
 4CcLgj+da5M8VrdtFjKSyOMqH47wl9awRiLqNKjX7n4=
 -----END CONTRACT SIGNATURE-----
-</code>
-</pre>
+```
 
 The above is a *Public Mint File* which the wallet will download every time a new series is released.  The wallet uses the public keys to generate prototokens (for cash withdrawals).  The *Private Mint File* is stored on the server side, and it also contains the private minting keys. These are used to sign the tokens (while they are blinded), as well as to verify them later when they are spent by the recipient (after being unblinded by the wallet.)
