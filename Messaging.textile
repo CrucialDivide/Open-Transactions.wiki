@@ -20,8 +20,6 @@ If you look at the below “Check Server ID” message, you can see that the use
 
 <pre>
 
-<code>
-
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -57,8 +55,6 @@ fbFn9ZAZkFUOqjNE4zPwazRSm93W0SIj1rCyOjWkCYfSFLsGm+YS5oMwRColAqu1
 FmdO3SSTMVzLnUGpt4BKGPSct0xr48Rh0l5o6Za0XDI=
 -----END MESSAGE SIGNATURE-----
 
-</code>
-
 </pre>
 
 
@@ -67,8 +63,6 @@ The user registers his public key so that it can be stored on the server side. H
 Your public key is a pseudonym.  You will see the words “User ID” and “Nym ID” and “Nym” and “pseudonym” used interchangeably in OT. They all mean the same thing: a public key, or an ID used to look it up.
 
 Below is an example of an OTMessage where the user is requesting a copy of his inbox. Notice this message does not include a public key; once you have registered a public key with the server, it does not have to be passed back and forth anymore. Below, the message only includes the Nym ID this time, instead of the entire public key. The server will use the ID to look up the key, and then verify the signature on the message. **Only messages signed by the appropriate key will be processed.**
-
-<pre>
 
 <code>
 
@@ -100,7 +94,6 @@ dsvwNyizqbSnidI5knjaJmusknFWA4r3Cp00fvZQWHg=
 
 </code>
 
-</pre>
 
 Notice a few things:
 
@@ -110,8 +103,6 @@ Notice a few things:
 If you send a "getInbox" request, the server replies with "@getInbox". Here is that reply:
 
 <pre>
-
-<code>
 
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
@@ -155,13 +146,10 @@ CFJ+H1uFiS91kreHeqb9Qp7difWL4lBgxNn4I8pP0dKJmkUiS5R9dLAFonJMBZfg
 ybwAEUX6WxVYLEZpDxLFqojXgVP+nPrUcf9LVu89rHg=
 -----END MESSAGE SIGNATURE-----
 
-</code>
-
 </pre>
 
 As you can see, my inbox is attached to the above server reply. (In base64-encoded form.)  Decoding it reveals it to be empty:
 
-<pre>
 
 <code>
 
@@ -186,6 +174,5 @@ U5WAGil4/M2Z67XmRZF+Wkl3c/Qv98r6SyKCDc4DB0EP7Ka8+OieYjNYAgwSVBzC
 
 </code>
 
-</pre>
 
 What about messages that involve transactions?  [[Click here to read about transaction-specific messages on OT|Transactions]].
