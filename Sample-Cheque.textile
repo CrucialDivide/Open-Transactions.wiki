@@ -6,8 +6,8 @@ All of the financial instruments have different properties... I invite you to ch
 
 SAMPLE CHEQUE:
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED CHEQUE-----
 Hash: SAMY
 
@@ -37,8 +37,7 @@ DKVKA9bawxd4w7KWlmibYM5X8nYr40s+H+6dyvD5C1mXAg1jjlm+XWl/JtvVxP2w
 /DCmXPXgukYppTSkgHIrYn7E/Ong3nh62fGDwU+Aqfw=
 -----END CHEQUE SIGNATURE-----
 
-</code>
-</pre>
+```
 
 -----------------------------------------------------------------
 .
@@ -56,8 +55,8 @@ Vouchers have slightly different properties than cheques. They are more trusted,
 
 SAMPLE VOUCHER:
 
-<pre>
-<code>
+```xml
+
 -----BEGIN SIGNED VOUCHER-----
 Hash: SAMY
 
@@ -87,5 +86,4 @@ HNufQ742X0pMwu5rQwtHQVXeQ0rJ9fu2ZirZ0rdTy9RXhSTWQY4YNR6F8YWScIfZ
 /dv+mW8LNg5eUCBmSiDEN0jLLImEnVY2wpVtqAxMGGbXxHxU9yI7RbsvSBxQHKTd
 tok7Sqn2syMlnAufszo+ScRXuvPWC8K51KgPxXTvBJI=
 -----END VOUCHER SIGNATURE-----
-</code>
-</pre>
+```
