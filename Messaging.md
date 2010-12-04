@@ -20,7 +20,6 @@ If you look at the below “Check Server ID” message, you can see that the use
 
 <pre>
 <code>
-
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -55,7 +54,6 @@ y0c9qAp9xS7f9/r9HokY70ajoAO92/LhNXvDOqg1Td0TtsvndNX4+rfahat+w2Y5
 fbFn9ZAZkFUOqjNE4zPwazRSm93W0SIj1rCyOjWkCYfSFLsGm+YS5oMwRColAqu1
 FmdO3SSTMVzLnUGpt4BKGPSct0xr48Rh0l5o6Za0XDI=
 -----END MESSAGE SIGNATURE-----
-
 </pre>
 </code>
 
@@ -68,7 +66,6 @@ Below is an example of an OTMessage where the user is requesting a copy of his i
 
 <pre>
 <code>
-
 -----BEGIN SIGNED MESSAGE-----
 Hash: SAMY
 
@@ -94,7 +91,6 @@ mu6uLNV/OVL42bZbuD5lfUQLKfUcsLqyfy5dGfjPiQ3hzuhge4RXqzs1t0wnuS2F
 AarWXdxO5+wlu5ZUW/7uJj0IP5dMJcxjWYh/ZBRDInBTH8zXbg6ZvPp+0Ia4nJOx
 dsvwNyizqbSnidI5knjaJmusknFWA4r3Cp00fvZQWHg=
 -----END MESSAGE SIGNATURE-----
-
 </pre>
 </code>
 
