@@ -9,7 +9,6 @@ To use this API in a C program, include "OTAPI.h" and link to libOTAPI.so.  (All
 If you want a high level interface in C++, include OpenTransactions.h instead of OTAPI.h (the interface will be a C++ class instead of C functions.)
 
 If you want to go deeper, OT itself is a [[C++ class library|List of Classes]], and you can look at the code in OTAPI.cpp and OpenTransactions.cpp and see exactly how the OT classes are used to accomplish the various functions of this API. I have also posted some information on the OT [[Messaging]] protocol.
-
 I hope to have all of the classes documented on this Wiki or somewhere soon, but in the meantime, the notes provided here should be a great help to developers...
 
 ```cpp
