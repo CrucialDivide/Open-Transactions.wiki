@@ -1,4 +1,4 @@
-WHAT IS **"Open Transactions"** ?                      [[Architecture Diagram|http://imgur.com/I3qMm.png]]
+WHAT IS **"Open Transactions"** ?
   * It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
   * Including an operational **[[API]]**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
 
@@ -17,6 +17,8 @@ Featuring:
   * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
   * Soon: Multi-signer Escrow
  
+Here's a new [[*Architecture Diagram*|http://imgur.com/I3qMm.png]].
+
 Please see the *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*  
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
