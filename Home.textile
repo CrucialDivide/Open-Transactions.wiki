@@ -1,9 +1,8 @@
-
 WHAT IS **"Open Transactions"** ?
   * It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
   * Including an operational **[[API]]**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
 
-*Diagrams:*  *[[Fully-Anonymous|http://http://billstclair.com/ot/OT-Anon-CashOnly.png]]* (cash only), *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.png]]* (using accounts), and *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.png]]*
+*Diagrams:*  *[[Fully-Anonymous|http://http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts), and *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*
 
 Featuring:
   * **Untraceable Digital Cash** (real blinded tokens).
