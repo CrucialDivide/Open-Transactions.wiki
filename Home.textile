@@ -1,8 +1,9 @@
 
-
-WHAT IS **"Open Transactions"** ? (Here's a new *[[Architecture Diagram|http://imgur.com/I3qMm.png]]*.)
+WHAT IS **"Open Transactions"** ?
   * It's a solid, easy-to-use, **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
   * Including an operational **[[API]]**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
+
+Diagrams:  *[[Fully-Anonymous|http://http://imgur.com/uyu9d]]*, *[[Pseudo-Anonymous|http://imgur.com/umiWY]]*, and *[[Architecture Overview|http://imgur.com/I3qMm.png]]*
 
 Featuring:
   * **Untraceable Digital Cash** (real blinded tokens).
