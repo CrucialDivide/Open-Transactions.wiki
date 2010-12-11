@@ -14,6 +14,7 @@ I hope to have all of the classes documented on this Wiki or somewhere soon, but
 ```cpp
 
 
+
 // --------------------------------------------------------------------
 /*
  INITIALIZE the OTAPI
@@ -46,6 +47,22 @@ int OT_API_LoadWallet(const char * szPath); // actually returns BOOL
 
 
 
+
+
+// --------------------------------------------------
+// CREATE NYM  -- Create new User
+//
+// Creates a new Nym and adds it to the wallet.
+// (Including PUBLIC and PRIVATE KEYS.)
+//
+// Returns a new User ID (with files already created)
+// or NULL upon failure.
+//
+// Once it exists, use OT_API_createUserAccount() to
+// register your new Nym at any given Server. (Nearly all
+// server requests require this...)
+//
+const char * OT_API_CreateNym(void);
 
 
 
@@ -530,7 +547,7 @@ const char * OT_API_Transaction_CreateResponse(const char * SERVER_ID,
 											   const char * ACCOUNT_ID,
 											   const char * RESPONSE_LEDGER, // To be sent to the server...
 											   const char * ORIGINAL_TRANSACTION, // Responding to...?
-											   int BOOL_DO_I_ACCEPT);   // 0 or 1  (OT_TRUE or OT_FALSE.)
+											   int BOOL_DO_I_ACCEPT);   // 1 or 0  (OT_TRUE or OT_FALSE.)
 
 
 
