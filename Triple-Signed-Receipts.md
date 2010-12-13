@@ -29,22 +29,22 @@ Meaning: I have the server's signature and timestamp proving that I am not respo
 Because all parties must sign off on any transaction, and because receipts are provided in all directions, the layers of proof are pretty comprehensive. For example, take a look at the receipts received by all parties during an account-to-account transfer:
 
 ALICE
-- Alice gets the server’s signature on her transfer request (whether it is accepted or rejected, she still 
+Alice gets the server’s signature on her transfer request (whether it is accepted or rejected, she still 
 gets a signed receipt.)
-- She gets Bob’s signature (in her inbox) accepting her transfer when he processes his own inbox.
-- She also gets the server’s signature on that when it happens.
-- Coming soon: she’ll also get the server’s signature on an agreement of balance at the same time.
+She gets Bob’s signature (in her inbox) accepting her transfer when he processes his own inbox.
+She also gets the server’s signature on that when it happens.
+Coming soon: she’ll also get the server’s signature on an agreement of balance at the same time.
 
 BOB
-- Bob gets Alice’s signature sending the original transfer, which appears in his inbox.
-- He also has the server’s signature on that.
-- Then, when he accepts her transfer, he will get a signed receipt from the server when his balance is updated.
-- Coming soon: he will also have a signed balance agreement from the server at this time.
+Bob gets Alice’s signature sending the original transfer, which appears in his inbox.
+He also has the server’s signature on that
+Then, when he accepts her transfer, he will get a signed receipt from the server when his balance is updated.
+Coming soon: he will also have a signed balance agreement from the server at this time.
 
 THE SERVER
-- The server gets Alice’s signature on the transfer request.
-- The server gets Bob’s signature accepting Alice’s transfer.
-- The server gets Alice’s signature acknowledging Bob’s acceptance (when she removes his accept notice from her inbox.)
-- Coming soon: the server will also have Alice AND Bob’s agreement on both of their balances, allowing the server to destroy any other records.
+The server gets Alice’s signature on the transfer request.
+The server gets Bob’s signature accepting Alice’s transfer.
+The server gets Alice’s signature acknowledging Bob’s acceptance (when she removes his accept notice from her inbox.)
+Coming soon: the server will also have Alice AND Bob’s agreement on both of their balances, allowing the server to destroy any other records.
 
 
