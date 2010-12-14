@@ -38,7 +38,7 @@ What about the case where I accept the receipt (to remove it from my inbox) and 
 
 Meaning: I have the server's signature and timestamp _proving_ that I am not responsible for that transaction number anymore, as of the timestamp on the receipt. So unless the malicious server can somehow come up with a newer receipt, where I re-take such responsibility, I'd win the dispute.
 
-**To me the amazing part of all this isn't that the balances are proved, or that the authenticity and authorization of an instrument can be proven. The amazing part, rather, is that it is done while simultaneously eliminating any need to store the account history, or even an "account" (other than the receipt itself) on both sides! Server and client only need to store the _latest receipt_, and the winner in any dispute is the one with the _newest receipt_.**
+**To me the amazing part of all this isn't that the balances are proved, or that the authenticity and authorization of an instrument can be proven. The amazing part, rather, is that it is done while simultaneously eliminating any need to store the account history, or even an "account" at all (other than the receipt itself) on both sides! Server and client only need to store the _latest receipt_, and the winner in any dispute is the one with the _newest receipt_.**
 
 Because all parties must sign off on any transaction, and because receipts are provided in all directions, the layers of proof are pretty comprehensive. For example, take a look at the receipts received by all parties during an account-to-account transfer:
 
