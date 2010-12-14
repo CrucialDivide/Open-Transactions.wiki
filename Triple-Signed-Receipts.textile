@@ -71,6 +71,6 @@ What is the difference between the two protocols?
 
 *So then, why is OT converting to use timestamps?  Because it's the only way to expire them. The server would otherwise be forced to store uncleared numbers forever, in case they came floating back in some day. To fix this, OT will soon switch to timestamp-based transaction numbers, to make it easy for the server operator to expire any uncleared transactions that are older than N days.*
 
-Much gratitude and respect for Bill St. Clair, whose work on Truledger was truly inspirational and who has provided useful feedback during this thought process.
+Much gratitude and respect for Bill St. Clair, whose work on Truledger was truly inspirational and who has been available for discussions on this topic.
 
 
