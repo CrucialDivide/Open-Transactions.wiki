@@ -36,7 +36,7 @@ The server itself is a [[transaction processor|Transactions]] in the cypherpunk 
 
   * **Users can open asset accounts of any type.** You can have as many as you want, associated with each user account. (See [[Loom|http://loom.cc/]] by Patrick Chkeroff.)
 
-  * **Triple-Signed Receipts**. Client and server are able to agree on balances while simultaneously not storing any transaction history. No digital assets can ever be transferred or withdrawn without an authorizing signature from the account owner, and signed receipts from the server. (Account transfers and receipts are received via inbox. See Bill St. Clair's excellent [[Truledger|http://truledger.com/]] for an [[example of this|http://truledger.com/doc/plain-english.html]].)
+  * **[[Triple Signed Receipts / Destruction of Account History|Triple Signed Receipts]]**. Client and server are able to agree on balances without storing any transaction history. No digital assets can ever be transferred or withdrawn without an authorizing signature from the account owner, and signed receipts from the server. (Account transfers and receipts are received via inbox. See Bill St. Clair's excellent [[Truledger|http://truledger.com/]] for an [[example of this|http://truledger.com/doc/plain-english.html]].)
 
   * Open Transactions also features **markets**. Any two asset types can be traded against each other. The markets are full-featured and include **limit orders, stop orders, fill-or-kill, day orders** (date ranges), and **stop limits**.
 
