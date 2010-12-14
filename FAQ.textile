@@ -4,7 +4,7 @@
 
 Yes, Open Transactions provides a full and working implementation of Chaumian blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in his __Lucre__ project.  You can read more about it here:  "The Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 **EXPLAIN THE DIFFERENCE BETWEEN "NUMBERED ACCOUNTS" and "UNTRACEABLE" and "ANONYMOUS"**
 
@@ -15,7 +15,7 @@ In fact, it doesn't even know if he's just exchanging the same token over and ov
 
 _Then by adding an HTTPS interface, *you gain full anonymity for cash token exchanges*_ (as long as the user connects over Tor). But of course, in this case the user doesn't have access to accounts, cheques, transfers, or cashier's cheques, since he is now operating *"cash-only".* 
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *WHY DO YOU USE THE WORD "CASH" -- ISN'T THAT CONFUSING?*
 
@@ -37,7 +37,7 @@ The other digital financial instruments are much the same as their paper equival
 
 _In Open Transactions, anyone can issue a currency. But the *users* still decide *what they want to trade* and *who they want to trust.*_
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *So I can just give myself 1000000000000 Weaselbucks and then I can pay you in weaselbucks?
 Maybe I just don't get it.*
@@ -55,7 +55,7 @@ There are other entities in this eco-system as well. The *exchange* companies in
 
 Digital currencies such as Pecunix, E-Gold (or Bitcoin) could all be used as backing for currencies issued on Open Transactions. It's all up to the issuer, who may or may not also be one of those entities. Users will take advantage of baskets in order to distribute risk across their favorite issuers.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 **HOW DOES THE CASH WORK?**
 
@@ -111,7 +111,7 @@ Lucre calls being made.*
 
 Update: The Spent Token Database is now operational as well!
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DOES THIS COMPARE TO BITCOIN?*
 
@@ -151,7 +151,7 @@ The whole system could be far more secure than the old gold-reserve + banknote s
 
 So my take is to take advantage of the public and basically non-anonymous nature of bitcoin/RPOW type systems to securely audit people who claim to own X of them (such as currency issuers), while using blinded digital cash for transactions where privacy is more important than public audit.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DOES THIS COMPARE TO E-GOLD OR PECUNIX?*
 
@@ -165,13 +165,13 @@ An outfit like Pecunix (btw, they are no relation to this project) could potenti
 
 In that case, people could simply connect to the server and trade those currencies, even without the direct involvement of entities such as E-Gold or Pecunix. It's now between the trader, the server operator, and the issuer (and the exchanger.)  *Pecunix, in this scenario, would serve as the backing for the currency, but would have no direct involvement with the operation of the transaction server itself* (or, even, with the issuer, since the two could deal through the various exchangers in the various local jurisdictions.)
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _LOOM_?*
 
 Loom was what inspired me that the issuers could be a separate entity from the server operator. The issuer, on Loom, is just another user, who has decided to issue a new currency. There might be hundreds of different currencies issued on Loom. This _separation of powers_ is also used in Open Transactions. Congratulations to Patrick Chkoreff for his excellent work in developing "Loom":http://loom.cc/
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _RIPPLE_?*
 
@@ -189,7 +189,7 @@ With users incorporating such software, it will no longer even be necessary to a
 Transactions. Users will do their own transfers using Ripple. I can't wait to see the first really cool client software that
 incorporates all of these ideas.
  
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO TRULEDGER (formerly _TRUBANC_)?*
 
@@ -220,7 +220,7 @@ You can see why we call it "[[TRIPLE SIGNED RECEIPTS]]" for account transfer!
 
 For more info, check out Bill St. Clair's document:  [[http://truledger.com:8080/doc/plain-english.html]]
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _RICARDO_ BY SYSTEMICS?*
 
@@ -228,7 +228,7 @@ For more info, check out Bill St. Clair's document:  [[http://truledger.com:8080
 
 Open Transactions has definitely adopted the *"Ricardian Contract":http://iang.org/papers/ricardian_contract.html* form, which is one of his innovations.
  
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _eCache_?*
 
@@ -238,7 +238,7 @@ As far as I know, eCache supports a *"Tor / HTTPS, Cash-Only Interface" like the
 
 (What actual software they use over at eCache, and their math implementation, I have no idea -- I haven't seen their code.)
  
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *WHAT IF I WANT TO EXCHANGE TOKENS, BUT WITHOUT CREATING AN ACCOUNT?*
 
@@ -262,7 +262,7 @@ In fact, even if you exchange a thousand tokens, the server doesn't even know wh
 you are just exchanging the same token over and over again a thousand times or whether
 it is actually a new token each time. And it has no idea where it came from.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *THE TRANSPORT LAYER...*
 
@@ -274,7 +274,7 @@ it is actually a new token each time. And it has no idea where it came from.
 
 -- In most cases, the developers will make easy calls to the API, which will abstract away the HTTP calls that are being made behind the scenes to transfer the messages. 
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *WHAT DATABASE DOES OPEN TRANSACTIONS USE?*
 
@@ -298,7 +298,7 @@ it is actually a new token each time. And it has no idea where it came from.
    based on security considerations. Though it should be safe since everything is signed
    and/or encrypted.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *WHAT ABOUT CHAUM'S TRICK FOR IDENTIFYING THE DOUBLE-SPENDER?*
 
@@ -335,7 +335,7 @@ Similarly, if you are somewhere else on the internet, then we are probably commu
 "cash streaming protocol." As soon as the little pieces of digital postage stop verifying, then I will stop serving
 you the high-speed anonymous download that you were doing through my computer's anonymous network node.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HIGH LEVEL INTERFACE?*
 
@@ -362,25 +362,25 @@ https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/A-REA
 
 NOTE: I will be very responsive to developer needs on this high-level interface.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *LINUX?*
 
 GOOD NEWS: Open Transactions is now available for Linux! Make sure you download the latest version of the code.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *FreeBSD?*
 
 GOOD NEWS: Open Transactions is now available for FreeBSD!
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *WINDOWS?*
 
 GOOD NEWS: Open Transactions is now available for Windows!
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *ANDROID?*
 
@@ -388,7 +388,7 @@ GOOD NEWS: Open Transactions is now available for Android!
 
 All supported platforms come with easy makefiles, project files, and instructions.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *RUBY / PYTHON / PHP / Java ?*
 
@@ -405,7 +405,7 @@ The software now builds and runs on Mac OS X, FreeBSD, Linux, Android, and Windo
 It also comes with Native APIs for many languages (see above.)
 
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DO I USE IT WITH A _RUBY_ PROJECT, OR _PYTHON_, OR _JAVA_?*
 
@@ -414,7 +414,7 @@ https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/A-REA
 
 NOTE: I will be very responsive to developer requests regarding the API.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *CAN YOU CONVERT THE LIBRARY TO _C_ ?*
 
@@ -461,7 +461,7 @@ So Lucre itself would also need to be converted, whether by hand or using a tool
 
 NOTE: There is now a C function API that comes with Open Transactions.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *WHAT ABOUT CHAUM'S CUT-AND-CHOOSE PROTOCOL?*
 
@@ -474,7 +474,7 @@ have effective blinding and thus, still be untraceable. However, the library DOE
 support cut-and-choose, since it was originally designed under the assumption
 that it would be necessary.
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *WHAT ABOUT BRANDS' PROTOCOL?  WHAT ABOUT XYZ PROTOCOL?*
 
@@ -484,7 +484,7 @@ check it out.  I would like to see the community eventually add whatever new
 protocols they wish to the software over time, so that it supports all the top
 algorithms and protocols.
  
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW DO I VIEW THE BASE64-ENCODED DATA THAT APPEARS IN THE FILES AND MESSAGES?*
 
@@ -498,7 +498,7 @@ Type "decrypt" on the command-line (testwallet).
 Now paste the data and hit enter. The decrypted data will be displayed on your screen.
 This will only work if the nym is loaded (as long as you have typed "load" you'll be fine.)
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *HOW CAN THE SERVER OPERATOR MAKE MONEY?*
 
@@ -507,7 +507,7 @@ This will only work if the nym is loaded (as long as you have typed "load" you'l
 * He could issue a fractional reserve contract and make money from investments...
 * UPDATE: See the [[Business Cases]] page for more on this...
 
-----------------------------------------------------------------------------------------
+==<hr />==
 
 *I THINK THE GNU LICENSE IS TOO RESTRICTIVE...*
 
@@ -536,5 +536,4 @@ Everyone has their favorite license, just like everyone has their favorite langu
 *IMPORTANT SECURITY NOTE ON THE LICENSE:*  The GPL license is also an important security precaution, because it requires people to release their source code for any project that includes the Open Transactions library. Under other open-source licenses, anyone could download OT and incorporate it into closed-source projects, making it possible to skim or perform other skullduggery, _on users' computers_ where the open-source community could not audit and verify the quality of the code.  
 
 Imagine a fancy new anonymous p2p wallet and file-sharing software that you get for free, not realizing that it skims 1% of the resource allocation from your wallet and sends it back to the software developer. These things can happen when source is closed... And where OT is concerned, we're talking about software that's designed to transfer value securely and untraceably. People will have trouble trusting the name "Open Transactions" if they associate it with one scandal after another. The best solution is to force developers to open their code -- just like GPG.
-
 
