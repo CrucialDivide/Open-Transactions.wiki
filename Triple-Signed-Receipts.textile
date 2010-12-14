@@ -79,4 +79,5 @@ THE SERVER
 
 Much gratitude and respect for Bill St. Clair, whose work on Truledger was truly inspirational and who has been available for discussions on this topic.
 
-
+[[Click here to read more about cheques.|https://github.com/FellowTraveler/Open-Transactions/wiki/Sample-Cheque]]
+[[Click here to read about other financial instruments on Open Transactions.|https://github.com/FellowTraveler/Open-Transactions/wiki/Instruments]]
