@@ -59,7 +59,7 @@ What is the difference between the two protocols?
 
 * Because Truledger focuses on account transfer, and because you are always guaranteed that transfers will happen in order (versus cheques, which can hit your account at any time unexpectedly), Mr. St. Clair was able to rely on a simple assumption: That all transactions prior to a specific balance agreement have been cleared, and are therefore no longer pending.
 
-* I was apparently _also_ relying on this simple assumption. Unfortunately, in Open Transactions features transactions that may occur out of order. You might use transaction numbers 5, 6, and 7 on a set of three cheques. But the recipients might present those cheques in the order 7, 5, 6. Thus, just because cheque 7 has cleared, does _not_ mean that 5 and 6 have cleared! OT does _not_ have the same guarantee of sequential processing that Truledger does.
+* I was apparently _also_ relying on this simple assumption. Unfortunately, Open Transactions features transactions that may occur out of order. You might use transaction numbers 5, 6, and 7 on a set of three cheques. But the recipients might present those cheques in the order 7, 5, 6. Thus, just because cheque 7 has cleared, does _not_ mean that 5 and 6 have cleared! OT does _not_ have the same guarantee of sequential processing that Truledger does.
 
 * This means that _Open Transactions must include a list of all uncleared transaction numbers with each balance agreement_, so that when the receipt is presented later, clear proof may be obtained as to which transactions were cleared and which had not yet been processed. Whereas on Truledger, the balance agreement itself proves the current transaction number, and all previous numbers are considered cleared.
 
