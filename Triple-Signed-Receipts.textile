@@ -51,11 +51,13 @@ THE SERVER
 
 *How does Open Transactions compare to Truledger?*
 
-The idea to use _balance agreement_ combined with _signed receipts_ in order to enable _destruction of account history_ is inspired by [[Truledger|http://truledger.com/]] by [[Bill St Clair|http://billstclair.com/blog/]].
+The idea to use _balance agreement_ combined with _transaction numbers_ in order to enable _destruction of account history_ is inspired by [[Truledger|http://truledger.com/]] by [[Bill St Clair|http://billstclair.com/blog/]]. He has mentioned discussions with Patrick Chkeroff of [[Loom|https://loom.cc/]] as his muse in this area.
 
 Mr. St. Clair describes his protocol in this document: [[Truledger in Plain English.|http://truledger.com/doc/plain-english.html]]
 
-What is the difference between the two protocols?
+The _triple signed receipts_ on Open Transactions also take inspiration from the work of Ian Grigg. Here is a great article by Mr. Grigg including graphics: [[Triple Entry Accounting|http://iang.org/papers/triple_entry.html]].
+
+*What is the exact difference between the two protocols (OT and TL)?*
 
 * Because Truledger focuses on account transfer, and because you are always guaranteed that transfers will happen in order (versus cheques, which can hit your account at any time unexpectedly), Mr. St. Clair was able to rely on a simple assumption: That all transactions prior to a specific balance agreement have been cleared, and are therefore no longer pending.
 
