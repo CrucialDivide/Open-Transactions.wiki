@@ -4,9 +4,11 @@ Mr. St. Clair describes his protocol in this document: [[Truledger in Plain Engl
 
 ==<hr />==
 
-The receipts on Open Transactions also take inspiration from the work of [[Ian Grigg|http://financialcryptography.com/]]. Ian's work, especially on [[Ricardian Contracts|https://github.com/FellowTraveler/Open-Transactions/wiki/Sample-Currency-Contract]], is foundational to financial cryptography. (History will show...)
+The receipts on Open Transactions also take inspiration from the work of [[Ian Grigg|http://financialcryptography.com/]]. 
 
 Here is a great article on _signed receipts_ by Mr. Grigg himself, with diagrams: [[Triple Entry Accounting|http://iang.org/papers/triple_entry.html]].
+
+Ian's work, especially on [[Ricardian Contracts|https://github.com/FellowTraveler/Open-Transactions/wiki/Sample-Currency-Contract]], is foundational to financial cryptography. (History will show...)
 
 ==<hr />==
 
