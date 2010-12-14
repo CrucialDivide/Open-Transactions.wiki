@@ -10,7 +10,7 @@ Featuring:
   * **Pseudonymous User Accounts** ("account" == PGP key).
   * Many **[[Financial Instruments|Instruments]]** ([[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers, invoices, transfers, etc).
   * **Anyone An Issuer** ([[Ricardian-style Contracts|Sample Currency Contract]])
-  * **[[Triple-Signed Receipts]]**
+  * **[[Triple-Signed Receipts]]** (destruction of account history)
   * **Basket Currencies**
   * NEW! **Markets with Trades**
   * NEW! **Payment Plans**
