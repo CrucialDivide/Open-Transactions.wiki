@@ -51,7 +51,7 @@ THE SERVER
 
 *How does Open Transactions compare to Truledger?*
 
-The idea to use _balance agreement_ combined with _signed receipts_ in order to enable _destruction of account history_ is inspired by [[Truledger|http://truledger.com/]] by Bill St Clair.
+The idea to use _balance agreement_ combined with _signed receipts_ in order to enable _destruction of account history_ is inspired by [[Truledger|http://truledger.com/]] by [[Bill St Clair|http://billstclair.com/blog/]].
 
 Mr. St. Clair describes his protocol in this document: [[Truledger in Plain English.|http://truledger.com/doc/plain-english.html]]
 
