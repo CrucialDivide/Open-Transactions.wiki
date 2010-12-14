@@ -79,3 +79,4 @@ signature=8B29439A2CA05CE28C416A8C5395123468A8E8505C1B2FC1568910B27759B652971240
 
 
 [[To read about the OTMint object, click here|Sample Mint]].
+[[To read about the OTPurse object, click here|Sample Purse]].
