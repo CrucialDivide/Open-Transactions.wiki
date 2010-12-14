@@ -268,11 +268,12 @@ it is actually a new token each time. And it has no idea where it came from.
 
 -- *The Open Transactions library itself is entirely agnostic to transport!* All messages serialize to a string and you can transport them however you wish. 
 
--- The Server, API, and Test Client currently have build options for *two different modes of transport*: (*OTMessage->Xml-Rpc->HTTP*), which is the preferred mode, and (*OTMessage->TCP->SSL*) which is the default mode.
+-- The Server, API, and Test Client currently support *two different modes of transport*: 
+   (*OTMessage->Xml-Rpc->HTTP*), the preferred mode, and (*OTMessage->TCP->SSL*) which is the default mode.
 
--- So yes, Open Transactions is available as a Web Service, and the library does all the heavy lifting of generating and processing the OTMessages.
+-- So yes, Open Transactions is available as a Web Service, and the library does all the heavy lifting of generating and [[processing the OTMessages|Messaging]].
 
--- In most cases, the developers will make easy calls to the API, which will abstract away the HTTP calls that are being made behind the scenes to transfer the messages. 
+-- In most cases, the developers will make easy calls to the [[API]], which abstracts away the lower-level HTTP calls (that are being made behind the scenes to transfer the messages.) Instead the developer uses higher-level functions like "Withdraw Cash" or "Write Cheque."
 
 ==<hr />==
 
@@ -307,13 +308,13 @@ it is actually a new token each time. And it has no idea where it came from.
 
 The answer is *NO*. Let's examine both the depositor, and the perpetrator.
 
-Right now, Open Transactions does not store the User ID of the depositor. (Even if it did, this wouldn't
-prove anything. Maybe he is exchanging an old token before it expires. Maybe he is exchanging the
-same token over and over again for fun. Maybe he is exchanging a token for a friend. Etc.)
+Right now, Open Transactions does not store the User ID of the depositor. (Even if it did, this couldn't
+prove who or where he got it from. Maybe he is just exchanging an old token before it expires. Maybe he is
+exchanging the same token over and over again for fun. Maybe he is exchanging a token for a friend. Etc.)
 If the token is good, the exchange will be successful and the user will be issued a new token, which
 only he knows the token ID of. At this point no one else can spend it but him.
 
-But...if the user receives a token from someone, and tries to exchange it, and the server refuses it 
+But...if the user receives a token from someone, and tries to exchange it, and the server _refuses_ it 
 (because it was found in the spent token database -- it had already been spent...) in THIS case, you
 clearly see the victim (at least, the PGP key that he uses to connect, if he's not using the cash-only
 HTTPS interface, and maybe you can see his IP address, if he's not using Tor.) _*But you cannot see
@@ -329,7 +330,7 @@ Although this would likely lead to the perpetrator in real life, it will probabl
 In practice, this will not be a problem:
 *No one will ever accept cash in the first place without exchanging the tokens first to validate and secure them.*
 In other words, if you are standing in front of me, or if I am selling to you online, I will obviously not accept your cash
-(or your purchase) if the cash doesn't validate with the server. I'll simply refuse the transaction.
+(or your purchase) if the cash doesn't validate with the server. Instead, I'll simply refuse the transaction.
 
 Similarly, if you are somewhere else on the internet, then we are probably communicating through a
 "cash streaming protocol." As soon as the little pieces of digital postage stop verifying, then I will stop serving
@@ -352,15 +353,18 @@ Whenever you link to this static lib, include OTAPI.h for the C functions, and O
 
 Other languages...
 You can also build the testwallet folder for other languages, like this:
-make -f Makefile.API PLATFORM=darwin LANGUAGE=perl5
-make -f Makefile.API PLATFORM=linux LANGUAGE=java
-make -f Makefile.API PLATFORM=freebsd LANGUAGE=lisp TRANSPORT=XmlRpc
+make -f Makefile.API LANGUAGE=perl5
+make -f Makefile.API LANGUAGE=java
+make -f Makefile.API LANGUAGE=lisp TRANSPORT=XmlRpc
 Etc...
 
 See the API instructions available here:
-https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/A-README.txt
+https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt
 
-NOTE: I will be very responsive to developer needs on this high-level interface.
+NOTE: Now (for certain languages anyway) you can build the API from the main folder (the
+Open-Transactions folder).  Just type "make python" or "make ruby" etc.  See the instructions.
+
+I will be very responsive to developer needs on this high-level interface.
 
 ==<hr />==
 
@@ -410,9 +414,9 @@ It also comes with Native APIs for many languages (see above.)
 *HOW DO I USE IT WITH A _RUBY_ PROJECT, OR _PYTHON_, OR _JAVA_?*
 
 See the API instructions available here:
-https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/A-README.txt
+https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt
 
-NOTE: I will be very responsive to developer requests regarding the API.
+NOTE: I will be very responsive to developer requests regarding the [[API]].
 
 ==<hr />==
 
@@ -459,7 +463,7 @@ also written in C++ (and Java.)
 
 So Lucre itself would also need to be converted, whether by hand or using a tool.
 
-NOTE: There is now a C function API that comes with Open Transactions.
+NOTE: There is now a C function [[API]] that comes with Open Transactions.
 
 ==<hr />==
 
