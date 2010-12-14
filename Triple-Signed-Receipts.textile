@@ -1,4 +1,3 @@
-
 The idea to use _balance agreement_ combined with _transaction numbers_ in order to enable _destruction of account history_ is inspired by [[Truledger|http://truledger.com/]] by [[Bill St Clair|http://billstclair.com/blog/]]. He has mentioned discussions with Patrick Chkeroff of [[Loom|https://loom.cc/]] as his muse in this area.
 
 Mr. St. Clair describes his protocol in this document: [[Truledger in Plain English.|http://truledger.com/doc/plain-english.html]]
@@ -37,7 +36,7 @@ What about the case where I accept the receipt (to remove it from my inbox) and 
 
 Meaning: I have the server's signature and timestamp _proving_ that I am not responsible for that transaction number anymore, as of the timestamp on the receipt. So unless the malicious server can somehow come up with a newer receipt, where I re-take such responsibility, I'd win the dispute.
 
-**To me the amazing part of all this isn't that the balances are proved, or that the authenticity and authorization of an instrument can be proven. The amazing part, rather, is that it is done while simultaneously eliminating any need to store the account history, on both sides! Server and client only need to store the latest signed receipt, and the winner in any dispute is the one with the newer receipt.**
+**To me the amazing part of all this isn't that the balances are proved, or that the authenticity and authorization of an instrument can be proven. The amazing part, rather, is that it is done while simultaneously eliminating any need to store the account history, on both sides! Server and client only need to store the _latest signed receipt_, and the winner in any dispute is the one with the _newest receipt_.**
 
 Because all parties must sign off on any transaction, and because receipts are provided in all directions, the layers of proof are pretty comprehensive. For example, take a look at the receipts received by all parties during an account-to-account transfer:
 
@@ -46,19 +45,19 @@ ALICE
 gets a signed receipt.)
  - She gets Bob’s signature (in her inbox) accepting her transfer when he processes his own inbox.
  - She also gets the server’s signature on that when it happens.
- - Coming soon: she’ll also get the server’s signature on an agreement of balance at the same time.
+ - She’ll also get the server’s signature on an agreement of balance at the same time.
 
 BOB
  - Bob gets Alice’s signature sending the original transfer, which appears in his inbox.
  - He also has the server’s signature on that
  - Then, when he accepts her transfer, he will get a signed receipt from the server when his balance is updated.
- - Coming soon: he will also have a signed balance agreement from the server at this time.
+ - He will also have a signed balance agreement from the server at this time.
 
 THE SERVER
  - The server gets Alice’s signature on the transfer request.
  - The server gets Bob’s signature accepting Alice’s transfer.
  - The server gets Alice’s signature acknowledging Bob’s acceptance (when she removes his accept notice from her inbox.)
- - Coming soon: the server will also have Alice AND Bob’s agreement on both of their balances, *allowing the server to destroy any other records.*
+ - Tthe server will also have Alice AND Bob’s agreement on both of their balances, *allowing the server to destroy any other records.*
 
 ==<hr />==
 
@@ -66,9 +65,9 @@ THE SERVER
 
 * Because Truledger focuses on account transfer, and because you are always guaranteed that transfers will happen in order (versus cheques, which can hit your account at any time unexpectedly), Mr. St. Clair was able to rely on a simple assumption: That all transactions prior to a specific balance agreement have been cleared, and are therefore no longer pending.
 
-* I was apparently _also_ relying on this simple assumption. Unfortunately, Open Transactions features transactions that may occur out of order. You might use transaction numbers 5, 6, and 7 on a set of three cheques. But the recipients might present those cheques in the order 7, 5, 6. Thus, just because cheque 7 has cleared, does _not_ mean that 5 and 6 have cleared! OT does _not_ have the same guarantee of sequential processing that Truledger does.
+* I was apparently _also_ relying on this simple assumption. Unfortunately, I was wrong to do so, since Open Transactions features transactions that may occur out of order. (Thanks to Bill for helping me realize this.) You might use transaction numbers 5, 6, and 7 on a set of three cheques. But the recipients might present those cheques in the order 7, 5, 6. Thus, just because cheque 7 has cleared, does _not_ mean that 5 and 6 have cleared! OT does _not_ have the same guarantee of sequential processing that Truledger does.
 
-* This means that _Open Transactions must include a list of all uncleared transaction numbers with each balance agreement_, so that when the receipt is presented later, clear proof may be obtained as to which transactions were cleared and which had not yet been processed. Whereas on Truledger, the balance agreement itself proves the current transaction number, and all previous numbers are considered cleared.
+* This means that *_Open Transactions must include a list of all uncleared transaction numbers with each balance agreement_*, so that when the receipt is presented later, clear proof may be obtained as to which transactions were cleared and which had not yet been processed. Whereas on Truledger, the balance agreement itself proves the current transaction number, and all previous numbers are considered cleared.
 
 * In both cases (Truledger and Open Transactions) the same basic effect is achieved: server and client can prove balances and instruments simply by presenting the most recent receipt, with no need to store any previous transaction history.  OT has to include all outstanding transaction numbers on the receipt, but this enables OT to support offline instruments (such as cheques) that may be presented later in a different order than they were originally issued.
 
