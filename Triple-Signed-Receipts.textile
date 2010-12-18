@@ -1,4 +1,4 @@
-The idea to use _balance agreement_ combined with _transaction numbers_ in order to enable *_no account history_* is inspired by [[Truledger|http://truledger.com/]] by [[Bill St Clair|http://billstclair.com/blog/]]. He has mentioned discussions with Patrick Chkeroff of [[Loom|https://loom.cc/]] as his muse in this area. (No longer having an account history, other than the receipt itself on both sides.)
+The idea to use _balance agreement_ combined with _transaction numbers_ in order to eliminate the storage (or need) of any account history (so-called *_destruction of account history_*) is inspired by [[Truledger|http://truledger.com/]] by [[Bill St Clair|http://billstclair.com/blog/]]. He has mentioned discussions with Patrick Chkeroff of [[Loom|https://loom.cc/]] as his muse in this area. The receipt itself becomes the "account".
 
 Mr. St. Clair describes his protocol in this document: [[Truledger in Plain English.|http://truledger.com/doc/plain-english.html]]
 
