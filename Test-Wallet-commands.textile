@@ -54,6 +54,8 @@ When you run the testwallet, here are the commands available within.
 *u*            - Sends a checkUser command (retrieves public key based on
                 userID)
 
+*s*            - Encrypts a message and drops it into another user's nymbox.
+
 *g*            - Ask the server to send me the current request number.
                 If you get errors that the request number is wrong, use
                 this and then try again. (It must always be in sync. This
