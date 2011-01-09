@@ -22,11 +22,11 @@ ALSO:
 
 * The software could be licensed to a legitimate bank. In fact, this has actually happened once before, if you Google the history of DigiCash and Mark Twain bank. (I think the software has better potential uses.)
 
-* The software could be licensed for horse racing or concert tickets.
+* The software could be used for horse racing or concert tickets.
 
 * It could be used for payments on toll roads, since many countries have strict privacy laws.
 
-* It could be used for video games.  StarCraft II could license this software to track and control their star credits.  Warcraft 2 could license this software to track and secure their warcraft gold. Etc.
+* It could be used for video games.  StarCraft II could use this software to track and control their star credits.  Warcraft 2 could use this software to track and secure their warcraft gold. Etc.
 
 * Anonymous donations and tips online.
 
