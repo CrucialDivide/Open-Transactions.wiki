@@ -87,6 +87,8 @@ When you run the testwallet, here are the commands available within.
 *t*            - Initiate transfer from my account into another account's
                 inbox (with a pending notice being put into my outbox). 
 
+*o*            - getOutbox from the server so my balance statements don't fail. (All transactions now require a signed balance statement, which includes data on the inbox items, the outbox items, the current account balance, and the current list of transaction numbers that are signed out to me.)
+
 *i*            - getInbox from the server so I can decide what to do with
                 it. (There will be pending notices, cheque receipts, etc.
                 I need to go through them all and accept or reject them.)
