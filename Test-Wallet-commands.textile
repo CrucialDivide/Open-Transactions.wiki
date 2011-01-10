@@ -72,7 +72,7 @@ When you run the testwallet, here are the commands available within.
 *getcontract*  - Get server's copy of any currency contract, by asset
                 type ID.
 
-*getmint*      - Get the server's copy of the public Mint file (contains public keys for each asset type. This is needed in order to make withdrawal requests for any given asset type.) If the public mint file doesn't yet exist on the server side, then this will fail. Go to the transaction/data_folder and run ./createmint.exe (OT server, long term, will need to fire this off as a separate process whenever a new asset type is issued. Otherwise the entire server would grind to a halt as the new keys are generated for the mint.)
+*getmint*      - Get the server's copy of the public Mint file (contains public keys for each asset type. This is needed in order to make withdrawal requests for any given asset type.) If the public mint file doesn't yet exist on the server side, then this will fail. To create a new mint, go to the transaction/data_folder and run ./createmint.exe (the OT server, long term, will need to execute that program as a separate process, whenever a new asset type is issued. Otherwise the entire server would grind to a halt as the new keys were being generated for the mint.)
 
 *a*            - create asset account. (Of any type, including any
                 Basket Type ID, which is used like another asset type ID.)
