@@ -32,13 +32,14 @@ Long-form instructions:
 >
 >
 > git clone git://github.com/FellowTraveler/Open-Transactions.git
+>
 
+(Software should download...)
 
 *Build the Open Transactions software:*
 >
 >
 >  cd Open-Transactions
-Open-Transactions> 
 Open-Transactions> 
 Open-Transactions>  make rpc
 
@@ -96,12 +97,10 @@ which is located in the _Open-Transactions/testwallet_ folder.
 
 The instructions for using the command-line test wallet are here:  [[Test Wallet commands]]
 
+If you prefer to *write your own OT client software* (recommended!) then start at the [[Use Cases]] and then the [[OT API|API]].
+
 FYI, Open-Transactions/testwallet/data_folder is the data directory for the client. 
 If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
-
---------------
-
-If you prefer to write your own OT client software (recommended!) then use the [[OT API|API]]. Also see the [[Use Cases]] for the API.
 
 
 
