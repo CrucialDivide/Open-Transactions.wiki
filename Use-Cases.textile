@@ -162,12 +162,7 @@ Call @OT_API_getTransactionNumber()@ to get more numbers when you are running lo
 (You may only use transaction numbers that you have requested from the server.)
 (Your transactions numbers remain outstanding to you until you close out their related transactions.)
 
-*Write a Cheque*
-User writes cheque:  Call @OT_API_WriteCheque()@
-Alice gives cheque to Bob offline, or via @OT_API_sendUserMessage()@ function.
-If Alice has Bob's UserID but not his public key, her wallet first uses @OT_API_checkUser()@ to retrieve his public key from the server, and then encrypts the cheque before sending it.
-
-*Make sure you have the latest files before doing a transaction:*
+*Make sure you have the latest intermediary files before doing a transaction:*
 NOTE: All transactions, in addition to requiring a transaction number, also require a _balance agreement_. (The wallet performs this behind the scenes when you request any transaction.) Balance agreement, combined with transaction numbers, is what makes it possible for the server and all other parties to _eliminate account history, instead storing only the last signed receipt._
 
 In order to do any transaction, the wallet's _balance agreement_ process requires that you have the latest copy of your account, inbox, and outbox files. Really, only the account and inbox will change "behind your back" (that is, on the server side), but you still need to grab the outbox at least once: when you first create an account, before the first transaction. Your balance agreements will succeed as long as you have the latest copies of these files. To retrieve them from the server, call these functions:
@@ -181,6 +176,11 @@ _Never fear_ -- Open Transactions stores the last signed receipt from the server
 The [[Triple Signed Receipts]] on Open Transactions ensure that this sort of protection is available to all parties, *without having to store any transaction history!*
 
 ------------------
+
+*Write a Cheque*
+Alice writes a cheque (offline):  Call @OT_API_WriteCheque()@
+Alice gives cheque to Bob (offline), _or_ online via @OT_API_sendUserMessage()@ function.
+If Alice has Bob's UserID but not his public key, her wallet first uses @OT_API_checkUser()@ to retrieve his public key from the server, and then encrypts the cheque before sending it.
 
 *Deposit a cheque*
 (A voucher is also a cheque, so you may deposit a voucher here the same as any other cheque.)
