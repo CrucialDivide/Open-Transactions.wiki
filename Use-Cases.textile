@@ -228,3 +228,9 @@ The payer's wallet activates the payment plan, sending it to the server with thi
 Calls this function: @OT_API_issueMarketOffer()@
 (Receipts will process into the respective parties' inboxes.)
 (An API function is coming soon for checking status of markets, offers, and trades, and also for canceling them.)
+
+
+See also:
+[[List of Classes|The OT C++ class library]]
+
+*Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
