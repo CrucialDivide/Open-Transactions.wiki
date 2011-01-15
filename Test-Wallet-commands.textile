@@ -1,5 +1,7 @@
 Various client projects are in various stages.  How about yours?
 
+To get started, see the [[OT API|API]] and the [[Use Cases]] for coding with it.
+
 In the meantime, you have a command-line test client.  
 
 ============================================================
@@ -10,12 +12,11 @@ In the meantime, you have a command-line test client.
 
 *TO BUILD*
 
-   cd Open-Transactions;
-   make clean; make rpc
+   cd Open-Transactions && make clean && make rpc
 
 *TO START THE SERVER* (from within the same folder)
 
-   cd transaction; ./transaction.exe
+   cd transaction && ./transaction.exe
 
 It will probably ask you to enter a password and a path. Don't worry,
 it gives clear instructions. Also see the INSTALL docs.
@@ -23,10 +24,9 @@ it gives clear instructions. Also see the INSTALL docs.
 
 *TO RUN THE TEST CLIENT*
 
-In a new shell, run the client by typing: 
+In a new shell, run the client: 
 
-   cd Open-Transactions; 
-   cd testwallet; ./testwallet.exe
+   cd Open-Transactions && cd testwallet && ./testwallet.exe
 
 Again, it will ask you to enter a password and a path. Don't worry,
 it gives clear instructions. Also see the INSTALL doc for instructions.
@@ -35,7 +35,7 @@ it gives clear instructions. Also see the INSTALL doc for instructions.
 *THE TEST WALLET COMMANDS*
 
 When you run the testwallet, here are the commands available within.
-(These commands are also available programmatically via the OT API.)
+(These commands are also available programmatically via the [[OT API|API]].)
 
 *load*         - Load wallet.xml from the data_folder. (Do this first.)
 *stat*         - Display wallet contents.
@@ -69,8 +69,7 @@ When you run the testwallet, here are the commands available within.
 
 (I already uploaded the silver contract, which is why you see it in your wallet as though you are the issuer of that currency -- because you are.)
 
-*getcontract*  - Get server's copy of any currency contract, by asset
-                type ID.
+*getcontract*  - Get server's copy of any currency contract, by asset type ID.
 
 *getmint*      - Get the server's copy of the public Mint file (contains public keys for each asset type. This is needed in order to make withdrawal requests for any given asset type.) If the public mint file doesn't yet exist on the server side, then this will fail. To create a new mint, go to the transaction/data_folder and run ./createmint.exe (the OT server, long term, will need to execute that program as a separate process, whenever a new asset type is issued. Otherwise the entire server would grind to a halt as the new keys were being generated for the mint.)
 
@@ -78,22 +77,24 @@ When you run the testwallet, here are the commands available within.
                 Basket Type ID, which is used like another asset type ID.)
 
 *get*          - Get latest copy of one of my asset accounts (by account ID).
+                This also causes the testwallet to get the outbox and inbox.
 
 *n*            - Ask the server to send me a new transaction number.
                 (If you ever get an error related to being out of transaction
                 numbers, just use this. Sometimes you just run out of them,
-                and you need more from the server.)
+                and you need more from the server.) The testwallet will just
+                grab ten of these at once when you use this command.
 
 *t*            - Initiate transfer from my account into another account's
                 inbox (with a pending notice being put into my outbox). 
 
-*o*            - getOutbox from the server so my balance statements don't fail. (All transactions now require a signed balance statement, which includes data on the inbox items, the outbox items, the current account balance, and the current list of transaction numbers that are signed out to me.)
+*o*            - getOutbox from the server so my balance statements don't fail. (All transactions now require a signed balance receipt, which includes data on the inbox items, the outbox items, the current account balance, and the current list of transaction numbers that are signed out to me. Your outbox should never change on the server side, but if you ever need to re-download a copy of it, you will be able to verify it against the last signed receipt.)
 
 *i*            - getInbox from the server so I can decide what to do with
                 it. (There will be pending notices, cheque receipts, etc.
                 I need to go through them all and accept or reject them.)
 
-NOTE: the test client, upon receiving a @getInbox response from the server, will *automatically* process *that* into a processInbox command back to the server, automatically accepting all of the transactions, resulting in a final @processInbox reply from the server. Obviously a real GUI client would merely display the inbox to the user, where the user could choose to accept the items individually. The API offers faculties for doing this.
+NOTE: the test client, upon receiving a @getInbox response from the server, will *automatically* process *that* into a processInbox command back to the server, automatically accepting all of the transactions, resulting in a final @processInbox reply from the server. Obviously a real GUI client would merely display the inbox to the user, where the user could choose to accept the items individually. (The [[API]] offers faculties for doing this.)
 
 *w*            - Withdraw cash and save to a purse. (It will ask for Account ID and amount.)
 
