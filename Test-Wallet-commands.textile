@@ -1,7 +1,7 @@
 Various client projects are in various stages.  How about yours?
 
 To get started, see the [[Install]] page, then this page for using the test client.
-To get started coding, see the [[Use Cases]], and the [[OT API|API]].
+To get started _coding_, see the [[Use Cases]], and the [[OT API|API]].
 
 ============================================================
 
