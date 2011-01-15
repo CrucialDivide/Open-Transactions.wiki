@@ -120,13 +120,13 @@ NOTE: All transactions, in addition to requiring a transaction number, also requ
 
 In order to do any transaction, the wallet's _balance agreement_ process requires that you have the latest copy of your account, inbox, and outbox files. Really, only the account and inbox will change "behind your back" (that is, on the server side), but you still need to grab the outbox at least once: when you first create an account, before the first transaction. Your balance agreements will succeed as long as you have the latest copies of these files. To retrieve them from the server, call these functions:
 @OT_API_getAccount()@
-@OT_API_getInbox()@
 @OT_API_getOutbox()@
+@OT_API_getInbox()@
 
 *You might ask: _"But what if I download my account, or my outbox, and the server has maliciously inserted data into them?"_*
-_Never fear_ -- Open Transactions stores the last signed receipt from the server, and is able to verify the new intermediary files against that last receipt. You can see this working if you run the command-line test client, and soon there will also be an API function for checking this.  
+_No problem_ -- Open Transactions stores the last signed receipt from the server, and is able to verify the new intermediary files against that last receipt. You can see this happening when you run the command-line test client, and soon there will also be an API function as well.  
 
-The [[Triple Signed Receipts]] on Open Transactions ensure that this sort of protection is available to all parties, *without having to store any transaction history!*
+The [[Triple Signed Receipts]] on Open Transactions ensure that this sort of protection is available to all parties, *while simultaneously not having to store any transaction history!*
 
 ------------------
 
