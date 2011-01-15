@@ -1,6 +1,6 @@
 See the [[Use Cases]] for examples of how these API functions might be used.
 
-Also see the [[Test Wallet commands]] for corollary info.
+Also see the [[Install Instructions|Install]] as well as the [[Test Wallet commands]] for corollary info.
 
 
 THE API described on this page is also available in many other languages, since Open Transactions uses [[SWIG|http://www.swig.org/]] to auto-generate wrappers. Thus, these functions are available in [[Clojure|https://github.com/johnpeters/otjni/]], [[Java|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Java_using_module]], [[Ruby|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Ruby_nn6]], [[Python|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Python_nn9]], C and Objective-C (below), [[C#|http://www.swig.org/Doc2.0/SWIGDocumentation.html#CSharp]], [[Perl|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Perl5_nn8]], [[PHP|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Php_nn1_3]], [[Tcl|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Tcl_nn6]], [[LISP|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Lisp]], etc...
