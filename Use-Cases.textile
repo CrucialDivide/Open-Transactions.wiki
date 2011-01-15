@@ -29,6 +29,7 @@ etc. Use "make clean" in between builds, as they may create incompatible interme
 
 See Open-Transactions/testwallet/API-Readme.txt for full instructions.
 Also, read the READMEs and GETTING-STARTED and INSTALL docs that came with the software, as they are easy.
+(You may need to update your version of OpenSSL, but it's all in the docs.)
 
 -------------
 
