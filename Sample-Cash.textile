@@ -37,6 +37,9 @@ kIeADfmw/4/adTjHhVCy4k+OdGFvdIwfNIdbVfsfKfg=
 -----END CASH SIGNATURE-----
 ```
 
+People have asked why the denomination "25" is human-readable in the note. They assume it is only supplemental and the actual amount is somehow stored in the Lucre blinded data.
+
+BUT IN FACT, the Lucre blinded data contains _only_ a Token ID. The denomination ("25" in this case) is necessary so the server knows _which_ minting key to use when verifying the note (it _definitely_ won't verify if the wrong key is used.) Similarly, the wallet needs to know the denomination for unblinding the note, during the withdrawal process. So that number is there as part of the protocol, and the note will not verify if the wrong denomination is substituted.
 
 Decrypting the tokenID (from Lucre and stored on the Note):
 
