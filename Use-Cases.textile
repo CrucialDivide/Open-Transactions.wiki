@@ -29,7 +29,7 @@
 If you prefer to *_write your own client software using the [[OT API|API]]_*, these are the main *_Use Cases_* you will want to start with.
 (The API page has more detailed instructions for each function. Also see [[Install]] instructions and the [[Test Wallet commands]].)
 
-*Initialize the library*  
+*Initialize the library and Load your Wallet*  
 (The user starts up the wallet software.)
 Call @OT_API_Init()@
 Then call @OT_API_LoadWallet()@
