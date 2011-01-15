@@ -1,8 +1,7 @@
 Various client projects are in various stages.  How about yours?
 
-To get started, see the [[OT API|API]] and the [[Use Cases]] for coding with it.
-
-In the meantime, you have a command-line test client.  
+To get started, see the [[Install]] page, then this page for using the test client.
+To get started coding, see the [[Use Cases]], and the [[OT API|API]].
 
 ============================================================
 
@@ -21,7 +20,6 @@ In the meantime, you have a command-line test client.
 It will probably ask you to enter a password and a path. Don't worry,
 it gives clear instructions. Also see the INSTALL docs.
 
-
 *TO RUN THE TEST CLIENT*
 
 In a new shell, run the client: 
@@ -31,6 +29,7 @@ In a new shell, run the client:
 Again, it will ask you to enter a password and a path. Don't worry,
 it gives clear instructions. Also see the INSTALL doc for instructions.
 
+-----------------
 
 *THE TEST WALLET COMMANDS*
 
