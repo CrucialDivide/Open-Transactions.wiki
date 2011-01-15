@@ -1,13 +1,41 @@
-*Download Open-Transactions:*
 
+Short form instructions:
+
+*TO GIT*
+
+   git clone git://github.com/FellowTraveler/Open-Transactions.git
+
+*TO BUILD*
+
+   cd Open-Transactions && make clean && make rpc
+
+*TO START THE SERVER* (from within the same folder)
+
+   cd transaction && ./transaction.exe
+
+It will probably ask you to enter a password and a path. Don't worry,
+it gives clear instructions. Also see the INSTALL docs.
+
+*TO RUN THE TEST CLIENT*
+
+In a new shell, run the client: 
+
+   cd Open-Transactions && cd testwallet && ./testwallet.exe
+
+Again, it will ask you to enter a password and a path. Don't worry,
+it gives clear instructions. Also see the INSTALL doc for instructions.
+
+-----------------
+
+Long-form instructions:
+
+*Download Open-Transactions:*
 >
 >
 > git clone git://github.com/FellowTraveler/Open-Transactions.git
 
----------------
 
 *Build the Open Transactions software:*
-
 >
 >
 >  cd Open-Transactions
@@ -27,8 +55,10 @@ make python
 
 etc. Use "make clean" in between builds, as they may create incompatible intermediary files.
 
-See Open-Transactions/testwallet/API-Readme.txt for full instructions.
-Also, read the READMEs and GETTING-STARTED and INSTALL docs that came with the software, as they are easy.
+See [[API-README|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for full instructions on building the API for the various different languages.
+
+Also, read the [[GETTING STARTED|https://github.com/FellowTraveler/Open-Transactions/blob/master/GETTING-STARTED.txt]] and [[INSTALL MAC/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]] or [[INSTALL WINDOWS|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]] docs that came with the software, as they are easy.
+
 (You may need to update your version of OpenSSL, but it's all in the docs.)
 
 -------------
@@ -74,13 +104,13 @@ If you want to back up a copy of it, then you can feel free to play around with 
 
 If you prefer to write your own OT client software (recommended!) then use the [[OT API|API]]. Also see the [[Use Cases]] for the API.
 
-Here are the installation instructions that come with the OT distribution:
 
-[[GETTING STARTED|https://github.com/FellowTraveler/Open-Transactions/blob/master/GETTING-STARTED.txt]]
 
-[[INSTALL MAC/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]]
-[[INSTALL WINDOWS|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
 
-[[API-README|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]]
+
+
+
+
+
 
 
