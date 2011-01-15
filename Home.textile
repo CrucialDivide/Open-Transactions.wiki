@@ -20,7 +20,7 @@ Featuring:
   * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
   * Soon: Multi-signer Escrow
  
-Please see the *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*  
+Please see the *[[Use Cases]]*, *[[FAQ]]*, *[[Business Cases]]*, and the *[[Release Notes]]*  
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
