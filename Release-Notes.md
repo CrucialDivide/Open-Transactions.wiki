@@ -30,6 +30,9 @@ Featuring:
 Please see the Project page:
 http://github.com/FellowTraveler/Open-Transactions/wiki
 
+Use Cases:
+http://github.com/FellowTraveler/Open-Transactions/wiki/Use-Cases
+
 FAQ:
 http://github.com/FellowTraveler/Open-Transactions/wiki/FAQ
 
@@ -45,6 +48,11 @@ happen!" -Fellow Traveler
 Please see the *[[Wiki|Home]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
 NOTES on the Version:
+
+   0.44 --- RECEIPT VERIFICATION. Goes with the below change. Client-side
+            receipts are now saved after every transaction, and whenever
+            account/inbox/outbox files are downloaded, they're verified
+            against the last signed receipt.
 
    0.43 --- BALANCE AGREEMENT / NO ACCOUNT HISTORY has been added!
             Just make sure you grab the outbox and inbox, and the account
