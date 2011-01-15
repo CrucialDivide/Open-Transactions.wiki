@@ -28,7 +28,7 @@ If you prefer to *write your own client software using the OT [[API]]*, below ar
 
 --------------
 
-*USING THE OT API*
+*USE CASES for the OT API*
 
 (To look up the instructions for each function, see the [[API]] page.)
 
