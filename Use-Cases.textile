@@ -1,13 +1,13 @@
 *USE CASES for the OT API*
 
 * *Initialize* the library and load the wallet. (Client software starts up.)
-* Display the current list of *Server Contracts* on the screen.
+* Display the list of *Server Contracts* on the screen.
 * Do the same thing for *Nyms, Accounts,* and *Asset Types.*
 * Add a new server contract (or asset contract) to the wallet.
-* Create a new *Pseudonym* (key pair).
-* Register a public key (aka "Nym") at an OT server.
+* Create a new *Pseudonym* (public/private key pair).
+* Register a public key (a _"Nym"_) at an OT server.
 * Change the wallet's display label for any server/asset type/account/nym.
-* *Issue a new digital Asset Type*.
+* *Issue a new digital Asset Type*. (Uploading a currency contract.)
 * Retrieve Currency Contract (by ID).
 * *Create a new Asset Account*.
 * *Write a cheque* (or invoice)
