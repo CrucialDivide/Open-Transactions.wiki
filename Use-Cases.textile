@@ -71,10 +71,10 @@ If you want to back up a copy of it, then you can feel free to play around with 
 
 --------------
 
+*USE CASES for the OT API*
+
 If you prefer to _write your own client software using the [[OT API|API]]_, below are the main _Use Cases_ you will want to start with.
 (The API page has more detailed instructions for each function.)
-
-*USE CASES for the OT API*
 
 *Initialize the library*  
 (The user starts up the wallet software.)
