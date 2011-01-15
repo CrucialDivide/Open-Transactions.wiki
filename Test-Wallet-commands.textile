@@ -6,32 +6,6 @@ To get started _coding_, see the [[Use Cases]], and the [[OT API|API]].
 
 ============================================================
 
-*TO GIT*
-
-   git clone git://github.com/FellowTraveler/Open-Transactions.git
-
-*TO BUILD*
-
-   cd Open-Transactions && make clean && make rpc
-
-*TO START THE SERVER* (from within the same folder)
-
-   cd transaction && ./transaction.exe
-
-It will probably ask you to enter a password and a path. Don't worry,
-it gives clear instructions. Also see the INSTALL docs.
-
-*TO RUN THE TEST CLIENT*
-
-In a new shell, run the client: 
-
-   cd Open-Transactions && cd testwallet && ./testwallet.exe
-
-Again, it will ask you to enter a password and a path. Don't worry,
-it gives clear instructions. Also see the INSTALL doc for instructions.
-
------------------
-
 *THE TEST WALLET COMMANDS*
 
 When you run the testwallet, here are the commands available within.
