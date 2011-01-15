@@ -1,4 +1,3 @@
-
 *Download Open-Transactions:*
 
 >
@@ -73,17 +72,15 @@ If you want to back up a copy of it, then you can feel free to play around with 
 
 --------------
 
-If you prefer to write your own OT client software (recommended!) then use the [[OT API|API]].
+If you prefer to write your own OT client software (recommended!) then use the [[OT API|API]]. Also see the [[Use Cases]].
 
-Also see the [[Use Cases]].
+Here are the installation instructions that come with the OT distribution:
 
-Here are the actual files that come with the OT distribution:
+[[https://github.com/FellowTraveler/Open-Transactions/blob/master/GETTING-STARTED.txt|GETTING STARTED]]
 
-[[https://github.com/FellowTraveler/Open-Transactions/blob/master/GETTING-STARTED.txt]]
+[[https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt|INSTALL MAC/LINUX/FreeBSD]]
+[[https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt|INSTALL WINDOWS]]
 
-[[https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]]
-[[https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
-
-[[https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]]
+[[https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt|API-README]]
 
 
