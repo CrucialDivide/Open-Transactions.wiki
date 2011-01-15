@@ -1,3 +1,4 @@
+
 *Download Open-Transactions:*
 
 >
@@ -62,7 +63,8 @@ That is:
 cd testwallet
 ./testwallet.exe
 
-Note: the test wallet and the API are really just different build options for the same client-side code, which is located in the _Open-Transactions/testwallet_ folder.
+Note: the test wallet and the API are really just different build options for the same client-side code, 
+which is located in the _Open-Transactions/testwallet_ folder.
 
 The instructions for using the command-line test wallet are here:  [[Test Wallet commands]]
 
@@ -74,4 +76,14 @@ If you want to back up a copy of it, then you can feel free to play around with 
 If you prefer to write your own OT client software (recommended!) then use the [[OT API|API]].
 
 Also see the [[Use Cases]].
+
+Here are the actual files that come with the OT distribution:
+
+[[https://github.com/FellowTraveler/Open-Transactions/blob/master/GETTING-STARTED.txt]]
+
+[[https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]]
+[[https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
+
+[[https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]]
+
 
