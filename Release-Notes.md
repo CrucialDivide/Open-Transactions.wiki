@@ -88,6 +88,7 @@ NOTES on the Version:
             make python
             make php5
             make perl5
+            make java  (added in v0.44)
      
            (More languages are supported, but for now these are the ones
            available at the top level.)    
