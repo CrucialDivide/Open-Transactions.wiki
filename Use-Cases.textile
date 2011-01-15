@@ -27,6 +27,7 @@ If you prefer to write your own client software using the OT [[API]], below are 
 
 --------------
 
+*USING THE OT API*
 
 (To look up the instructions for each function, see the [[API]] page.)
 
@@ -41,29 +42,31 @@ For each one, call @OT_API_GetServer_ID()@ to get the Server ID (which is a hash
 Also for each, call @OT_API_GetServer_Name()@ to get the Display Name from the contract.
 In your GUI, display the name on the screen, but use the ID behind the scenes for your messages to the server.
 
-There are a whole slew of these functions, for Nyms, Accounts, Asset Types, Servers. 
-You can read about them on the API page, but here are the basic function definitions:
+*Do the same thing for Nyms, Accounts, and Asset Types.*
+You can read about them on the [[API]] page, but here are the basic functions:
 
 <code>
-int OT_API_GetServerCount(void);
-int OT_API_GetAssetTypeCount(void);
-int OT_API_GetAccountCount(void);
-int OT_API_GetNymCount(void);
 
-const char * OT_API_GetServer_ID(int nIndex); // based on Index (above 4 functions) this returns the Server's ID
-const char * OT_API_GetServer_Name(const char * SERVER_ID); // Return's Server's name (based on server ID)
+OT_API_GetServerCount(void);
+OT_API_GetAssetTypeCount(void);
+OT_API_GetAccountCount(void);
+OT_API_GetNymCount(void);
 
-const char * OT_API_GetAssetType_ID(int nIndex); // returns Asset Type ID (based on index from GetAssetTypeCount)
-const char * OT_API_GetAssetType_Name(const char * ASSET_TYPE_ID); // Returns asset type name based on Asset Type ID
+OT_API_GetServer_ID()
+OT_API_GetServer_Name()
 
-const char * OT_API_GetAccountWallet_ID(int nIndex);	 // returns a string containing the account ID, based on index.
-const char * OT_API_GetAccountWallet_Name(const char * ACCOUNT_ID);	 // returns the account name, based on account ID.
-const char * OT_API_GetAccountWallet_Balance(const char * ACCOUNT_ID);	 // returns the account balance, based on account ID.
-const char * OT_API_GetAccountWallet_Type(const char * ACCOUNT_ID);	 // returns the account type (simple, issuer, etc)
-const char * OT_API_GetAccountWallet_AssetTypeID(const char * ACCOUNT_ID);	 // returns asset type of the account
+OT_API_GetAssetType_ID()
+OT_API_GetAssetType_Name()
 
-const char * OT_API_GetNym_ID(int nIndex); // based on Index (above 4 functions) this returns the Nym's ID
-const char * OT_API_GetNym_Name(const char * NYM_ID); // Returns Nym Name (based on NymID)
+OT_API_GetNym_ID()
+OT_API_GetNym_Name()
+
+OT_API_GetAccountWallet_ID()
+OT_API_GetAccountWallet_Name()
+OT_API_GetAccountWallet_Balance()
+OT_API_GetAccountWallet_Type()
+OT_API_GetAccountWallet_AssetTypeID()
+
 </code>
 
 
@@ -71,9 +74,11 @@ const char * OT_API_GetNym_Name(const char * NYM_ID); // Returns Nym Name (based
 Call @OT_API_AddServerContract()@ 
 or @OT_API_AddAssetContract()@.
 
-*Create a new Pseudonym (key pair)*
+*Create a new Pseudonym*
+(A Pseudonym is a _key pair_ aka "User", consisting of a public and a private key.)
 Call @OT_API_CreateNym()@
-This creates a new public and private key in your wallet, which you can use for talking to various OT servers (for opening asset accounts and performing various transactions.)
+This creates a new public and private key in your wallet, which you can use for talking to an OT server. (
+That is, for opening asset accounts and performing various other transactions.)
 (You can create as many of these pseudonyms as you want.)
 (You can register the same nyms at multiple servers.)
 (The same Nym will have the same Nym ID and public key on every server.)
@@ -81,8 +86,8 @@ This creates a new public and private key in your wallet, which you can use for 
 *Register a public key (aka "Nym") at an OT server*
 Call @OT_API_createUserAccount()@.
 
-*Change the wallet's label for any server/asset type/account/nym:
-*(This is only a client-side label, for display purposes only.)
+*Change the wallet's label for any server/asset type/account/nym*
+(This is only a client-side label, for display purposes only.)
 @OT_API_SetNym_Name()@
 @OT_API_SetAccountWallet_Name()@
 @OT_API_SetAssetType_Name()@
@@ -127,6 +132,7 @@ User writes cheque:  Call @OT_API_WriteCheque()@
 Alice gives cheque to Bob offline, or via @OT_API_sendUserMessage()@ function.
 (If you have Bob's UserID but not his public key, use @OT_API_checkUser()@ to retrieve his public key from the server.)
 
+*Make sure you have the latest files before doing a transaction:*
 NOTE: All transactions, in addition to requiring a transaction number, also require a _balance agreement_. (The wallet performs this behind the scenes when you request any transaction.) Balance agreement, combined with transaction numbers, is what makes it possible for the server and all other parties to *eliminate account history, instead storing only the last signed receipt.*  
 
 In order to do any transaction, the wallet's *balance agreement* process requires that you have the latest copy of your account, inbox, and outbox files. Really, only the account and inbox will change "behind your back" (that is, on the server side), but you still need to grab the outbox at least once: when you first create an account, before the first transaction. Your balance agreements will succeed as long as you have the latest copies of these files. To retrieve them from the server, call these functions:
@@ -138,6 +144,8 @@ In order to do any transaction, the wallet's *balance agreement* process require
 _Never fear_ -- Open Transactions stores the last signed receipt from the server, and is able to verify the new intermediary files against that last receipt. You can see this working if you run the command-line test client, and soon there will also be an API function for checking this.  
 
 The [[Triple Signed Receipts]] on Open Transactions ensure that this sort of protection is available to all parties, *without having to store any transaction history!*
+
+------------------
 
 *Deposit a cheque*
 (A voucher is also a cheque, so you may deposit a voucher here the same as any other cheque.)
@@ -164,15 +172,17 @@ Call @OT_API_notarizeTransfer()@ to send a transfer from one asset account to an
 (FYI, every asset account has its own inbox and outbox for handling pending transactions and receipts.)
 (FYI, every Nym (every user) similarly has its own Nymbox, used for receiving messages from other users, and for receiving new transaction numbers from the server.)
 
+---------------
+
+*BASKET CURRENCIES*
 
 *Create a new Basket Currency*
-First, invent the basket in your head. Give it name: "Clams."
-Next, give it a ratio in terms of other existing currencies:  "10 Clams equals a basket of 5 dollars, 3 Euro, and 20 Bitcoin"
-Call @OT_API_GenerateBasketCreation()@ to begin creating the basket. The "10 Clams" from above is set here.
-Next, call @OT_API_AddBasketCreationItem()@ for EACH currency in the basket. In the above example, I would call this function 3 times, in order to set the "5 dollars", the "3 Euro", and the "20 Bitcoin" from above.
+First, invent the basket in your head. Give it name: _"Clams."_
+Next, give it a ratio in terms of other existing currencies:  _"10 Clams equals a basket of 5 dollars, 3 Euro, and 20 Bitcoin"_
+Call @OT_API_GenerateBasketCreation()@ to begin creating the basket. The _"10 Clams"_ from above is set here.
+Next, call @OT_API_AddBasketCreationItem()@ for EACH currency in the basket. In the above example, I would call this function 3 times, in order to set the _"5 dollars"_ the _"3 Euro"_ and the _"20 Bitcoin"_ from above.
 Now that the basket has been defined, call @OT_API_issueBasket()@ to actually create the basket currency on the server.
 (Now you have created a new asset type--a basket--which the server will control. Any user may now create accounts using this type!  And from there, they can write cheques, withdraw cash, trade on markets, etc. the same as with any other asset type.)
-
 
 
 *Exchange Digital Assets in/out of a Basket Currency (from your Asset Accounts)*
@@ -193,6 +203,9 @@ Now that it's all set up, call @OT_API_exchangeBasket()@ to actually message the
 
 **Interesting**: *basket currencies themselves require no more additional system resources than normal currencies!* The magic happens during the exchange process. The server simply stores internal asset accounts for the dollars, euros, and bitcoins (say), and it manages the issuer account for the basket, and it also manages the exchanging in and out, by moving digital assets in or out of the internal backing accounts.  After that point, a basket is just another Asset Type ID, and requires no additional resources.  You can even have baskets made up of other baskets, nested 10 times, and it won't affect the speed of operation of the server!
 
+------------------------
+
+*PROCESSING YOUR INBOX*
 
 *Process the Receipts and Pending Transfers in my Inbox*
 First, call @OT_API_getInbox()@ to grab the latest inbox from the server. 
@@ -206,9 +219,12 @@ Then call @OT_API_Ledger_CreateResponse()@ in order to create a 'response' ledge
 Then call @OT_API_Ledger_GetCount()@ (pass it the inbox) to find out how many transactions are inside of it.  Use that count to LOOP through them...
 Use @OT_API_Ledger_GetTransactionByIndex()@ to grab each transaction as you iterate through the inbox. (There are various introspection functions you can use in the API here if you wish to display the inbox items on the screen for the user...) 
 Next call @OT_API_Transaction_CreateResponse()@ for each transaction in the inbox, to create a response to it, accepting or rejecting it. This function creates the response and adds it to the response ledger.
-Next, call @OT_API_Ledger_FinalizeResponse()@ which will create a *Balance Agreement* for the ledger.
+Next, call @OT_API_Ledger_FinalizeResponse()@ which will create a _Balance Agreement_ for the ledger.
 Finally, call @OT_API_processInbox()@ to send your message to the server and process the various items.
  
+---------------------------------
+
+*MARKETS and PAYMENT PLANS*
 
 *Setup a Payment Plan*
 First call @OT_API_WritePaymentPlan()@ to create the payment plan itself. The payer MUST do this, since one of HIS transaction numbers must be inside the payment plan. His wallet can create this automatically based on an approved request from the payee.
