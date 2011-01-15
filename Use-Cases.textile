@@ -1,31 +1,32 @@
 *USE CASES for the OT API*
 
-*Initialize the library*  
-*Display the current list of server contracts on the screen*
-*Do the same thing for Nyms, Accounts, and Asset Types.*
-*Add a new server contract (or asset contract) to the wallet*
-*Create a new Pseudonym*
-*Register a public key (aka "Nym") at an OT server*
-*Change the wallet's label for any server/asset type/account/nym*
-*Issue a new digital Asset Type*
-*Retrieve Currency Contract (by ID)*
-*Create a new Asset Account*
-*Write a Cheque* (or invoice)
-*Deposit a cheque*
-*Withdraw cash*
-*Deposit cash*
-*Withdraw Voucher*
-*Account-to-Account Transfer*
-*Create a new Basket Currency*
-*Exchange Digital Assets in/out of a Basket Currency (from your Asset Accounts)*
-*Process the Receipts and Pending Transfers in your Inbox*
-*Set up a Payment Plan*
-*Issue a Market Offer*
+* *Initialize* the library
+* Display the current list of *server contracts* on the screen
+* Do the same thing for *Nyms, Accounts,* and *Asset Types.*
+* Add a new server contract (or asset contract) to the wallet
+* Create a new *Pseudonym* (key pair).
+* Register a public key (aka "Nym") at an OT server
+* Change the wallet's display label for any server/asset type/account/nym
+* *Issue a new digital *Asset Type*.
+* Retrieve Currency Contract (by ID)
+* *Create a new Asset Account*
+* *Write a cheque* (or invoice)
+* *Deposit a cheque*
+* *Withdraw cash*
+* *Deposit cash*
+* Withdraw Voucher
+* *Account-to-Account Transfer*
+* Create a new *Basket Currency*
+* *Exchange* Digital Assets *in/out of a Basket* Currency (from your Asset Accounts)
+* Process your Inbox* (Receipts and pending transfers)
+* Set up a *Payment Plan*
+* Issue a *Market Offer*
+
 
 -------
 
-If you prefer to _write your own client software using the [[OT API|API]]_, these are the main _Use Cases_ you will want to start with.
-(The API page has more detailed instructions for each function.)
+If you prefer to *_write your own client software using the [[OT API|API]]_*, these are the main *_Use Cases_* you will want to start with.
+(The API page has more detailed instructions for each function. Also see [[Install]] instructions and the [[Test Wallet commands]].)
 
 *Initialize the library*  
 (The user starts up the wallet software.)
