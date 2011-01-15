@@ -11,6 +11,7 @@
 * Retrieve Currency Contract (by ID).
 * *Create a new Asset Account*.
 * *Write a cheque* (or invoice)
+* *Send a Message* to another user (via the server, encrypted to the recipient's public key.)
 * *Deposit a cheque*
 * *Withdraw cash*
 * *Deposit cash*
