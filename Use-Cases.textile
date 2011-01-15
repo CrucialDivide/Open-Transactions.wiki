@@ -106,7 +106,7 @@ Server replies with a new issuer account ID (The new Issuer account appears insi
 *Retrieve Currency Contract (by ID)*
 Call @OT_API_getContract()@
 User wants to verify his copy of a currency contract against the server's copy (for the same asset type ID.)
-(The asset type ID is a hash of the contract, so the ID itself is an even stronger verification.)
+(The asset type ID is a hash of the contract, so the ID itself is also a strong verification.)
 
 *Create a new Asset Account*
 User sends message: @OT_API_createAssetAccount()@
