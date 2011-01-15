@@ -45,7 +45,7 @@ happen!" -Fellow Traveler
  </code>
 </pre>
 
-Please see the *[[Wiki|Home]]*, *[[FAQ]]*, and *[[Business Cases]]*.
+Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
 NOTES on the Version:
 
