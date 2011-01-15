@@ -95,7 +95,7 @@ Call @OT_API_createUserAccount()@.
 
 *SERVER MESSAGES*
 
-*Request numbers*
+*The _Request Number_*
 When you message the server, your request number needs to be in sync. Normally it will stay in sync and everything works perfectly. But if the number goes out of sync, your messages will all fail!  Just call @OT_API_getRequest()@ to put it back into sync again.  You will probably do this once when you first connect to the server, and then never need to do it again.
 Since the request number must increment for each message, it is impossible for an attacker to intercept and replay an old message, (since the request  number on the old message is no longer any good.)
 
@@ -117,7 +117,7 @@ Server replies with failure or success with new asset account ID.
 
 *TRANSACTIONS*
 
-*Transaction Numbers*
+*the _Transaction Number_*
 Make sure your wallet always has a supply of transaction numbers.
 Call @OT_API_GetNym_TransactionNumCount()@ to see how many transaction numbers are currently in your wallet.
 Call @OT_API_getTransactionNumber()@ to get more numbers when you are running low.
