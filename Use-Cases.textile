@@ -3,11 +3,11 @@
 * *Initialize* the library and load the wallet. (Client software starts up.)
 * Display the list of *Server Contracts* on the screen.
 * Do the same thing for *Nyms, Accounts,* and *Asset Types.*
-* Add a new server contract (or asset contract) to the wallet.
+* Import a server contract (or asset contract) to the wallet.
 * Create a new *Pseudonym* (public/private key pair).
 * Register a public key (a _"Nym"_) at an OT server.
-* Change the wallet's display label for any server/asset type/account/nym.
-* *Issue a new digital Asset Type*. (Uploading a currency contract.)
+* Change the wallet's _display label_ for any server, asset type, account, or nym.
+* *Issue a new digital Asset Type*. (Uploading an asset contract.)
 * Retrieve Currency Contract (by ID).
 * *Create a new Asset Account*.
 * *Write a cheque* (or invoice)
