@@ -21,9 +21,10 @@ The server requires a password and a path to start up. (It will tell you what to
  
 Also, read the instructions that came with the software, since they are very easy.
 
-Once the server is running, then run the client. There is a command-line test client, which you can use in a separate terminal window for communicating with the server. The instructions for using that client are here:  [[Test Wallet commands]]
+Once the server is running, then run the client. There is a command-line test client, which you can use in a separate terminal window. 
+The instructions for using that client are here:  [[Test Wallet commands]]
 
-If you prefer to write your own client software using the OT [[API]], below are the Use Cases you will probably want to start out with.
+If you prefer to *write your own client software using the OT [[API]]*, below are the _Use Cases_ you will probably want to start out with.
 
 --------------
 
