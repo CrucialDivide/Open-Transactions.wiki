@@ -45,7 +45,6 @@ In your GUI, display the name on the screen, but use the ID behind the scenes fo
 *Do the same thing for Nyms, Accounts, and Asset Types.*
 You can read about them on the [[API]] page, but here are the basic functions:
 
-<code>
 OT_API_GetServerCount(void);
 OT_API_GetAssetTypeCount(void);
 OT_API_GetAccountCount(void);
@@ -65,7 +64,7 @@ OT_API_GetAccountWallet_Name()
 OT_API_GetAccountWallet_Balance()
 OT_API_GetAccountWallet_Type()
 OT_API_GetAccountWallet_AssetTypeID()
-</code>
+
 
 
 *Add a new server contract (or asset contract) to the wallet*
