@@ -65,6 +65,9 @@ Note: the test wallet and the API are really just different build options for th
 
 The instructions for using the command-line test wallet are here:  [[Test Wallet commands]]
 
+FYI, Open-Transactions/testwallet/data_folder is the data directory for the client. 
+If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
+
 --------------
 
 If you prefer to _write your own client software using the [[OT API|API]]_, below are the main _Use Cases_ you will want to start with.
