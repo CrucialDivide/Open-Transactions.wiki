@@ -1,6 +1,13 @@
 
+*Download Open-Transactions:*
 
-*First, build the Open Transactions software:*
+>
+>
+> git clone git://github.com/FellowTraveler/Open-Transactions.git
+
+---------------
+
+*Build the Open Transactions software:*
 
 >
 >
@@ -13,12 +20,14 @@ That is:
 cd Open-Transactions
 make rpc
 
-That will build the XmlRpc version of OT, as well as the command-line test client.
+That will build the XmlRpc version of OT, with the command-line test client.
 
 If you prefer to build the API for a specific language, try: 
 make java
 make python
+
 etc. See Open-Transactions/testwallet/API-Readme.txt for full instructions.
+Also, read the READMEs and GETTING-STARTED and INSTALL docs that came with the software, as they are easy.
 
 -------------
 
@@ -32,22 +41,35 @@ That is:
 cd transaction
 ./transaction.exe
 
--------------
+The server requires a password and a path when it starts up. (It will tell you what to do.)
 
-The server requires a password and a path to start up. (It will tell you what to do.)
- 
-Also, read the READMEs and GETTING-STARTED and INSTALL docs that came with the software, as they are easy.
+FYI, Open-Transactions/transaction/data_folder is the data directory for the server. 
+If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
 
-Once the server is running, start up the client in a separate terminal. 
+-------------------
+
+*Start up a client*
+
+Once the server is running, then start up the client in a separate terminal. 
+
+Open-Transactions> 
+Open-Transactions>  cd testwallet
+Open-Transactions/transaction>  ./testwallet.exe
+
+That is: 
+cd testwallet
+./testwallet.exe
+
+Note: the test wallet and the API are really just different build options for the same client-side code, which is located in the _Open-Transactions/testwallet_ folder.
+
 The instructions for using the command-line test wallet are here:  [[Test Wallet commands]]
-
-If you prefer to *write your own client software using the OT [[API]]*, below are _Use Cases_ for the API you will probably want to start out with.
 
 --------------
 
-*USE CASES for the OT API*
+If you prefer to _write your own client software using the [[OT API|API]]_, below are the main _Use Cases_ you will want to start with.
+(The API page has more detailed instructions for each function.)
 
-(To look up the instructions for each function, see the [[API]] page.)
+*USE CASES for the OT API*
 
 *Initialize the library*  
 (The user starts up the wallet software.)
@@ -63,26 +85,19 @@ In your GUI, display the name on the screen, but use the ID behind the scenes fo
 *Do the same thing for Nyms, Accounts, and Asset Types.*
 You can read about them on the [[API]] page, but here are the basic functions:
 
+OT_API_GetNymCount(void);
 OT_API_GetServerCount(void);
 OT_API_GetAssetTypeCount(void);
 OT_API_GetAccountCount(void);
-OT_API_GetNymCount(void);
 
-OT_API_GetServer_ID()
-OT_API_GetServer_Name()
-
-OT_API_GetAssetType_ID()
-OT_API_GetAssetType_Name()
-
-OT_API_GetNym_ID()
-OT_API_GetNym_Name()
-
-OT_API_GetAccountWallet_ID()
-OT_API_GetAccountWallet_Name()
+OT_API_GetNym_ID() and OT_API_GetNym_Name()
+OT_API_GetServer_ID() and OT_API_GetServer_Name()
+OT_API_GetAssetType_ID() and OT_API_GetAssetType_Name()
+OT_API_GetAccountWallet_ID() and OT_API_GetAccountWallet_Name()
+Also: 
 OT_API_GetAccountWallet_Balance()
 OT_API_GetAccountWallet_Type()
 OT_API_GetAccountWallet_AssetTypeID()
-
 
 
 *Add a new server contract (or asset contract) to the wallet*
