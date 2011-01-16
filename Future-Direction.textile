@@ -99,7 +99,19 @@ responsible for what happens to dollars once they leave the mint -- they no long
 E-Gold *was* held responsible for how their currency circulated, since they were actually processing all the transactions.
 
 Using Open Transactions with warehouse receipts, *and* operating the server in cash-only mode, results in a similar configuration as
-that seen in the Voucher-Safe system.
+that seen in the Voucher-Safe system. New coding required: code that allocates specific serial numbers when cash is withdrawn, and
+releases serial numbers when cash is deposited. (That is, say a thousand _5 clam notes_ have been released into circulation. Whenever
+a note is exchanged, I can pick one of the thousand serial numbers off the "allocated" list and say "Okay, _this_ serial number is the one 
+I'll remove, to correspond to this deposit.")  Although in that case I am actually storing a thousand, serial-numbered, 5-clam contracts back
+in the warehouse, the cash itself is untraceable, since the tokenID on the _circulating_ note _changes every time the note is exchanged_;
+the server won't know what the ID is until the note is redeemed. Only the serial numbers back in the warehouse are known, but those cannot 
+be used to track individual notes, only to track the total number in circulation.
+
+That way, the issuer signs his serial-numbered notes and turns them over to the transaction processor (running the OT server.) He washes
+his hands of them now -- they are released into circulation. The transaction processor, meanwhile, stores no user accounts (since it's in
+_cash only_ mode) and also stores no physical assets in the real world, those being the responsibility of the issuer. So the transaction
+server is relegated to the simple duty of exchanging cash tokens, and making sure their allocation is based on serial-numbered
+receipts stored in the warehouse -- receipts which are signed by the issuer and thus cannot be counterfeited.
 
 ------------------
 
