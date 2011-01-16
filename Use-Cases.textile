@@ -43,7 +43,7 @@ Then call @OT_API_LoadWallet()@
 Call @OT_API_GetServerCount()@, which returns the number of server contracts in your wallet.
 For each one, call @OT_API_GetServer_ID()@ to get the Server ID (which is a hash of the contract.)
 Also for each, call @OT_API_GetServer_Name()@ to get the Display Name from the contract.
-In your GUI, display the name on the screen, but use the ID behind the scenes for your messages to the server.
+In your GUI, display the name on the screen, but use the ID behind the scenes (for your messages to the server.)
 
 *Do the same thing for Nyms, Accounts, and Asset Types.*
 You can read about them on the [[API]] page, but here are the basic functions:
@@ -68,10 +68,10 @@ Call @OT_API_AddServerContract()@
 or @OT_API_AddAssetContract()@.
 
 *Create a new Pseudonym*
+(Each user's wallet may contain many pseudonyms. Each Nym consists of a public and a private key, aka a "key pair".)
 Call @OT_API_CreateNym()@
-(A Pseudonym is a _key pair_ aka "User", consisting of a public and a private key.)
-This creates a new public and private key in your wallet, which you can use for talking to an OT server.
-(That is, for opening asset accounts and performing various other transactions.)
+This creates a new key pair _("Nym")_ in your wallet, which you can use for communications with an OT server.
+(That is, for opening asset accounts and performing various other transactions. A Nym is a "user account".)
 (You can create as many of these pseudonyms as you want.)
 (You can register the same nyms at multiple servers.)
 (The same Nym will have the same Nym ID and public key on every server.)
@@ -101,12 +101,14 @@ Server replies with a new issuer account ID (The new Issuer account appears insi
 *Retrieve Currency Contract (by ID)*
 Call @OT_API_getContract()@
 User wants to download a currency contract from the server (for a given asset type ID.)
-(The asset type ID is a hash of the contract, so you'll know if you get the wrong one.)
+(The asset type ID is a hash of the contract, so OT will know if you get the wrong one,
+since this is verified whenever a contract is loaded up.)
 
 *Create a new Asset Account*
 User sends message: @OT_API_createAssetAccount()@
 Server replies with failure or success with new asset account ID.
-(Use @OT_API_PopMessageBuffer()@ and assorted functions if you want to peer inside the server replies.)
+(Use @OT_API_PopMessageBuffer()@ and assorted functions if you want to peer inside the server reply.)
+(You can also use the "decode" command in the test wallet anytime you want to base64-decode something.)
 
 --------------------------
 
