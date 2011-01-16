@@ -12,7 +12,7 @@ STEP ONE:
 4) The "cash register" generates a **2D barcode** which contains the URL, and _displays it on the screen_.
 
 STEP TWO:
-1) Bob pulls out his camera phone, running an OT wallet... *with a built-in barcode reader*...
+1) Bob pulls out his camera phone, running an OT wallet... *with a software barcode reader*...
 2) *Beep*. Bob's phone scans the barcode on the screen, reads the URL from it, and downloads the invoice.
 3) Bob's phone displays: "AliceStore, 98 Clams".
 4) Bob clicks "accept purchase", and his wallet runs the invoice through his account.
