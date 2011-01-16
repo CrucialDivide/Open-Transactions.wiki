@@ -1,11 +1,12 @@
-Right now I've got the markets coded and trading. You can put an offer on a market. There may be a hundred other offers.
+Right now I've got the markets coded and trading. You can put an offer on a market.
+(There may be a hundred other offers already there... each with their own terms and limits.)
 
 You'll always get the lowest price on the market if you're buying, or the best price if you're selling.
 
-Your offer may trade many times against multiple other offers on the market, before it has finally completed processing.
-
+Your offer may trade many times before it is done, and against *multiple other offers* on the market.
 After each trade, OTCron will drop a receipt into the respective inboxes for the 4 asset accounts involved. 
-(A trade involves, say, a buyer and seller bitcoin acct, and a buyer and seller WoW gold account. That's 4 accounts.)
+(A trade involves, say, a buyer and seller *bitcoin* acct, and a buyer and seller *WoW gold* account.
+That's 4 asset accounts total, with each Nym controlling two accounts.)
 
 When your offer has completed its terms, OTCron then removes it from the market.
 
