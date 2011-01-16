@@ -24,6 +24,10 @@ To avoid that situation, they'd have to say, _"The money went out from these 10 
 
 IT'S TIME FOR A BETTER WAY:  **Eliminating account history entirely**
 
+As Ian Grigg said, "The receipt _is_ the transaction." 
+
+And more: the receipt is also proof of balance, _and_ proof of which transactions are still outstanding (all others being closed.)
+
 Double-entry bookkeeping was a huge leap forward in the economic progress of the West, as it made it possible for balances to be proven and for fraudulent activity to be rooted out and pinned onto specific people. Unfortunately, as explained above, the storage of transaction history is a necessity for accomplishing this. If you do not have all of the transactions recorded, then you are no longer able to "balance the books".
 
 Yet today we live in the age of strong crypto, where it is easy for me to produce a transaction request with an unforgeable digital signature, and for the server to include a complete copy of this signed request _inside_ its signed reply. I cannot prove anything later without producing that server reply, and if I do that, I will have thus also produced _my_ original signed request, since a copy of it is included within the server reply.
@@ -60,6 +64,20 @@ THE SERVER
  - The server gets Bob’s signature accepting Alice’s transfer.
  - The server gets Alice’s signature acknowledging Bob’s acceptance (when she removes his accept notice from her inbox.)
  - Tthe server will also have Alice AND Bob’s agreement on both of their balances, (and doesn't need to store anything else.)
+
+Not to complicate the above, but on each balance agreement, there is also a list of transaction numbers
+that are still outstanding (signed for) as well as a list of the transactions awaiting approval in the inbox or
+outbox.
+
+Once a transaction is closed, it will disappear from the next signed receipt, the old receipt can be discarded,
+and the user doesn't haven't sign for it on any future balance agreements.
+
+That's important: If Cheque #45 hits my inbox in the form of a cheque receipt, my wallet only needs to verify against
+the last signed receipt, and if #45 wasn't signed out to me, then I'm not responsible for that cheque. (The signature, by
+itself, is not enough.)
+
+*This makes it possible to define the terms of an instrument, to exercise it, to revoke it, or expire it, or determine the
+manner or the number of times by which it shall be negotiated. Nevertheless, parties only need store the _last signed receipt._*
 
 ==<hr />==
 
