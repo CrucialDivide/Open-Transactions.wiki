@@ -156,9 +156,9 @@ Withdrawing in voucher form is similar to withdrawing in cash: the server debits
 
 *Account-to-Account Transfer*
 Call @OT_API_notarizeTransfer()@ to send a transfer from one asset account to another.
-(The transfer is pending acceptance of the recipient. A note will go into your outbox, and the recipient's inbox.)
-(FYI, every asset account has its own inbox and outbox for handling pending transactions and receipts.)
-(FYI, every Nym (every user) similarly has its own Nymbox, used for receiving messages from other users, and for receiving new transaction numbers from the server.)
+(A _pending transfer_ will go into your outbox, and the recipient's inbox, pending acceptance by the recipient.)
+(FYI, every asset account has its own inbox and outbox for handling pending transactions, as well as receipts.)
+(FYI, every Nym similarly has its own Nymbox, used for receiving messages from other users, and for receiving new transaction numbers from the server.)
 
 ---------------
 
