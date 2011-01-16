@@ -25,7 +25,7 @@ alternate viable system, using technologies that are already in everyone's pocke
  
 -----------------
 
-Future instruments:
+_*Future (planned or potential) types of financial instruments that should be added to Open Transactions:*_
 
 **Stocks**
 A stock is similar to a normal asset type. Someone (who controls the key and signs the currency contract) issues the stock the same as you would issue any other currency: by uploading the currency contract to the OT server. That entity (the issuer) therefore also controls the issuer account. From there, any other person can open a stock account, the issuer can give him some stock, and they can now write cheques, trade the stock on markets, etc the same as any other asset type.
