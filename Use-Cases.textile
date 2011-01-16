@@ -142,8 +142,12 @@ Server replies success or failure.
 
 *Withdraw cash*
 Alice's wallet first makes sure she has the latest public mint file, by calling @OT_API_getMint()@.
+(Note: if the mint she already has is within its valid date range, there's no need to do this.)
+(Note: If she does call getMint, Alice needs to check the server reply and make sure it was successful
+before continuing with the withdrawal. The public mint keys are necessary for cash withdrawal.)
 Alice then withdraws from her asset account, by messaging server:  @OT_API_notarizeWithdrawal()@
 Server replies with untraceable cash, which is stored in the purse folder in local storage.
+Alice uses @OT_API_PopMessageBuffer()@ whenever she needs to check a server reply.
 
 *Deposit cash*
 Alice sends message to server requesting deposit: @OT_API_notarizeDeposit()@
