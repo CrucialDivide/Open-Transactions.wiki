@@ -1,5 +1,5 @@
 If you prefer to *_write your own client software using the [[OT API|API]]_* (recommended), then these are
-the main *_Use Cases_* you will want to start with:
+the main _Use Cases_ you will want to start with:
 
 *USE CASES for the OT API*
 
@@ -154,11 +154,11 @@ Alice's wallet first makes sure she has the latest public mint file, by calling 
 before continuing with the withdrawal. The public mint keys are necessary for cash withdrawal.)
 Alice then withdraws from her asset account, by messaging server:  @OT_API_notarizeWithdrawal()@
 Server replies with untraceable cash, which is stored in the purse folder in local storage.
-Alice uses @OT_API_PopMessageBuffer()@ whenever she needs to check a server reply.
 
 *Deposit cash*
 Alice sends message to server requesting deposit: @OT_API_notarizeDeposit()@
 Server replies success or failure.
+Alice uses @OT_API_PopMessageBuffer()@ whenever she needs to check a server reply.
 
 *Account-to-Account Transfer*
 Call @OT_API_notarizeTransfer()@ to send a transfer from one asset account to another.
