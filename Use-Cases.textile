@@ -262,6 +262,10 @@ Calls this function: @OT_API_issueMarketOffer()@
 ----------------------
 
 See also:
+[[The OT API|API]]
+[[Install page|Install]]
+[[Test Wallet commands]]
+
 [[The OT C++ class library|List of Classes]]
 
 *Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
