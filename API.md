@@ -1165,6 +1165,9 @@ void OT_API_notarizeTransfer(const char * SERVER_ID,
  transaction, accepting or rejecting it, and adding it to the response
  ledger.
  
+-- Penultimately, call OT_API_Ledger_FinalizeResponse() which will create
+   a Balance Agreement for the ledger.
+
  -- Finally, call OT_API_processInbox to send that response ledger to the
  server and process the various items.
  */
