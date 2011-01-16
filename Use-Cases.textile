@@ -63,10 +63,10 @@ Call @OT_API_AddServerContract()@
 or @OT_API_AddAssetContract()@.
 
 *Create a new Pseudonym*
-(A Pseudonym is a _key pair_ aka "User", consisting of a public and a private key.)
 Call @OT_API_CreateNym()@
-This creates a new public and private key in your wallet, which you can use for talking to an OT server. (
-That is, for opening asset accounts and performing various other transactions.)
+(A Pseudonym is a _key pair_ aka "User", consisting of a public and a private key.)
+This creates a new public and private key in your wallet, which you can use for talking to an OT server.
+(That is, for opening asset accounts and performing various other transactions.)
 (You can create as many of these pseudonyms as you want.)
 (You can register the same nyms at multiple servers.)
 (The same Nym will have the same Nym ID and public key on every server.)
