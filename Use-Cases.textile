@@ -236,7 +236,7 @@ Finally, call @OT_API_processInbox()@ to send your message to the server and pro
 *Setup a Payment Plan*
 First call @OT_API_WritePaymentPlan()@ to create the payment plan itself. The payer MUST do this, since one of HIS transaction numbers must be inside the payment plan. His wallet can create this automatically based on an approved request from the payee.
 Next, the resulting payment plan (an instrument, similar to a cheque) is sent to the payee's wallet and signed by the payee. (Both parties must sign the contract.)
-If you wish to experiment with you, there is a signcontract utility that comes with Open Transactions, and the test wallet also has a signing feature. There will soon be an API call for this.
+If you wish to experiment with your own contracts, there is a signcontract utility that comes with Open Transactions, and the test wallet also has a signing feature. There will soon be an API call for this.
 Next, the payment plan contract, now signed by both parties, is sent back to the payer's wallet.
 The payer's wallet activates the payment plan, sending it to the server with this function: @OT_API_depositPaymentPlan()@
 (Receipts will process into the respective parties' inboxes.)
