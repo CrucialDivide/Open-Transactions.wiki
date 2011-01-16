@@ -149,16 +149,35 @@ Server replies with untraceable cash, which is stored in the purse folder in loc
 Alice sends message to server requesting deposit: @OT_API_notarizeDeposit()@
 Server replies success or failure.
 
-*Withdraw Voucher*
-Call @OT_API_withdrawVoucher()@
-A voucher is like a "money order" or "cashier's cheque".  It's a cheque, but drawn on a server account, instead of your own account.
-Withdrawing in voucher form is similar to withdrawing in cash: the server debits your asset account, and then gives you an official cheque.
-
 *Account-to-Account Transfer*
 Call @OT_API_notarizeTransfer()@ to send a transfer from one asset account to another.
 (A _pending transfer_ will go into your outbox, and the recipient's inbox, pending acceptance by the recipient.)
 (FYI, every asset account has its own inbox and outbox for handling pending transactions, as well as receipts.)
 (FYI, every Nym similarly has its own Nymbox, used for receiving messages from other users, and for receiving new transaction numbers from the server.)
+
+*Withdraw Voucher*
+A voucher is like a "money order" or "cashier's cheque".  It's a cheque, but drawn on a server account, instead of your own account.
+Withdrawing in voucher form is similar to withdrawing in cash: the server debits your asset account, and then gives you an official cheque.
+
+But with cash, it's automatically saved to your purse, whereas with a voucher, you 
+have to read the voucher out of the server reply, and display it on the screen!
+
+First, call @OT_API_withdrawVoucher()@ in order to send the request to the server. 
+(You may optionally call @OT_API_FlushMessageBuffer()@ before doing this.)
+
+Then, call @OT_API_PopMessageBuffer()@ to retrieve any server reply.
+
+If there is a message from the server in reply, then call 
+@OT_API_Message_GetCommand()@ to verify that it's a reply to the message
+that you sent, and then call @OT_API_Message_GetSuccess()@ to verify whether
+the message successful.
+
+If it was a success, next call @OT_API_Message_GetLedger()@ to retrieve
+the actual "reply ledger" from the server.
+
+Penultimately, call @OT_API_Ledger_GetTransactionByID()@ and then,
+finally, call @OT_API_Transaction_GetVoucher()@ in order to retrieve
+the voucher cheque itself from the transaction.
 
 ---------------
 
