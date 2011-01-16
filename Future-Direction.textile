@@ -101,3 +101,20 @@ From there we'd want to add:
 * Configuration of how many parties must sign off on closing the transaction (X out of Y algorithm.)
 * Many contracts may be self-closing (by putting terms into the contract so the server can process them.)
 
+------------------
+
+.....Integrate this software with as many legitimate entities as possible.  Such as community currencies and LETS systems. *Make transaction processors a normal part of the Internet with many legitimate uses and users.*
+
+.....Integrate with as many profitable entities as possible. Such as Tor banks, online casinos, and any other online business that benefits from offering anonymity to their customers. *Find specific niches where the software adds value now. Let the money drive it.*
+
+.....Integrate with anonymous networks. Networks such as Tor, I2P, Freenet, etc could all benefit from an anonymous payment mechanism. *Open Transactions wallet software should also be a file-sharing client and node for anonymous networks. They should be one and the same.*
+
+.....Android client, Windows client, iPhone client, iPad client, Java client, Mac OSX client...
+
+.....High-level interfaces for developers.  *Build this library into a multitude of different software apps.*
+
+.....Integrate with popular Wordpress payment processing plugins. *So the Internet can become digital-cash enabled overnight...*
+
+.....Integrate with Anonymous Remailers, Nym Servers, and other projects that would benefit.
+
+.....Get a network of servers up and operating, as well as a bunch of different issuers, *so that the first real basket currencies can be issued.* 
