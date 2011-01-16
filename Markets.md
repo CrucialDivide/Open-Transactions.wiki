@@ -1,6 +1,6 @@
 Right now I've got the markets coded and trading. You can put an offer on a market. There may be a hundred other offers.
 
-You'll always get the lowest price on the market if you're selling, or the best price if you're buying.
+You'll always get the lowest price on the market if you're buying, or the best price if you're selling.
 
 Your offer may trade many times against multiple other offers on the market, before it has finally completed processing.
 
@@ -28,4 +28,4 @@ I'm very proud of it, but it is brand spanking new, so you have to take that int
 to 1024. Since the software is still experimental, I haven't added any other keysizes yet, but that will be necessary if you are
 using it for real trades, FYI. and (3) the markets are the newest instrument, and so the API basically only lets you add an offer
 to a market. There's like one function in the API for markets. I will have to add a couple more functions I think, for the 
-markets to be used for real.  But it won't be hard, and I am very supportive of any developers using the OT API.
+markets to be used for real.  But it won't be hard, and I am very supportive of any developers using the OT [[API]].
