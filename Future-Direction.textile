@@ -1,0 +1,103 @@
+Every camera phone is a potential customer!
+Every computer display is a potential cash register!
+
+How can this be? It's actually pretty simple:
+
+**2D Barcodes**
+
+STEP ONE:
+1) The cashier, Alice, rings up Bob's purchase. His total is: 98 Clams.
+2) The "cash register" (Alice's computer, running OT) creates an invoice with a total of 98 Clams.
+3) The "cash register" posts the invoice at a url:  https://AliceStore.com/invoices/kd893734j
+4) The "cash register" generates a **2D barcode** which contains the URL, and _displays it on the screen_.
+
+STEP TWO:
+1) Bob pulls out his camera phone, running an OT wallet... *with a built-in barcode reader*...
+2) *Beep*. Bob's phone scans the barcode on the screen, reads the URL from it, and downloads the invoice.
+3) Bob's phone displays: "AliceStore, 98 Clams".
+4) Bob clicks "accept purchase", and his wallet runs the invoice through his account.
+
+Purchase complete! With receipts on both sides.
+
+Using any computer monitor, and the camera phones in everyone's pocket, you can compete head-to-head 
+with the install base of the credit card companies themselves, and entirely replace the credit card with an
+alternate viable system, using technologies that are already in everyone's pocket!
+ 
+-----------------
+
+Future instruments:
+
+**Stocks**
+A stock is similar to a normal asset type. Someone (who controls the key and signs the currency contract) issues the stock the same as you would issue any other currency: by uploading the currency contract to the OT server. That entity (the issuer) therefore also controls the issuer account. From there, any other person can open a stock account, the issuer can give him some stock, and they can now write cheques, trade the stock on markets, etc the same as any other asset type.
+What are the differences, then, compared to other asset types?
+1) Need the ability to pay dividends to the shareholders. Let's say you hold 100 shares of Pepsi stock, and they just paid out $3 per share in dividends? In that case, a $300 cheque (in dollars) would show up in your Nymbox (in a message). 
+2) Notice the dividend is paid in a different asset type than the stock itself. (Dollars versus Pepsi shares.) Thus, the cheque in your box.
+3) Issuer needs the ability to select a large chunk of dollars, and have the OT server automatically distribute those dollars to the shareholders, according to the terms in the stock's contract.
+4) Might want to have the number of shares issued, restricted to a set number, based on the stock's contract.
+5) Similarly, might want to be able to issue several different classes of shares. (For now this is easily done by using a separate contract for each.)
+6) Rules about transfer of ownership. Some corporations might have rules about the sale or transfer of shares. These ideally should be described in the contract and enforced by the server. Certain forms of stock, therefore, might not allow cash instruments, or might require signatures from X out of Y corporate agents before the "name on the books" is allowed to be changed.
+
+**Bonds**
+Bonds are similar to Stocks (in implementation) since Stocks need the ability to pay dividends, and Bonds need the ability to pay interest.
+The big difference here is, dividends are unpredictable (based on profits) whereas interest payments are predictable (based on the interest rate.)
+This means that rules could be defined in the Bond Contract, about *how much cash must remain in the reserve account to cover interest payments*.
+The server could enforce these rules, and provide transparency, to help markets accurately assess the risk profile of any given bond contract.
+
+**Funds**
+OT already supports basket currencies. Stocks could be bundled, using baskets, into funds. Then shares in those funds could be issued and traded on markets the same as any other asset type.
+
+**Collateralized Debt Obligations**
+Similarly, different classes of bonds could be grouped (based on risk and other factors) into specific tranches.
+A currency contract is then issued for each tranch, allowing that issuer to create shares in it, which can then be traded on markets.
+Funds and CDOs will have an internal server-controlled account where the dividends and interest payments are deposited.
+The OT server can automate the process of dividing up the proceeds (from funds and CDOs) to the shareholders, according to
+whatever rules are defined in the currency contract.
+When any shareholder wishes to cash out, he sells his fund shares on the market, the same as selling off any other shares.
+
+**Warehouse Receipts**
+If Ivan issues a new currency backed with 1000 ounces of gold, then Ivan and the OT server both have a receipt proving this issuance.
+Based on that signed receipt, the OT server creates the digital asset type ID, and creates an issuer account with 1000 ounces of gold.
+I want to add an option where Ivan can actually print up 1000 serial-numbered warehouse receipts, worth 1 oz each, and then send THOSE
+to the OT server (when he first issues his currency.)
+
+From there, the rest of the OT operation is exactly the same. OT still allows the users to open accounts, write cheques, withdraw cash, 
+trade on markets, etc. The only difference is, now those accounts are backed using 1000 serial-numbered warehouse receipts, where
+each says "1 oz" on it (stored on the OT server) instead of a single issuance receipt that says "1000 oz".
+
+You might ask, what's the difference? If the only difference is that the OT server stores 1000 files instead of 1 file, then why use the
+warehouse receipts in the first place? Because this helps to create legal separation from the entity who issued the receipts (and
+released them into circulation, thus losing direct control over them). For example, the Federal Reserve cannot logically be held
+responsible for what happens to dollars once they leave the mint -- they no longer have any control over those dollars. Whereas
+E-Gold *was* held responsible for how their currency circulated, since they were actually processing all the transactions.
+
+Using Open Transactions with warehouse receipts, *and* operating the server in cash-only mode, results in a similar configuration as
+that seen in the Voucher-Safe system.
+
+**Contracts As Unique Properties**
+Instead of issuing a new currency based on a contract, (creating an issuer account, etc.) what if the contract *itself* was considered
+the piece of property to be traded? In that case, anyone could draw up a contract (say, one that identifies a piece of property), sign it,
+and then register it on the server. From there it could be transferred directly to another user (as part of a sale, or whatever) or, if you
+prefer to make sure things go smoothly, use the escrow option to handle the trade. In the event of any dispute, as with other instruments
+on OT, the winner is the one with the newest receipt.
+This means that unique pieces of property (digital or otherwise) can be registered and traded around directly, (versus issuing units of
+a new currency based on the contract, you trade around the contract itself.)
+
+**Multi-Signer Accounts**
+Right now accounts only support a single signer. (The owner.)
+At some point I need to add an optional list of signers to accounts.
+This way you could have joint accounts, corporate accounts, and "X out of Y"
+rules defined about the authorization needed for transactions on a given account.
+
+**Escrow**
+Escrow is definitely coming to Open Transactions. In its most simple form:
+1) Alice puts certain assets (voucher, cash, or other instrument) into Escrow.
+2) Bob also puts certain assets into Escrow.
+3) Both Alice and Bob can view the assets, which the server confirms for them.
+4) Once both Alice and Bob have both agreed to make the trade, the Server performs the trade.
+
+From there we'd want to add:
+* Signing an escrow contract in advance that allows custom terms.
+* Configuration of which parties are adding assets, and which parties are allowed to view the assets.
+* Configuration of how many parties must sign off on closing the transaction (X out of Y algorithm.)
+* Many contracts may be self-closing (by putting terms into the contract so the server can process them.)
+
