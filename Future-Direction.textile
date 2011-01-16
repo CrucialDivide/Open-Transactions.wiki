@@ -79,8 +79,8 @@ the piece of property to be traded? In that case, anyone could draw up a contrac
 and then register it on the server. From there it could be transferred directly to another user (as part of a sale, or whatever) or, if you
 prefer to make sure things go smoothly, use the escrow option to handle the trade. In the event of any dispute, as with other instruments
 on OT, the winner is the one with the newest receipt.
-This means that unique pieces of property (digital or otherwise) can be registered and traded around directly, (versus issuing units of
-a new currency based on the contract, you trade around the contract itself.)
+This means that unique pieces of property (digital or otherwise) can be registered and traded around directly, (instead of issuing
+units of a new currency based on the contract, you trade around the contract _itself_ and the server simply notarizes the transactions.)
 
 **Multi-Signer Accounts**
 Right now accounts only support a single signer. (The owner.)
