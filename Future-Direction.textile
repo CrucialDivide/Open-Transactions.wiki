@@ -103,7 +103,7 @@ From there we'd want to add:
 
 ------------------
 
-.....Integrate this software with as many legitimate entities as possible.  Such as community currencies and LETS systems. *Make transaction processors a normal part of the Internet with many legitimate uses and users.*
+.....Integrate this software with as many legitimate entities as possible.  Such as community currencies and LETS systems. *Make transaction processors a normal part of the Internet with many legitimate uses and users, and integrated everywhere.*
 
 .....Integrate with as many profitable entities as possible. Such as Tor banks, online casinos, and any other online business that benefits from offering anonymity to their customers. *Find specific niches where the software adds value now. Let the money drive it.*
 
