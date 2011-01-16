@@ -16,9 +16,9 @@ Featuring:
   * NEW! **Payment Plans**
   * NEW! *Native [[API]]* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
   * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* [[transport|Messaging]] now available.)
-  * Soon: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
-  * Soon: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
-  * Soon: Multi-signer Escrow
+  * [[Soon|Future Direction]]: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
+  * [[Soon|Future Direction]]: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
+  * [[Soon|Future Direction]]: Multi-signer Escrow
  
 Please see the *[[Use Cases]]*, *[[FAQ]]*, *[[Business Cases]]*, *[[Install Notes|Install]]* and the *[[Release Notes]]*  
 
