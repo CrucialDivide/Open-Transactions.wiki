@@ -58,6 +58,5 @@ Untraceable to ANYONE:			YES		NO		NO	NO
 
 ----------------
 
-Here are some nice, graphical diagrams of some of the instruments ([[these diagrams|http://www.systemics.com/docs/sox/overview.html]] are for the
-_Ricardo_ transaction server).
+Here are some nice, graphical diagrams of some of the instruments ([[these diagrams|http://www.systemics.com/docs/sox/overview.html]] are for the _Ricardo_ transaction server).
 
