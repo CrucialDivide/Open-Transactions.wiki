@@ -118,3 +118,31 @@ From there we'd want to add:
 .....Integrate with Anonymous Remailers, Nym Servers, and other projects that would benefit.
 
 .....Get a network of servers up and operating, as well as a bunch of different issuers, *so that the first real basket currencies can be issued.* 
+
+-----------------
+
+*Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
+
+
+WHAT IS **"Open Transactions"** ?
+  * It's a solid, [[easy-to-use|Use Cases]], **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
+  * Including an operational **[[API]]**, **SERVER** and [[CLIENT|Test Wallet commands]]. 
+
+Featuring:
+  * **Untraceable Digital Cash** (real blinded tokens).
+  * **Pseudonymous User Accounts** ("user account" == PGP key).
+  * Many **[[Financial Instruments|Instruments]]** ([[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers, invoices, transfers, etc).
+  * **Anyone An Issuer** ([[Ricardian-style Contracts|Sample Currency Contract]])
+  * **[[Triple-Signed Receipts]]** ("asset account" == the receipt).
+  * **Basket Currencies**
+  * NEW! **[[Markets]] with Trades**
+  * NEW! **Payment Plans**
+  * NEW! *Native [[API]]* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
+  * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* [[transport|Messaging]] now available.)
+  * [[Soon|Future Direction]]: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
+  * [[Soon|Future Direction]]: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
+  * [[Soon|Future Direction]]: Multi-signer Escrow
+ 
+Please see the *[[Use Cases]]*, *[[FAQ]]*, *[[Business Cases]]*, *[[Install Notes|Install]]* and the *[[Release Notes]]*  
+
+
