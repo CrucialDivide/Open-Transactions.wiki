@@ -29,3 +29,31 @@ to 1024. Since the software is still experimental, I haven't added any other key
 using it for real trades, FYI. and (3) the markets are the newest instrument, and so the API basically only lets you add an offer
 to a market. There's like one function in the API for markets. I will have to add a couple more functions I think, for the 
 markets to be used for real.  But it won't be hard, and I am very supportive of any developers using the OT [[API]].
+
+Here's the issue market offer API call:
+
+```
+
+// --------------------------------------------------
+/// ISSUE MARKET OFFER
+///
+void 
+// Notice the return value is void. Use OT_API_PopMessageBuffer() to check for server replies.
+OT_API_issueMarketOffer  
+	(const char * SERVER_ID,// The OT API uses the server ID to look up the connect info from the server contract.
+	const char * USER_ID,	// UserID (NymID) is a hash of the public key. ServerID (above) is a hash of server contract. 
+	// -------------------------------------------
+	const char * ASSET_TYPE_ID, // Perhaps this is the wheat market.
+	const char * ASSET_ACCT_ID, // This is my wheat account.
+	// -------------------------------------------
+	const char * CURRENCY_TYPE_ID, // Perhaps I'm buying the wheat with rubles.
+	const char * CURRENCY_ACCT_ID, // This is my ruble account.
+	// -------------------------------------------
+	const char * MARKET_SCALE,		// Defaults to minimum of 1. Market granularity.
+	const char * MINIMUM_INCREMENT,		// This will be multiplied by the Scale. Min 1.
+	const char * TOTAL_ASSETS_ON_OFFER,	// Total assets available for sale or purchase. Will be multiplied by minimum increment.
+	const char * PRICE_LIMIT,		// Per Minimum Increment...
+	int	bBuyingOrSelling); // Actually OT_BOOL. SELLING == OT_TRUE (1), BUYING == OT_FALSE (0).
+```
+
+For all you web guys, the "const char *" means that parameter is passed as a string.
