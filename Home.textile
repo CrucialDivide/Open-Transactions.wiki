@@ -1,5 +1,7 @@
-*Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
+*Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), 
+and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
 
+---------------------------
 
 WHAT IS **"Open Transactions"** ?
   * It's a solid, [[easy-to-use|Use Cases]], **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
