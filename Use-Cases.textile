@@ -263,7 +263,7 @@ Calls this function: @OT_API_issueMarketOffer()@
 
 See also:
 [[The OT API|API]]
-[[Install page|Install]]
+[[Installation|Install]]
 [[Test Wallet commands]]
 
 [[The OT C++ class library|List of Classes]]
