@@ -198,8 +198,7 @@ The Open Transactions protocol for account-to-account transfers is like the one 
 When using the ACCOUNT TRANSFER instrument (instead of cheques, or cash) these are the signatures that are received by all parties:
 
 ALICE
-- Alice gets the server's signature on her transfer request (whether it is accepted or rejected, she still 
-  gets a signed receipt.)
+- Alice gets the server's signature on her transfer request (whether it is accepted or rejected, she still gets a signed receipt.)
 - She gets Bob's signature (in her inbox) accepting her transfer when he processes his own inbox.
 - She also gets the server's signature on that.
 - Coming soon: she'll also get the server's signature on an agreement of balance at the same time.
@@ -308,33 +307,19 @@ it is actually a new token each time. And it has no idea where it came from.
 
 The answer is *NO*. Let's examine both the depositor, and the perpetrator.
 
-Right now, Open Transactions does not store the User ID of the depositor. (Even if it did, this couldn't
-prove who or where he got it from. Maybe he is just exchanging an old token before it expires. Maybe he is
-exchanging the same token over and over again for fun. Maybe he is exchanging a token for a friend. Etc.)
-If the token is good, the exchange will be successful and the user will be issued a new token, which
-only he knows the token ID of. At this point no one else can spend it but him.
+Right now, Open Transactions does not store the User ID of the depositor. (Even if it did, this couldn't prove who or where he got it from. Maybe he is just exchanging an old token before it expires. Maybe he is exchanging the same token over and over again for fun. Maybe he is exchanging a token for a friend. Etc.) If the token is good, the exchange will be successful and the user will be issued a new token, which only he knows the token ID of. At this point no one else can spend it but him.
 
-But...if the user receives a token from someone, and tries to exchange it, and the server _refuses_ it 
-(because it was found in the spent token database -- it had already been spent...) in THIS case, you
-clearly see the victim (at least, the PGP key that he uses to connect, if he's not using the cash-only
-HTTPS interface, and maybe you can see his IP address, if he's not using Tor.) _*But you cannot see
-the perpetrator who originally withdrew it. This is untraceable.*_
+But...if the user receives a token from someone, and tries to exchange it, and the server _refuses_ it (because it was found in the spent token database -- it had already been spent...) in THIS case, you clearly see the victim (at least, the PGP key that he uses to connect, if he's not using the cash-only HTTPS interface, and maybe you can see his IP address, if he's not using Tor.) _*But you cannot see the perpetrator who originally withdrew it. This is untraceable.*_
 
 So what could be done?
 
-What the server _could_ do is leave a message in the inbox of the victims, warning them that a certain 
-piece of cash they ALL tried to process was double-spent and fraudulent, and via this, try to find out the 
-common source of the cash in real life, (if that was the server policy to do such a thing.)
+What the server _could_ do is leave a message in the inbox of the victims, warning them that a certain piece of cash they ALL tried to process was double-spent and fraudulent, and via this, try to find out the common source of the cash in real life, (if that was the server policy to do such a thing.)
 
-Although this would likely lead to the perpetrator in real life, it will probably not ever be necessary.
+Although this would likely lead to the perpetrator in real life, it will probably not ever be necessary. 
 In practice, this will not be a problem:
-*No one will ever accept cash in the first place without exchanging the tokens first to validate and secure them.*
-In other words, if you are standing in front of me, or if I am selling to you online, I will obviously not accept your cash
-(or your purchase) if the cash doesn't validate with the server. Instead, I'll simply refuse the transaction.
+*No one will ever accept cash in the first place without exchanging the tokens first to validate and secure them.* In other words, if you are standing in front of me, or if I am selling to you online, I will obviously not accept your cash (or your purchase) if the cash doesn't validate with the server. Instead, I'll simply refuse the transaction.
 
-Similarly, if you are somewhere else on the internet, then we are probably communicating through a
-"cash streaming protocol." As soon as the little pieces of digital postage stop verifying, then I will stop serving
-you the high-speed anonymous download that you were doing through my computer's anonymous network node.
+Similarly, if you are somewhere else on the internet, then we are probably communicating through a "cash streaming protocol." As soon as the little pieces of digital postage stop verifying, then I will stop serving you the high-speed anonymous download that you were doing through my computer's anonymous network node.
 
 ==<hr />==
 
@@ -366,6 +351,7 @@ Open-Transactions folder).  Just type "make python" or "make ruby" etc.  See the
 
 I will be very responsive to developer needs on this high-level interface.
 
+UPDATE: There are also top-level build options (from the Open-Transactions main folder) for certain languages, such as java, php5, perl5, python, and ruby.
 ==<hr />==
 
 *LINUX?*
