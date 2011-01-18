@@ -4,9 +4,9 @@ hundred other offers already there... each with their own terms and limits.)
 You'll always get the lowest price on the market if you're buying, or the highest price if you're
 selling. (As long as there are offers within your range.)
 
-Your offer may trade many times before it is done, and against *multiple other offers* on the market.
+Your offer may trade many times before it is done, and against _multiple other offers_ on the market.
 After each trade, OTCron will drop a receipt into the respective inboxes for the 4 asset accounts
-involved. (A trade involves, say, a buyer and seller *bitcoin* acct, and a buyer and seller *WoW gold*
+involved. (A trade involves, say, a buyer and seller _bitcoin_ acct, and a buyer and seller _WoW gold_
 account. That's 4 asset accounts total, with each Nym controlling two accounts.)
 
 When your offer has completed its terms, OTCron then removes it from the market.
