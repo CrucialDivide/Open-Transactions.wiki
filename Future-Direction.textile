@@ -9,7 +9,7 @@ STEP ONE:
 1) The cashier, Alice, rings up Bob's purchase. His total is: 98 Clams.
 2) The "cash register" (Alice's computer, running OT) creates an invoice with a total of 98 Clams.
 3) The "cash register" posts the invoice at a url:  https://AliceStore.com/invoices/kd893734j
-4) The "cash register" generates a **2D barcode** which contains the URL, and _displays it on the screen_.
+4) The "cash register" generates a **[[2D barcode|https://encrypted.google.com/search?hl=en&source=hp&q=2d+barcodes]]** which contains the URL, and _displays it on the screen_.
 
 STEP TWO:
 1) Bob pulls out his camera phone, running an OT wallet... *with a software barcode reader*...
@@ -45,27 +45,15 @@ The server could enforce these rules, and provide transparency, to help markets 
 OT already supports basket currencies. Stocks could be bundled, using baskets, into funds. Then shares in those funds could be issued and traded on markets the same as any other asset type.
 
 **Collateralized Debt Obligations**
-Similarly, different classes of bonds could be grouped (based on risk and other factors) into specific tranches.
-A currency contract is then issued for each tranch, allowing that issuer to create shares in it, which can then be traded on markets.
-Funds and CDOs will have an internal server-controlled account where the dividends and interest payments are deposited.
-The OT server can automate the process of dividing up the proceeds (from funds and CDOs) to the shareholders, according to
-whatever rules are defined in the currency contract.
+Similarly, different classes of bonds could be grouped (based on risk and other factors) into specific tranches. A currency contract is then issued for each tranch, allowing that issuer to create shares in it, which can then be traded on markets. Funds and CDOs will have an internal server-controlled account where the dividends and interest payments are deposited. The OT server can automate the process of dividing up the proceeds (from funds and CDOs) to the shareholders, according to whatever rules are defined in the currency contract.
 When any shareholder wishes to cash out, he sells his fund shares on the market, the same as selling off any other shares.
 
 **Contracts As Unique Properties**
-Instead of issuing a new currency based on a contract, (creating an issuer account, etc.) what if the contract *itself* was considered
-the piece of property to be traded? In that case, anyone could draw up a contract (say, one that identifies a piece of property), sign it,
-and then register it on the server. From there it could be transferred directly to another user (as part of a sale, or whatever) or, if you
-prefer to make sure things go smoothly, use the escrow option to handle the trade. In the event of any dispute, as with other instruments
-on OT, the winner is the one with the newest receipt.
-This means that unique pieces of property (digital or otherwise) can be registered and traded around directly, (instead of issuing
-units of a new currency based on the contract, you trade around the contract _itself_ and the server simply notarizes the transactions.)
+Instead of issuing a new currency based on a contract, (creating an issuer account, etc.) what if the contract *itself* was considered the piece of property to be traded? In that case, anyone could draw up a contract (say, one that identifies a piece of property), sign it, and then register it on the server. From there it could be transferred directly to another user (as part of a sale, or whatever) or, if you prefer to make sure things go smoothly, use the escrow option to handle the trade. In the event of any dispute, as with other instruments on OT, the winner is the one with the newest receipt.
+This means that unique pieces of property (digital or otherwise) can be registered and traded around directly, (instead of issuing units of a new currency based on the contract, you trade around the contract _itself_ and the server simply notarizes the transactions.)
 
 **Multi-Signer Accounts**
-Right now accounts only support a single signer. (The owner.)
-At some point I need to add an optional list of signers to accounts.
-This way you could have joint accounts, corporate accounts, and "X out of Y"
-rules defined about the authorization needed for transactions on a given account.
+Right now accounts only support a single signer. (The owner.) At some point I need to add an optional list of signers to accounts. This way you could have joint accounts, corporate accounts, and "X out of Y" rules defined about the authorization needed for transactions on a given account.
 
 **Escrow**
 Escrow is definitely coming to Open Transactions. In its most simple form:
@@ -81,35 +69,15 @@ From there we'd want to add:
 * Many contracts may be self-closing (by putting terms into the contract so the server can process them.)
 
 **Warehouse Receipts**
-If Ivan issues a new currency backed with 1000 ounces of gold, then Ivan and the OT server both have a receipt proving this issuance.
-Based on that signed receipt, the OT server creates the digital asset type ID, and creates an issuer account with 1000 ounces of gold.
-I want to add an option where Ivan can actually print up 1000 serial-numbered warehouse receipts, worth 1 oz each, and then send THOSE
-to the OT server (when he first issues his currency.)
+If Ivan issues a new currency backed with 1000 ounces of gold, then Ivan and the OT server both have a receipt proving this issuance. Based on that signed receipt, the OT server creates the digital asset type ID, and creates an issuer account with 1000 ounces of gold. I want to add an option where Ivan can actually print up 1000 serial-numbered warehouse receipts, worth 1 oz each, and then send THOSE to the OT server (when he first issues his currency.)
 
-From there, the rest of the OT operation is exactly the same. OT still allows the users to open accounts, write cheques, withdraw cash, 
-trade on markets, etc. The only difference is, now those accounts are backed using 1000 serial-numbered warehouse receipts, where
-each says "1 oz" on it (stored on the OT server) instead of a single issuance receipt that says "1000 oz".
+From there, the rest of the OT operation is exactly the same. OT still allows the users to open accounts, write cheques, withdraw cash, trade on markets, etc. The only difference is, now those accounts are backed using 1000 serial-numbered warehouse receipts, where each says "1 oz" on it (stored on the OT server) instead of a single issuance receipt that says "1000 oz".
 
-You might ask, what's the difference? If the only difference is that the OT server stores 1000 files instead of 1 file, then why use the
-warehouse receipts in the first place? Because this helps to create legal separation from the entity who issued the receipts (and
-released them into circulation, thus losing direct control over them). For example, the Federal Reserve cannot logically be held
-responsible for what happens to dollars once they leave the mint -- they no longer have any control over those dollars. Whereas
-E-Gold *was* held responsible for how their currency circulated, since they were actually processing all the transactions.
+You might ask, what's the difference? If the only difference is that the OT server stores 1000 files instead of 1 file, then why use the warehouse receipts in the first place? Because this helps to create legal separation from the entity who issued the receipts (and released them into circulation, thus losing direct control over them). For example, the Federal Reserve cannot logically be held responsible for what happens to dollars once they leave the mint -- they no longer have any control over those dollars. Whereas E-Gold *was* held responsible for how their currency circulated, since they were actually processing all the transactions.
 
-Using Open Transactions with warehouse receipts, *and* operating the server in cash-only mode, results in a similar configuration as
-that seen in the Voucher-Safe system. New coding required: code that allocates specific serial numbers when cash is withdrawn, and
-releases serial numbers when cash is deposited. (That is, say a thousand _5 clam notes_ have been released into circulation. Whenever
-a note is exchanged, I can pick one of the thousand serial numbers off the "allocated" list and say "Okay, _this_ serial number is the one 
-I'll remove, to correspond to this deposit.")  Although in that case I am actually storing a thousand, serial-numbered, 5-clam contracts back
-in the warehouse, the cash itself is untraceable, since the tokenID on the _circulating_ note _changes every time the note is exchanged_;
-the server won't know what the ID is until the note is redeemed. Only the serial numbers back in the warehouse are known, but those cannot 
-be used to track individual notes, only to track the total number in circulation.
+Using Open Transactions with warehouse receipts, *and* operating the server in cash-only mode, results in a similar configuration as that seen in the Voucher-Safe system. New coding required: code that allocates specific serial numbers when cash is withdrawn, and releases serial numbers when cash is deposited. (That is, say a thousand _5 clam notes_ have been released into circulation. Whenever a note is exchanged, I can pick one of the thousand serial numbers off the "allocated" list and say "Okay, _this_ serial number is the one I'll remove, to correspond to this deposit.")  Although in that case I am actually storing a thousand, serial-numbered, 5-clam contracts back in the warehouse, the cash itself is untraceable, since the tokenID on the _circulating_ note _changes every time the note is exchanged_; the server won't know what the ID is until the note is redeemed. Only the serial numbers back in the warehouse are known, but those cannot be used to track individual notes, only to track the total number in circulation.
 
-That way, the issuer signs his serial-numbered notes and turns them over to the transaction processor (running the OT server.) He washes
-his hands of them now -- they are released into circulation. The transaction processor, meanwhile, stores no user accounts (since it's in
-_cash only_ mode) and also stores no physical assets in the real world, those being the responsibility of the issuer. So the transaction
-server is relegated to the simple duty of exchanging cash tokens, and making sure their allocation is based on serial-numbered
-receipts stored in the warehouse -- receipts which are signed by the issuer and thus cannot be counterfeited.
+That way, the issuer signs his serial-numbered notes and turns them over to the transaction processor (running the OT server.) He washes his hands of them now -- they are released into circulation. The transaction processor, meanwhile, stores no user accounts (since it's in _cash only_ mode) and also stores no physical assets in the real world, those being the responsibility of the issuer. So the transaction server is relegated to the simple duty of exchanging cash tokens, and making sure their allocation is based on serial-numbered receipts stored in the warehouse -- receipts which are signed by the issuer and thus cannot be counterfeited.
 
 ------------------
 
