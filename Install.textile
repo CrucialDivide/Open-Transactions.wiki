@@ -1,110 +1,55 @@
-Short form instructions:
-
 *TO GIT*
 
-   git clone git://github.com/FellowTraveler/Open-Transactions.git
+@git clone git://github.com/FellowTraveler/Open-Transactions.git@
+
+------------
 
 *TO BUILD*
 
-   cd Open-Transactions && make clean && make rpc
+@cd Open-Transactions && make clean && make rpc@
 
-*TO START THE SERVER* (from within the same folder)
-
-   cd transaction && ./transaction.exe
-
-It will probably ask you to enter a password and a path. Don't worry,
-it gives clear instructions. Also see the INSTALL docs.
-
-*TO RUN THE TEST CLIENT*
-
-In a new shell, run the client: 
-
-   cd Open-Transactions && cd testwallet && ./testwallet.exe
-
-Again, it will ask you to enter a password and a path. Don't worry,
-it gives clear instructions. Also see the INSTALL doc for instructions.
-
------------------
-
-Long-form instructions:
-
-*Download Open-Transactions:*
->
->
-> git clone git://github.com/FellowTraveler/Open-Transactions.git
->
-
-(Software should download...)
-
-*Build the Open Transactions software:*
->
->
->  cd Open-Transactions
-Open-Transactions> 
-Open-Transactions>  make rpc
-
-That is: 
-cd Open-Transactions
-make rpc
-
-That will build the XmlRpc version of OT, with the command-line test client.
+(That will build the XmlRpc version of OT, with the command-line test client.)
 
 If you prefer to build the API for a specific language, try: 
-make java
-make python
+@make java@, @make python@, @make php5@, @make perl5@, or @make ruby@.
 
-etc. Use "make clean" in between builds, as they may create incompatible intermediary files.
+etc. Use @make clean@ in between builds, as they may create incompatible intermediary files.
 
 See [[API-README|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for full instructions on building the API for the various different languages.
 
 Also, read the [[GETTING STARTED|https://github.com/FellowTraveler/Open-Transactions/blob/master/GETTING-STARTED.txt]] and [[INSTALL MAC/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]] or [[INSTALL WINDOWS|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]] docs that came with the software, as they are easy.
 
-(You may need to update your version of OpenSSL to at least version 1.0.0c, but it's all in the INSTALL docs linked above..)
+(You may need to update your version of OpenSSL to at least version 1.0.0c, but it's all in the INSTALL docs.)
 
--------------
+------------
 
-*Next, make sure the server is running:*
+*TO START THE SERVER* (from within the same folder)
 
-Open-Transactions> 
-Open-Transactions>  cd transaction
-Open-Transactions/transaction>  ./transaction.exe
-
-That is: 
-cd transaction
-./transaction.exe
+@cd transaction && ./transaction.exe@
 
 The server requires a password and a path when it starts up. (It will tell you what to do.)
 
-FYI, Open-Transactions/transaction/data_folder is the data directory for the server. 
+FYI, the data folder for the server is: @Open-Transactions/transaction/data_folder@
 If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
 
--------------------
+--------------
 
-*Start up a client*
+*TO RUN THE TEST CLIENT*
 
-Once the server is running, then start up the client in a separate terminal. 
+Once the server is running, then start up the client in a separate terminal:
 
-Open-Transactions> 
-Open-Transactions>  cd testwallet
-Open-Transactions/transaction>  ./testwallet.exe
+@cd Open-Transactions && cd testwallet && ./testwallet.exe@
 
-That is: 
-cd testwallet
-./testwallet.exe
+Again, it will ask you to enter a password and a path. Don't worry, it gives clear instructions. Also see the INSTALL doc for instructions.
 
-Note: the test wallet and the API are really just different build options for the same client-side code, 
-which is located in the _Open-Transactions/testwallet_ folder.
+Note: the test wallet and the API are really just different build options for the same client-side code, which is located in the _Open-Transactions/testwallet_ folder.
 
 The instructions for using the command-line test wallet are here:  [[Test Wallet commands]]
 
 If you prefer to *write your own OT client software* (recommended!) then start at the [[Use Cases]] and then the [[OT API|API]].
 
-FYI, Open-Transactions/testwallet/data_folder is the data directory for the client. 
+FYI, the data folder for the client is @Open-Transactions/testwallet/data_folder@
 If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
-
-
-
-
 
 
 
