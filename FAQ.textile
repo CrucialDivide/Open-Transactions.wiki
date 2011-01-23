@@ -263,6 +263,19 @@ it is actually a new token each time. And it has no idea where it came from.
 
 ==<hr />==
 
+*AN INVOICE IS JUST A NEGATIVE CHEQUE? PLEASE EXPLAIN.*
+
+If I write you a cheque for $50, and then you present it at the OT Server, (at that time selecting a specific account to deposit it to) then the server will take $50 out of my account (the one the cheque is drawn on), and put $50 into your selected account.
+
+Whereas if I write you a cheque for -$50 (NEGATIVE 50!), and then you present it at the server (at that time selecting a specific account to pay it from), then the server will take $50 out of your selected account, and put it into my account (the one the invoice is drawn on.)
+
+So it is the exact thing happening either way. The only difference is, when you use a negative amount, the functionality mirrors that of an invoice, so I decided to allow negative amounts on a cheque (the wallet software should know to display such instruments as invoices, as opposed to regular cheques, since it can see the amount.)
+
+Negative transfers do not occur with any other instrument, such as payment plans, markets, cash, and account transfer.  They are only allowed with cheques, because the functionality is so useful on both sides (and requires voluntary signing and submission on both sides in other to be processed, in any case...)
+
+
+==<hr />==
+
 *THE TRANSPORT LAYER...*
 
 -- *The Open Transactions library itself is entirely agnostic to transport!* All messages serialize to a string and you can transport them however you wish. 
