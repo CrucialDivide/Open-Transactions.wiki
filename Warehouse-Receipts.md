@@ -28,24 +28,30 @@ Have I been robbed?  Of course not. When I redeem my own cash, there still be SO
 
 In fact, it forces one to ask: Why not use the existing account-based system, since it's functionally identical? Because perhaps there are cases where the existence of explicit signed notes from the issuer (versus an account balance) provides additional proof that they have actually issued notes which have then passed beyond their control. (Notice the Federal Reserve is never held responsible for fraudulent transactions using their money, though E-Gold is... Why? This is the exact distinction.)
 
-I CAN ALSO THINK of cases where EACH serial number is actually a contract ID instead of a serial number. 
+I CAN ALSO THINK of cases where EACH serial number is actually a contract ID instead of a serial number. (Each serial numbered item in that instance of the warehouse actually refers to a DIFFERENT CONTRACT ID EACH TIME!) Of course, you cannot have a normal withdrawal from such a warehouse. But you CAN use it for registering, and transferring, clear title of property!
 
-Imagine if I have a car, and I want to put it in the "warehouse".  I draw up a contract describing the car, containing its VIN number, and various other identifying characteristics.  Now (as the car's owner) I upload the contract to the server to "register" the existence of this new property.
+Imagine if I have a car, and I want to put it in the "warehouse".  I draw up a contract describing the car, containing its VIN number, and various other identifying characteristics.  Now (as the car's owner) I upload the contract to the server to "register" the existence of this new property. My public key is in the original contract, and I have also signed it.
 
-The server doesn't have to issue a new currency based on that contract (like it normally would...) Instead, perhaps the server just stores it.  It hashes the contract (producing the ID for the car) and lists it as one of my assets (since I am the one who uploaded it.)  The contract has an ID.  No, you cannot use it to open an asset account, since it's not a currency contract, but a property contract.  But you CAN store it on the server, and sign it, and transfer it, and sell it, and put it into escrow, ETC!  
+The server doesn't have to issue a new currency based on that contract (like it normally would...) Instead, perhaps the server just stores the contract on a registry (that's why I uploaded it...)  It hashes the contract (producing the ID for the car) and lists that contract as one of my "assets" (since I am the one who uploaded it.)  
 
-For example, when I first upload the car's contract, a transaction number is issued and a coupon is given to me, referencing the car's contract ID as well as the transaction number. (Let's say, number 5.)
+The contract has an ID.  (No, you cannot use that ID to open an asset account, since it's not a currency contract, but a property contract.  But you CAN store it on the server as your asset, and transfer it to someone else, or sell it, or put it into escrow, ETC!)
 
-Next I sell the car to my friend.  He puts 1000 clams into an escrow instrument, where I also put the car. Once BOTH of us sign off on the transaction, the clams are given to me and the car is given to him. (The server is able to verify both instruments in the meantime, so both people at least know the instruments are valid.)
+For example, when I first upload the car's contract, a transaction number is issued and a coupon is given to me, referencing the car's contract ID as well as the transaction number. (Let's say, transaction number 5.)
 
-When the car is given to my friend, the server burns my old coupon, and gives him a NEW coupon, say with transaction number 9. This coupon references the same contract ID for the car that my original coupon referenced.
+Next I sell the car to my friend.  He puts 1000 clams into an escrow instrument, where I also put the car. Once BOTH of us sign off on the transaction, the clams are given to me and the car is given to him. The server is able to verify both instruments, so both parties know that both instruments are valid. 
 
-NOW: if I try to redeem the old car coupon, the OT server says, "Sorry, that's an old transaction number, and it's no longer any good. That's a bad coupon."  But if my friend tries to redeem the coupon (say, sell it to someone else) the server knows that HIS coupon IS valid, since the transaction number on it is still good.
+As you can see, escrow MUST be built into the server for people to even be able to safely negotiate the two instruments at all! Unlike account-based forms of property, which have access to markets, there is no way to safely guarantee that you'll get the money in exchange for your car... unless you have escrow! That is what makes it possible for people to verify that both instruments are valid, and to verify that the exchange will be two ways.
+
+When the car is given to my friend, the server burns my old coupon, which was transaction #5, and generates for him a NEW coupon, say with transaction number 9. This coupon references the same contract ID for the car that my original coupon referenced. Now my friend has the only valid coupon, which is also provably the most recent one for that piece of property.
+
+NOW: if I try to redeem the old car coupon, the OT server says, "Sorry, that's an old transaction number, and it's no longer any good. That's a bad coupon."  But if my friend tries to redeem the coupon (say, sell it to someone else) the server knows that HIS coupon IS valid, since the transaction number on it is good, so the server performs the transfer as requested.
 
 IN THIS WAY, INDIVIDUAL PIECES OF PROPERTY can be registered to their initial owners, and then transferred securely to other people, providing clean title!
 
-And what is that coupon but a voucher? (Like a cashier's cheque... a cheque guaranteed by the server.) It has a contract ID like a cheque... it has a transaction number like a cheque... it is functionally identical!  The only difference is that the instrument refers to a single asset type, instead of an AMOUNT of an asset type.
+And what is that coupon but a voucher? (on OT, a voucher is like a cashier's cheque... it's a cheque guaranteed by the server.) The coupon has an asset type ID, just like a cheque (the contract ID)... it has a transaction number, just like a cheque... it is functionally identical to a cheque!  The only difference is that the instrument transfers a unique piece of property, instead of a specific AMOUNT of an asset type.
 
-Therefore, couldn't the cash instrument be similarly used for single items, just as the cheque is?
+Therefore, since the cheque instrument can clearly be adapted for transfers, couldn't the cash instrument be similarly used for unique items, just as the cheque is?
 
 That is, instead of putting a transaction number on the note, which is traceable, put a BLINDED TOKEN ID on the note, which is untraceable... The note can still be signed, and still be considered valid, even though the server has no way of knowing who the bearer is!
+
+Of course, if the server gives me an "untraceable" note for a certain car, and then you deposit it, the server still clearly knows that I transferred it to you! (Even though the server didn't know what the actual token ID was on the instrument, it can still clearly see both ends of the transfer.) BUT! If ALL "cash titles" were transferred using a "title-only interface" (similar to a "cash only interface" that appears in the OT diagrams) where all actual "title exchanges" were performed BY THE SAME ACCOUNT EVERY TIME, then all of those property transfers become untraceable!  Just like any other OT cash, you can see the Nym who withdraws, and the Nym who deposits, _but you can't see who had it in between!_
