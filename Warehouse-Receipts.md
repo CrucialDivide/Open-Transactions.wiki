@@ -1,6 +1,6 @@
 Just some notes for myself...
 
-The current system is account-based, meaning that the instruments always refer to assets that are in some account.
+The current system is account-based, meaning that the instruments always refer to assets that are in some account. (That is, even if you are operating cash-free, with no accounts, there is still a server account somewhere containing the _backing funds_ for your cash. This is a security mechanism.)
 
 So if I have a cheque for 10 clams, it's drawn against a clam account, and if the clams aren't there, the cheque will bounce.
 
