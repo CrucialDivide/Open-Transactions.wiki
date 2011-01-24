@@ -1,4 +1,4 @@
-Just some notes for myself...
+**INITIAL UNDERSTANDING**
 
 The current system is account-based, meaning that the instruments always refer to assets that are in some account. (That is, even if you are operating cash-free, with no accounts, there is still a server account somewhere containing the _backing funds_ for your cash. This is a security mechanism.)
 
@@ -10,7 +10,7 @@ Having the server "double" the cash in a backing account is a way of protecting 
 
 As we can see, cheques and cash are very similar, in that they are both merely a mechanism; an instrument to be redeemed that is actually sitting in an account somewhere. Both cheques and cash have ACCOUNT BACKING. The only difference is, the cheques are traceable and they use transaction numbers for invalidating instruments, whereas the cash is untraceable, and it uses a spent token database along with expiring mint series for invalidating instruments.
 
-NOW WE TURN OUR ATTENTION TO WAREHOUSE RECEIPTS...
+**NOW WE TURN OUR ATTENTION TO WAREHOUSE RECEIPTS...**
 
 What if the backing for the [cheques/cash] was not account based, but rather, was warehouse based?
 
@@ -32,7 +32,7 @@ In fact, it forces one to ask: Why not use the existing account-based system, si
 
 I CAN ALSO THINK of cases where EACH serial number is actually a contract ID instead of a serial number. (Each serial numbered item in that instance of the warehouse actually refers to a DIFFERENT CONTRACT ID EACH TIME!) Of course, you cannot have a normal withdrawal from such a warehouse. But you CAN use it for registering, and transferring, clear title of property!
 
-CLEAR TITLE FOR UNIQUE PIECES OF PROPERTY
+**CLEAR TITLE FOR UNIQUE PIECES OF PROPERTY**
 
 Imagine if I have a car, and I want to put it in the "warehouse".  I draw up a contract describing the car, containing its VIN number, and various other identifying characteristics.  Now (as the car's owner) I upload the contract to the server to "register" the existence of this new property. My public key is in the original contract, and I have also signed it.
 
