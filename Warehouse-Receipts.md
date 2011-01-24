@@ -32,6 +32,8 @@ In fact, it forces one to ask: Why not use the existing account-based system, si
 
 I CAN ALSO THINK of cases where EACH serial number is actually a contract ID instead of a serial number. (Each serial numbered item in that instance of the warehouse actually refers to a DIFFERENT CONTRACT ID EACH TIME!) Of course, you cannot have a normal withdrawal from such a warehouse. But you CAN use it for registering, and transferring, clear title of property!
 
+CLEAR TITLE FOR UNIQUE PIECES OF PROPERTY
+
 Imagine if I have a car, and I want to put it in the "warehouse".  I draw up a contract describing the car, containing its VIN number, and various other identifying characteristics.  Now (as the car's owner) I upload the contract to the server to "register" the existence of this new property. My public key is in the original contract, and I have also signed it.
 
 The server doesn't have to issue a new currency based on that contract (like it normally would...) Instead, perhaps the server just stores the contract on a registry (that's why I uploaded it...)  It hashes the contract (producing the ID for the car) and lists that contract as one of my "assets" (since I am the one who uploaded it.)  
