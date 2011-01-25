@@ -75,3 +75,5 @@ Of course, if the server gives _me_ an "untraceable" note for a certain car, and
 **UNTRACEABLE TRANSFER OF UNIQUE PIECES OF PROPERTY**
 
 BUT! If ALL titles being transferred via the cash instrument were additionally transferred using a "title-only interface" (similar to a "cash only interface" that appears in the OT diagrams), where all actual "title exchanges" were performed BY THE SAME ACCOUNT EVERY TIME, then all of those property transfers become untraceable!  In effect, they become bearer coupons to unique pieces of property. Just like any other OT cash, you can see the Nym who withdrew it, and you can see the Nym who deposits it, _but you can't see all the Nyms who had it in between!_
+
+I find it interesting, by the way, that the storage of _unique_ items in these warehouses, must lend some weight to the legal argument that _serial-numbered_ items can also be stored in such warehouses.
