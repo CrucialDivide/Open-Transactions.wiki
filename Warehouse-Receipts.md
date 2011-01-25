@@ -52,4 +52,6 @@ That is, instead of putting a transaction number on the note, which is traceable
 
 Of course, if the server gives _me_ an "untraceable" note for a certain car, and then _you_ deposit it, the server still clearly knows that I transferred it to you! (Even though the server didn't know the actual token ID, it can still clearly see both ends of that transfer. This is because the car itself is unique and can only belong to one person at a time. It I withdrew it, and you deposited it... the untraceable token ID by itself, does us no good...) 
 
+UNTRACEABLE TRANSFER OF UNIQUE PIECES OF PROPERTY
+
 BUT! If ALL "cash titles" were additionally transferred using a "title-only interface" (similar to a "cash only interface" that appears in the OT diagrams) where all actual "title exchanges" were performed BY THE SAME ACCOUNT EVERY TIME, then all of those property transfers become untraceable!  Just like any other OT cash, you can see the Nym who withdraws, and the Nym who deposits, _but you can't see who all had it in between!_
