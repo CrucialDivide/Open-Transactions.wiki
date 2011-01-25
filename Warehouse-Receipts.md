@@ -34,7 +34,12 @@ Notice the Federal Reserve is never held responsible for fraudulent transactions
 
 Warehousing also more strongly presents the transaction server as merely performing warehousing services (which is true). That is, using the Chaumian cash tokens to serve as the "warehouse receipts" while the actual serial-numbered "bars of gold" are stored back in the "warehouse" on the OT server.
 
-In this scenario, the OT server could be configured to run in "cash only" mode--so that there aren't any accounts at all. Instead, there is only the warehouse--and an interface for token exchanges. (Consider the consequences if such a server were to be destroyed or stolen: the issuer could cancel the serial numbers and issue them on a new server, and the users could produce their signed receipts.)
+In this scenario, the OT server could be configured to run in "cash only" mode--so that there aren't any accounts at all. Instead, there is only the warehouse--and an interface for token exchanges. (Consider the consequences if such a server were to be destroyed or stolen: the issuer could cancel the serial numbers and issue them on a new server, and the users could produce their signed receipts to resolve all disputes.)
+
+I think, BTW, that all of the technical properties are the same whether you use an account or a warehouse. Either can be used in _cash-only mode_. Either can have the issuer and the server as separate entities. 
+
+It seems to me, rather, that the real difference is _legal_, in that it makes a stronger legal distinction (in my non-lawyer opinion) that real digital assets, with serial numbers, have been issued and released into circulation, and that many other entities control them now, and that none of the parties involved, including the issuer or the transaction server, manages any accounts, or has any power to view any of the transactions of any of the other parties.
+
 
 **CLEAR TITLE FOR UNIQUE PIECES OF PROPERTY**
 
