@@ -38,7 +38,7 @@ In this scenario, the OT server could be configured to run in "cash only" mode--
 
 I think, BTW, that all of the technical properties are the same whether you use an account or a warehouse. Either can be used in _cash-only mode_. Either can have the issuer and the server as separate entities. 
 
-It seems to me, rather, that the real difference is _legal_, in that it makes a stronger legal distinction (in my non-lawyer opinion) that real digital assets, with serial numbers, have been issued and released into circulation, and that many other entities control them now, and that none of the parties involved, including the issuer or the transaction server, manages any accounts, or has any power to view any of the transactions of any of the other parties.
+It seems to me, rather, that the real difference is _legal_, in that it makes a stronger legal clarification (in my non-lawyer opinion) that _real_ digital assets, with serial numbers, have been issued and released into circulation, and that _the issuer has no more reach over them,_  and that many other entities control them now, and that none of the parties involved, including the issuer or even the OT transaction server itself, manages any accounts for any users, nor has any power to view any of the transactions.
 
 ----------------------------------------------------------
 
