@@ -10,21 +10,31 @@ Having the server "double" the cash in a backing account is a way of protecting 
 
 As we can see, cheques and cash are very similar, in that they are both merely a mechanism; an instrument to be redeemed, corresponding that is actually sitting in an account somewhere. Both cheques and cash have ACCOUNT BACKING. The only difference is, the cheques are traceable and they use transaction numbers for invalidating instruments, whereas the cash is untraceable, and it uses a spent token database along with expiring mint series for invalidating instruments.
 
+I should also point out that the "account backing" on the server side, when it really comes down to it, is really nothing more than _the signed agreement from the issuer, authorizing a certain amount of a specific currency, as described in its currency contract._
+
 **NOW WE TURN OUR ATTENTION TO WAREHOUSE RECEIPTS...**
 
 What if the backing for the [cheques/cash] was not account based, but rather, was warehouse based?
 
-What if the OT server actually stored a warehouse of notes, each with a serial number and each signed by its issuer (a separate entity.)
+What if the OT server actually stored a whole warehouse of serial-numbered (and signed) "bars of gold" from the issuer?
 
-Let's further assume that those notes are all identical, or that they are all in identical groups (1 clam denomination, 5 clam denomination, 10 clams, 20 clams, 50 clams, etc.)  This means, again, that each individual group contains notes that are all identical, other than serial number, and are all signed by the issuer.
+Let's further assume that these "bars" are all otherwise identical, or that they are all in identical groups for denominations (1 clams, 5 clams, 10 clams, 20 clams, 50 clams, etc matching the cash denominations that are described in the currency contract.)  This means, again, that each individual group contains notes that are all otherwise _identical, besides their serial number,_ and are all signed by the issuer.
 
-Now, can't the existing cash token mechanism be used for trading these notes, untraceably?  If I want to withdraw 10 serial-numbered bars of gold into untraceable cash form, couldn't I just set aside 10 of the serial numbers in the warehouse, and then issue the appropriate cash tokens?  Then whenever the cash tokens are redeemed again, OT just takes the same number of serial numbers out of circulation and puts them back into the "warehouse."  The tokens don't have to directly match up to the serial numbers (which would destroy the untraceability, anyway) as long as the same amount is set aside to back the notes in circulation, (I don't really care what serial numbers I get back when I deposit the cash again, as long as the _amount_ was properly tracked.)
+Now, can't the existing OT cash token mechanism be used for performing untraceable transfers of these serial numbers?  
 
-In fact, it forces one to ask: Why not use the existing account-based system, since it's functionally identical? Because perhaps there are cases where the existence of explicitly numbered and signed notes from the issuer (versus an account balance) provides additional proof that they have actually issued notes which have then passed beyond their control. Notice the Federal Reserve is never held responsible for fraudulent transactions using their money, though E-Gold is... Why? This is the exact distinction.
+If I wanted to withdraw 10 serial-numbered bars of gold into untraceable cash form, couldn't the server just set aside 10 clams worth of the serial numbers back in the warehouse, and then issue me a matching number of (untraceable) cash tokens?  Then whenever the cash tokens are redeemed again, OT warehouse just removes the same quantity of serial numbers out from circulation. Now those serial numbers are available again for the next withdrawal.
+
+I don't really care what _specific_ serial numbers I get from the warehouse when I redeem the cash notes, as long as the _asset type_ is the same, and the _quantity_ is the same. The exact serial numbers cannot be matched from withdrawal to deposit, only the quantity (since the tokens are blinded and their IDs are different every time they are deposited.)
+
+In fact, if only the quantity is actually being tracked, it forces one to ask: Why not use the existing account-based system, since it's functionally identical? Why store all these signed receipts? Because perhaps there are cases where the existence of explicitly numbered and signed notes from the issuer (versus an account balance) provides additional proof that they have actually issued digital assets which have then passed beyond their control. 
+
+This also more strongly casts the transaction server itself as merely performing warehousing services (which is true) and providing a mechanism for users to circulate warehouse receipts securely amongst themselves. (That is, using the Chaumian cash tokens to serve, functionally, as mere _tokens_ for the actual serial-numbered "bars of gold" being warehoused from the issuer.) 
+
+Why do this? Notice the Federal Reserve is never held responsible for fraudulent transactions using their money, though E-Gold is... Why? This is the exact distinction. Because the Federal Reserve has released their currency into circulation and they have no more control over it. Other entities own it now, and only those entities can be held responsible for storing and circulating it. Whereas E-Gold, the issuer of a currency, has direct control over all of the transactions of their currency -- and therefore they are held responsible for all of those transactions.
 
 **CLEAR TITLE FOR UNIQUE PIECES OF PROPERTY**
 
-Now we can imagine an instrument where EACH serial numbered item in the warehouse actually refers to a DIFFERENT CONTRACT ID EACH TIME! This is useful for attaching clear and transferrable title to unique pieces of property. Of course, you cannot perform a normal withdrawal from such a warehouse, like you would with account-based assets. But you CAN use it for registering, and transferring, clear title of property!
+From all this, now we can imagine an instrument where EACH serial numbered item in the warehouse actually refers to a DIFFERENT CONTRACT ID EACH TIME! This is useful for attaching clear and transferrable title to unique pieces of property. Of course, you cannot perform a normal withdrawal from such a warehouse, like you would with account-based assets. But you CAN use it for registering, and transferring, clear title of property!
 
 Imagine if I have a car, and I want to put it in the "warehouse".  First I draw up a contract describing the car, containing its VIN number, and various other identifying characteristics.  Now (as the car's owner) I upload the contract to the server in order to "register" the existence of this new property. Of course, I am already the owner of the car in reality. Registering it this way, in a commonly trusted registry, just gives me more proof and leverage regarding this fact. My public key is included in the original contract, and I have also signed it with that key. (So only *I* may upload it...)
 
