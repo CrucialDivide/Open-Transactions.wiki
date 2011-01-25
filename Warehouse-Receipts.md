@@ -40,10 +40,11 @@ I think, BTW, that all of the technical properties are the same whether you use 
 
 It seems to me, rather, that the real difference is _legal_, in that it makes a stronger legal distinction (in my non-lawyer opinion) that real digital assets, with serial numbers, have been issued and released into circulation, and that many other entities control them now, and that none of the parties involved, including the issuer or the transaction server, manages any accounts, or has any power to view any of the transactions of any of the other parties.
 
+----------------------------------------------------------
 
 **CLEAR TITLE FOR UNIQUE PIECES OF PROPERTY**
 
-From all this, now we can imagine an instrument where EACH serial numbered item, instead of belonging to an identical group, actually refers to a _different contract ID each time!_ This is not useful for a circulating currency, but it _is_ useful for attaching clear and transferrable title to unique pieces of property.
+From all this, now we can imagine an instrument where EACH serial numbered item, instead of belonging to an identical group, actually refers to a _different contract ID each time._ **This is not useful for a circulating currency, but it _is_ useful for attaching clear and transferrable title to unique pieces of property.**
 
 Imagine if I have a car, and I want to put it in the "warehouse".  First I draw up a contract describing the car, containing its VIN number, and various other identifying characteristics.  Now (as the car's owner) I upload the contract to the server in order to "register" the existence of this new property. Of course, I am already the owner of the car in reality. Registering it this way, in a commonly trusted registry, just gives me more proof and leverage regarding this fact. My public key is included in the original contract, and I have also signed it with that key. (So only *I* may upload it...)
 
