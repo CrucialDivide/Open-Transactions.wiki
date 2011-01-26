@@ -120,7 +120,7 @@ Call @OT_API_GetNym_TransactionNumCount()@ to see how many transaction numbers a
 Call @OT_API_getTransactionNumber()@ to get more numbers when you are running low.
 (All transactions require a transaction number that was specifically issued to you by an OT Server.)
 (Your transaction numbers remain outstanding to you until you close out their actual transactions.)
-(You don't have to juggle these numbers--OT does it automatically--but you _do_ need to make sure you have some, and replenish when they're getting low.)
+You don't have to juggle these transaction numbers--OT does it automatically in your wallet--but you _do_ need to make sure you have some available, and replenish when they're getting low. I recommend just requesting 10 more of them whenever you have less than 5 available. (OT auto-receives all new #s in reply from the server, and stores them in your wallet.)
 
 *Make sure you have the latest intermediary files before doing a transaction:*
 All transactions, in addition to requiring a transaction number, also require a _balance agreement_. (The wallet performs this behind the scenes when you request any transaction.) 
