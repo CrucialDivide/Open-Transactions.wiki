@@ -20,7 +20,7 @@ Featuring:
   * NEW! Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* [[transport|Messaging]] now available.)
   * [[Soon|Future Direction]]: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
   * [[Soon|Future Direction]]: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
-  * [[Soon|Warehouse Receipts]]: Multi-signer Escrow, serial-numbered warehouse receipts, and clear title of property. 
+  * Soon: Multi-signer Escrow, [[serial-numbered warehouse receipts, and property titles|Warehouse Receipts]]. 
  
 Please see the *[[Use Cases]]*, *[[FAQ]]*, *[[Business Cases]]*, *[[Install Notes|Install]]* and the *[[Release Notes]]*  
 
