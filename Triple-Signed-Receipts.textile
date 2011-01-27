@@ -65,16 +65,17 @@ THE SERVER
  - The server gets Alice’s signature acknowledging Bob’s acceptance (when she removes his accept notice from her inbox.)
  - Tthe server will also have Alice AND Bob’s agreement on both of their balances, (and doesn't need to store anything else.)
 
-Not to complicate the above, but on each balance agreement, there is also a list of transaction numbers
-that are still outstanding (signed for) as well as a list of the transactions awaiting approval in the inbox or
-outbox.
+Not to complicate things, but on each of the above (on each balance agreement), there is also:
+ - a list of transaction numbers still outstanding (signed out by the Nym).
+ - a list of pending transactions, and signed receipts, awaiting approval in the inbox.
+ - ...and a similar list of pending outgoings (in the outbox.)
 
-Once a transaction is closed, it will disappear from the next signed receipt, the old receipt can be discarded,
-and the user doesn't haven't sign for it on any future balance agreements.
+Once a transaction is closed, it will be removed from the next signed receipt and the old receipt can be discarded.
+The user no longer has sign off on that transaction number on any future balance agreements.
 
 That's important: If Cheque #45 hits my inbox in the form of a cheque receipt, my wallet only needs to verify against
-the last signed receipt, and if #45 wasn't signed out to me, then I'm not responsible for that cheque. (The signature, by
-itself, is not enough.)
+the last signed receipt. If #45 wasn't signed out to me, then _I'm not responsible for that cheque!_ The signature, by
+itself, is not enough.
 
 *This makes it possible to define the terms of an instrument, to exercise it, to revoke it, or expire it, or determine the
 manner or the number of times by which it shall be negotiated. Nevertheless, parties only need store the _last signed receipt._*
