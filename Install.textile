@@ -1,6 +1,5 @@
 
 
-
 *Open Transactions requires OpenSSL version 1.0.0*.
 
 <pre><code>
@@ -34,7 +33,7 @@ Source code (FYI): [[https://github.com/FellowTraveler/Open-Transactions]]
 
 ------------
 
-*TO BUILD*
+*BUILD the OT LIBRARY and TEST CLIENT*
 
 @cd Open-Transactions && make clean && make rpc@
 
@@ -45,7 +44,7 @@ Source code (FYI): [[https://github.com/FellowTraveler/Open-Transactions]]
 
 ------------
 
-*API*
+*BUILD THE OT API*
 
 To build the API for a specific language, try:
 
