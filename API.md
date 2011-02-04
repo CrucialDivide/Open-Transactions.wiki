@@ -17,8 +17,9 @@ The idea is to make things easy for the cross-platform nature of the API.
 There are descriptive notes for each function below.
 
 To use this API in a C program, include "OTAPI.h" and link to libOTAPI.so.
-(All of the API files are located in the testwallet folder.) You'll also
-want a copy of OTAPI_funcdef.h, but you don't need to include it anywhere.
+(All of the API files are located in the testwallet folder.) 
+
+You'll also want a copy of OTAPI_funcdef.h, but you don't need to include it anywhere.
 
 **For other languages,** use OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for
 each language.
@@ -27,8 +28,8 @@ See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/ma
 If you want a high level interface in C++, include OpenTransactions.h instead
 of OTAPI.h (the interface will be a C++ class instead of C functions.)
 
-If you want to go deeper, OT itself is a [[C++ class library|List of Classes]],
-and you can look at the code in OTAPI.cpp and OpenTransactions.cpp and see exactly
+If you want to go deeper, OT itself is a [[C++ class library|List of Classes]].
+You can look at the code in OTAPI.cpp and OpenTransactions.cpp and see exactly
 how the OT classes are used to accomplish the various functions of this API. I have
 also posted some information on the OT [[Messaging]] protocol.
 
