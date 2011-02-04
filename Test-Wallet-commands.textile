@@ -1,16 +1,14 @@
-Various client projects are in various stages.  How about yours?
 
-To get started, see the [[Install]] page, then come here (current page.)
+To get started, see the [[Install]] page, then come here.
 
 To get started _coding_, see the [[Use Cases]], and the [[OT API|API]].
+(The use cases on this page are available through the API.)
 
 ============================================================
 
 *THE TEST WALLET COMMANDS*
 
-When you run the testwallet, here are the commands available within.
-(These commands are also available programmatically via the [[OT API|API]].)
-
+Command-line testwallet
 *load*         - Load wallet.xml from the data_folder. (Do this first.)
 *stat*         - Display wallet contents.
 
