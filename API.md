@@ -17,7 +17,8 @@ The idea is to make things easy for the cross-platform nature of the API.
 There are descriptive notes for each function below.
 
 To use this API in a C program, include "OTAPI.h" and link to libOTAPI.so.  
-(All of the API files are located in the testwallet folder.) 
+(All of the API files are located in the testwallet folder.) You'll also
+want a copy of OTAPI_funcdef.h, but you don't need to include it anywhere.
 
 **For other languages,** use OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for each language. 
 See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for instructions on building for your language.
