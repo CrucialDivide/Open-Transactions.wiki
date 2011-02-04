@@ -1,6 +1,3 @@
-If you prefer to *_write your own client software using the [[OT API|API]]_* (recommended), 
-then these are the main _Use Cases_ you will want to start with:
-
 *USE CASES for the OT API, described on this page:*
 
 * *(Client software starts up.)* Initialize the library and load the wallet.
