@@ -5,16 +5,27 @@ Also see the [[Install Instructions|Install]] as well as the [[Test Wallet comma
 
 THE API described on this page is also available in many other languages, since Open Transactions uses [[SWIG|http://www.swig.org/]] to auto-generate wrappers. Thus, these functions are available in [[Clojure|https://github.com/johnpeters/otjni/]], [[Java|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Java_using_module]], [[Ruby|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Ruby_nn6]], [[Python|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Python_nn9]], C and Objective-C (below), [[C#|http://www.swig.org/Doc2.0/SWIGDocumentation.html#CSharp]], [[Perl|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Perl5_nn8]], [[PHP|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Php_nn1_3]], [[Tcl|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Tcl_nn6]], [[LISP|http://www.swig.org/Doc2.0/SWIGDocumentation.html#Lisp]], etc...
 
-Integers are passed as int, boolean parameters are passed as int (0 or 1), and everything else is passed as a string, including IDs, long integers, and even objects.  The idea is to make things easy for the cross-platform nature of the API. There are descriptive notes for each function below.
+Integers are passed as int, boolean parameters are passed as int (0 or 1), 
+and everything else is passed as a string, including IDs, long integers, 
+and even objects.  The idea is to make things easy for the cross-platform 
+nature of the API. There are descriptive notes for each function below.
 
-To use this API in a C program, include "OTAPI.h" and link to libOTAPI.so.  (All of the API files are located in the testwallet folder.) 
+To use this API in a C program, include "OTAPI.h" and link to libOTAPI.so.  
+(All of the API files are located in the testwallet folder.) 
 
-**For other languages,** use OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for each language.  See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for instructions on building for your language.
+**For other languages,** use OTAPI.java, OTAPI.pm, OTAPI.py, and so on, 
+for each language. See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for instructions on building for your language.
 
-If you want a high level interface in C++, include OpenTransactions.h instead of OTAPI.h (the interface will be a C++ class instead of C functions.)
+If you want a high level interface in C++, include OpenTransactions.h instead 
+of OTAPI.h (the interface will be a C++ class instead of C functions.)
 
-If you want to go deeper, OT itself is a [[C++ class library|List of Classes]], and you can look at the code in OTAPI.cpp and OpenTransactions.cpp and see exactly how the OT classes are used to accomplish the various functions of this API. I have also posted some information on the OT [[Messaging]] protocol.
-I hope to have all of the classes documented on this Wiki or somewhere soon, but in the meantime, the notes provided here should be a great help to developers...
+If you want to go deeper, OT itself is a [[C++ class library|List of Classes]], 
+and you can look at the code in OTAPI.cpp and OpenTransactions.cpp and see exactly 
+how the OT classes are used to accomplish the various functions of this API. I have 
+also posted some information on the OT [[Messaging]] protocol.
+
+I hope to have all of the classes documented on this Wiki or somewhere soon, but in 
+the meantime, the notes provided here should be a great help to developers...
 
 ```cpp
 
