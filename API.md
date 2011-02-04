@@ -11,24 +11,26 @@ Thus, these functions are available in [[Clojure|https://github.com/johnpeters/o
 
 Integers are passed as int, boolean parameters are passed as int (0 or 1), 
 and everything else is passed as a string, including IDs, long integers, 
-and even objects.  The idea is to make things easy for the cross-platform 
-nature of the API. There are descriptive notes for each function below.
+and even objects.  
+
+The idea is to make things easy for the cross-platform nature of the API. 
+There are descriptive notes for each function below.
 
 To use this API in a C program, include "OTAPI.h" and link to libOTAPI.so.  
 (All of the API files are located in the testwallet folder.) 
 
-**For other languages,** use OTAPI.java, OTAPI.pm, OTAPI.py, and so on, 
-for each language. See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for instructions on building for your language.
+**For other languages,** use OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for each language. 
+See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for instructions on building for your language.
 
-If you want a high level interface in C++, include OpenTransactions.h instead 
+If you want a high level interface in C++, include OpenTransactions.h instead
 of OTAPI.h (the interface will be a C++ class instead of C functions.)
 
-If you want to go deeper, OT itself is a [[C++ class library|List of Classes]], 
-and you can look at the code in OTAPI.cpp and OpenTransactions.cpp and see exactly 
-how the OT classes are used to accomplish the various functions of this API. I have 
+If you want to go deeper, OT itself is a [[C++ class library|List of Classes]],
+and you can look at the code in OTAPI.cpp and OpenTransactions.cpp and see exactly
+how the OT classes are used to accomplish the various functions of this API. I have
 also posted some information on the OT [[Messaging]] protocol.
 
-I hope to have all of the classes documented on this Wiki or somewhere soon, but in 
+I hope to have all of the classes documented on this Wiki or somewhere soon, but in
 the meantime, the notes provided here should be a great help to developers...
 
 ```cpp
