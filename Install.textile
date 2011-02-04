@@ -1,7 +1,6 @@
 
 
 
-
 *Open Transactions requires OpenSSL version 1.0.0*.
 
 <pre><code>
@@ -55,6 +54,7 @@ To build the API for a specific language, try:
 	@make php5@
 	@make perl5@
 	@make ruby@
+	@make c@
 
 Etc. Use @make clean@ between builds.
 
