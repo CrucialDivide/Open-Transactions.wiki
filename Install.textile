@@ -1,5 +1,4 @@
 
-
 *Open Transactions requires OpenSSL version 1.0.0*.
 
 <pre><code>
@@ -56,9 +55,9 @@ To build the API for a specific language, try:
 
 Etc. Use @make clean@ between builds.
 
-See [[API-README|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for full instructions on building the API for the various different languages. (There are more languages available.)
+Get started coding: [[Use Cases]] and then the [[OT API|API]].
 
-If you prefer to *write your own OT client software using this API* (recommended!) then start at the [[Use Cases]] and then the [[OT API|API]].
+See [[API-README|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for full instructions on building the API for the various different languages. (There are more languages available.)
 
 ------------
 
