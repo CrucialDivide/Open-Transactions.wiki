@@ -213,8 +213,8 @@ Here are examples of the transfer multiple:
 "40 Clams ==  20 USD, 12 EUR,   80 BIT" (Transfer multiple: 4)
 "50 Clams ==  25 USD, 15 EUR, 100 BIT" (Transfer multiple: 5)
 
-Next, call @OT_API_AddBasketExchangeItem()@ for each currency type in the basket. You will need to to enter an existing asset account for each currency type (since you are converting in or out, from your basket account, to your asset accounts.)
-Therefore you will call this function once for USD, once for EUR, and once for BIT, in that example.
+Next, call @OT_API_AddBasketExchangeItem()@ for each currency type in the basket. You will need to to pass the asset account ID for an existing asset account, for each currency type (since you are converting in or out, from your basket account, to your asset accounts.)
+Therefore you will call this function once for USD, once for EUR, and once for BIT, in that example, passing in your USD asset acct ID, your EUR asset acct ID, and your Bitcoin asset account ID.
 
 Now that it's all set up, call @OT_API_exchangeBasket()@ to actually message the server and perform the exchange.
 
