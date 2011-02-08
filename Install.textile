@@ -1,4 +1,3 @@
-
 *Open Transactions requires OpenSSL version 1.0.0*.
 
 <pre><code>
@@ -19,7 +18,7 @@ From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowT
 
 	* On FreeBSD (as root):  cd /usr/ports/security/openssl/ && make install clean
 
-For Windows:  [[INSTALL WINDOWS|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
+For Windows:  [[Windows Instructions incl. OpenSSL|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
 </code></pre>
 
 ------------
