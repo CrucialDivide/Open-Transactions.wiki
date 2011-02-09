@@ -1,3 +1,9 @@
+See the [[API]] page for more detailed instructions on each function.
+There you'll find the parameters, the return types... and the notes.
+Also see [[Install]] instructions and the [[Test Wallet commands]].
+
+-------
+
 *USE CASES for the OT API, described on this page:*
 
 * *(Client software starts up.)* Initialize the library and load the wallet.
@@ -24,10 +30,6 @@
 
 
 -------
-
-See the [[API]] page for more detailed instructions on each function.
-There you'll find the parameters, the return types... and the notes.
-Also see [[Install]] instructions and the [[Test Wallet commands]].
 
 *USE CASES for the OT API*
 
