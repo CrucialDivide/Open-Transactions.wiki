@@ -26,7 +26,7 @@ IT'S TIME FOR A BETTER WAY:  **Eliminating the need for account history entirely
 
 As Ian Grigg said, "The receipt _is_ the transaction." 
 
-And more: the receipt is also proof of balance, _and_ proof of which transactions are still outstanding (all others being closed.)
+And more: the receipt is also proof of balance, _and_ proof of which transactions are still outstanding (all others being closed.) The receipt is the "account" itself!
 
 Double-entry bookkeeping was a huge leap forward in the economic progress of the West, as it made it possible for balances to be proven and for fraudulent activity to be rooted out and pinned onto specific people. Unfortunately, as explained above, the storage of transaction history is a necessity for accomplishing this. If you do not have all of the transactions recorded, then you are no longer able to "balance the books".
 
