@@ -1,6 +1,6 @@
-WAREHOUSE RECEIPTS, TITLE OF PROPERTY, and ARBITRATION
+**WAREHOUSE RECEIPTS, TITLE OF PROPERTY, and ARBITRATION**
 
-**INITIAL UNDERSTANDING**
+INITIAL UNDERSTANDING
 
 The current system is account-based, meaning that the instruments always refer to assets that are in some account. (That is, even if you are operating cash-free, with no accounts, there is still a server account somewhere containing the _backing funds_ for your cash. This is a security mechanism.)
 
@@ -14,7 +14,7 @@ As we can see, cheques and cash are very similar, in that they are both merely a
 
 I should also point out that the "account backing" on the server side, when it really comes down to it, is really nothing more than _the signed agreement from the issuer, authorizing a certain amount of a specific currency, as described in its currency contract._
 
-**NOW WE TURN OUR ATTENTION TO WAREHOUSE RECEIPTS...**
+**NOW WE TURN TO WAREHOUSE RECEIPTS...**
 
 What if the backing for the [cheques/cash] was not account based, but rather, was warehouse based?
 
@@ -44,7 +44,7 @@ It seems to me, rather, that the real difference is _legal_, in that it makes a 
 
 ----------------------------------------------------------
 
-**CLEAR TITLE FOR UNIQUE PIECES OF PROPERTY**
+**CLEAR TITLE for UNIQUE PIECES OF PROPERTY**
 
 From all this, now we can imagine an instrument where EACH serial numbered item, instead of belonging to an identical group, actually refers to a _different contract ID each time._ **This is not useful for a circulating currency, but it _is_ useful for attaching clear and transferrable title to unique pieces of property.**
 
@@ -74,7 +74,7 @@ That is, instead of putting a transaction number on the note, which is traceable
 
 Of course, if the server gives _me_ an "untraceable" note for a certain car, and then _you_ deposit it, the server still clearly knows that I transferred it to you! (Even though the server didn't know the actual token ID, it can still clearly see both ends of that transfer. This is because the car itself is unique and can only belong to one person at a time. It I withdrew it, and you deposited it... the untraceable token ID by itself, does us no good...) 
 
-**UNTRACEABLE TRANSFER OF UNIQUE PIECES OF PROPERTY**
+**UNTRACEABLE TRANSFER of UNIQUE PIECES OF PROPERTY**
 
 BUT! If ALL titles being transferred via the cash instrument were additionally transferred using a "title-only interface" (similar to a "cash only interface" that appears in the OT diagrams), where all actual "title exchanges" were performed BY THE SAME ACCOUNT EVERY TIME, then all of those property transfers become untraceable!  In effect, they become bearer coupons to unique pieces of property. Just like any other OT cash, you can see the Nym who withdrew it, and you can see the Nym who deposits it, _but you can't see all the Nyms who had it in between!_
 
@@ -82,11 +82,29 @@ I find it interesting, by the way, that the storage of _unique_ items in these w
 
 ----------------------------------
 
-On the concept of **Arbitration**:
+**ARBITRATION**
 
 Will Strong Encrypton Protect Privacy and Make Government Obsolete?
 
-Quote: "You and I sign a contract. In the contract, we specify a private arbitrator. The contract includes the private arbitrator’s public key. The contract is digitally signed by both you and me. Now, you think I violated the contract. You demand arbitration. The arbitrator rules that I owe you damages. I refuse to pay. The arbitrator writes a brief statement that I agreed to—that he would be the arbitrator of disputes, that he gave a verdict, and that I refused to pay the damages. Digitally signs it and gives it to you. You now have a package. That package consists of the original contract which I digitally signed, so provably I agreed to it, and the arbitrator’s verdict, which he digitally signed, so provably the arbitrator I agreed to, said that I cheated. You may now e-mail that package to anybody else in the industry. — You want the arbitrator who gets the right result at low cost. This is a market mechanism for generating efficient law for the private market."
-(From http://www.independent.org/events/transcript.asp?eventID=20)
+(From http://www.independent.org/events/transcript.asp?eventID=20): "You and I sign a contract. In the contract, we specify a private arbitrator. The contract includes the private arbitrator’s public key. The contract is digitally signed by both you and me. Now, you think I violated the contract. You demand arbitration. The arbitrator rules that I owe you damages. I refuse to pay. The arbitrator writes a brief statement that I agreed to—that he would be the arbitrator of disputes, that he gave a verdict, and that I refused to pay the damages. Digitally signs it and gives it to you. You now have a package. That package consists of the original contract which I digitally signed, so provably I agreed to it, and the arbitrator’s verdict, which he digitally signed, so provably the arbitrator I agreed to, said that I cheated. You may now e-mail that package to anybody else in the industry. — You want the arbitrator who gets the right result at low cost. This is a market mechanism for generating efficient law for the private market."
 
 **What Open Transactions adds to this picture** is that due to the [[Triple-Signed Receipts]] (with a transaction number being "signed out" to a specific Nym as long as its instrument is still outstanding), _such "Verdict" packages can thus be amended and revoked as necessary_, according to their terms. Whether a debt has been paid, an arbiter needs to reverse a mistake, or an instrument is simply old or expired, parties can prove instrument status and validity simply by producing their last signed receipt.
+
+How would this work on OT? 
+
+Alice and Bob agree to terms, and communicate them to the Judge (arbitration service.) The Judge actually issues the contract on the OT server (terms may be encrypted if the parties prefer to keep them private, with the relevant public keys available in the contract.) The Judge uses one of his transaction numbers (#13) to issue the contract onto the server.
+
+From there, Alice and Bob can both download the contract from the server (or a hash of it) and examine it to be sure that the terms and arbitrar are all correctly outlined. (All they need is the contract ID, which is a hash of the contract.)
+
+Once they are satisfied, each submits a new transaction, under a new #, requesting to be bound to the original contract (by ID). For example, Alice burns transaction #24 to sign on, and Bob burns transaction #45. Both request to sign on to the same Contract ID.
+
+As long as the contract remains open, the Judge will have #13 signed out, Alice has #24 signed out, and Bob has #45 signed out. Therefore none of them can claim they aren't responsible for those numbers, since their #s appear on all of their receipts. (Until the Judge decides to RELEASE the contract, which frees the parties, but this also delivers a receipt to them all, containing the Judge's signed request to do so.)
+
+Later there is a dispute about the fulfillment of the agreement (a dispute filed by either party, which causes a dispute receipt to go into the Judge's inbox). Alice says Bob is refusing to do the floor tiles. Next the Judge makes a decision, which also creates a receipt into each party's inbox. He decides that Bob has broken the contract. (Optionally this history can also be stored on the server and queried based on ContractID--some contracts may have publicly available history in this way.)
+
+At this point Alice now has a signed receipt showing the original contract, showing Bob's original request to sign on and his transaction #45 and his signature, and also the Judge's signature on the ruling that Bob violated the agreement, showing the Judge's transaction #13, and of course also showing Alice's #24.
+
+Alice can now present this receipt in any Court, or to any entity, proving the ruling of the arbitration Judge. If Bob wishes to disprove her to the same entity (or on a registry somewhere), all he must do is produce a newer receipt showing that he's not responsible for #45.
+
+Of course if the Judge is an entity with little credibility, then no one may care whether the number is on Bob's receipt or not. Bob may also optionally remove the number from his future transaction statements by disputing the ruling, but he cannot get away with this, since the same dispute process would undoubtably drop a receipt into the inboxes of all concerned parties, so they'd all have his signature on the dispute request. Later any of them could produce this in order to prove what happened.
+ 
