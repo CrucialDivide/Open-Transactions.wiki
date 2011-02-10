@@ -18,7 +18,7 @@ Also see [[Install]] instructions and the [[Test Wallet commands]].
 * *Write a cheque* (or invoice)
 * *Send a Message* to another user (via the server, encrypted to the recipient's public key.)
 * *Deposit a cheque*
-* *Withdraw cash*
+* *Withdraw cash* . . . . <==== UNTRACEABLE DIGITAL CASH!!
 * *Deposit cash*
 * Withdraw Voucher
 * *Account-to-Account Transfer*
