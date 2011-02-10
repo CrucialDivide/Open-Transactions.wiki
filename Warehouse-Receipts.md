@@ -1,3 +1,5 @@
+WAREHOUSE RECEIPTS, TITLE OF PROPERTY, and ARBITRATION
+
 **INITIAL UNDERSTANDING**
 
 The current system is account-based, meaning that the instruments always refer to assets that are in some account. (That is, even if you are operating cash-free, with no accounts, there is still a server account somewhere containing the _backing funds_ for your cash. This is a security mechanism.)
@@ -77,3 +79,14 @@ Of course, if the server gives _me_ an "untraceable" note for a certain car, and
 BUT! If ALL titles being transferred via the cash instrument were additionally transferred using a "title-only interface" (similar to a "cash only interface" that appears in the OT diagrams), where all actual "title exchanges" were performed BY THE SAME ACCOUNT EVERY TIME, then all of those property transfers become untraceable!  In effect, they become bearer coupons to unique pieces of property. Just like any other OT cash, you can see the Nym who withdrew it, and you can see the Nym who deposits it, _but you can't see all the Nyms who had it in between!_
 
 I find it interesting, by the way, that the storage of _unique_ items in these warehouses, must lend some weight to the legal argument that _serial-numbered_ items can also be stored in such warehouses.
+
+----------------------------------
+
+On the concept of **Arbitration**:
+
+Will Strong Encrypton Protect Privacy and Make Government Obsolete?
+
+Quote: "You and I sign a contract. In the contract, we specify a private arbitrator. The contract includes the private arbitrator’s public key. The contract is digitally signed by both you and me. Now, you think I violated the contract. You demand arbitration. The arbitrator rules that I owe you damages. I refuse to pay. The arbitrator writes a brief statement that I agreed to—that he would be the arbitrator of disputes, that he gave a verdict, and that I refused to pay the damages. Digitally signs it and gives it to you. You now have a package. That package consists of the original contract which I digitally signed, so provably I agreed to it, and the arbitrator’s verdict, which he digitally signed, so provably the arbitrator I agreed to, said that I cheated. You may now e-mail that package to anybody else in the industry. — You want the arbitrator who gets the right result at low cost. This is a market mechanism for generating efficient law for the private market."
+(From http://www.independent.org/events/transcript.asp?eventID=20)
+
+**What Open Transactions adds to this picture** is that due to the [[Triple-Signed Receipts]] (with a transaction number being "signed out" to a specific Nym as long as its instrument is still outstanding), _such "Verdict" packages can thus be amended and revoked as necessary_, according to their terms. Whether a debt has been paid, an arbiter needs to reverse a mistake, or an instrument is simply old or expired, parties can prove instrument status and validity simply by producing their last signed receipt.
