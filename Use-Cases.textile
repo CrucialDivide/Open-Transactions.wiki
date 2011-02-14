@@ -1,6 +1,9 @@
 See the [[API]] page for more detailed instructions on each function.
 There you'll find the parameters, the return types... and the notes.
-Also see [[Install]] instructions and the [[Test Wallet commands]].
+Also see the [[Install]] instructions and the [[Test Wallet commands]].
+
+I will be very responsive to developer needs and questions regarding the OT API,
+so I encourage you to play with the software and contact me anytime.
 
 -------
 
@@ -262,6 +265,9 @@ Once an offer goes onto the market, multiple trades may occur between it and the
 An API function is coming soon for checking status of markets, offers, and trades, and also for canceling them.
 
 ----------------------
+
+I will be very responsive to developer needs and questions regarding the OT API,
+so I encourage you to play with the software and contact me anytime.
 
 See also:
 [[The OT API|API]]
