@@ -53,7 +53,7 @@ To build the API for a specific language, try:
 	@make ruby@
 	@make c@
 
-Etc. Use @make clean@ between builds.
+Etc. (Do this in the "Open-Transactions" main folder.) Use @make clean@ between builds.
 
 *Developer resources:* 
 [[OT API|API]] -- All the API calls, with detailed notes.
