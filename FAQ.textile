@@ -10,12 +10,16 @@ Here's an intro "article on digital cash":http://jya.com/nsamint.htm
 
 **EXPLAIN THE DIFFERENCE BETWEEN "NUMBERED ACCOUNTS" and "UNTRACEABLE" and "ANONYMOUS"**
 
-The accounts are *numbered* (they are PGP keys) so in this respect, they are *pseudonymous*. Obviously you can create many of these, and you can do it over Tor, so your identity can be completely obscured already. But wait, there's more...
+The accounts are *numbered* (they are PGP keys) so in this respect, they are *pseudonymous* (meaning, transactions can be tied to each other, but not to your real-life identity, presuming you use I2P or Tor.) The benefits of pseudo-anonymity are that your online Pseudonym (or "Nym") has the potential to gain reputation over time, and also, that "many more instruments":https://github.com/FellowTraveler/Open-Transactions/wiki/Instruments become possible when using accounts: Cheques, transfers, payment plans, markets with trades, etc. ("See the diagram":http://opentransact.nevermeta.com/OT-Pseudonym-Instruments.jpg)
 
-*The digital cash is untraceable.* Meaning, the server can see that account# 38272 exchanged a token, but it doesn't know what withdrawal the token originally came from, and it won't know where and when it is eventually spent. (Because the token was blinded when the server first issued it.) 
-In fact, it doesn't even know if he's just exchanging the same token over and over again because he's bored. (To learn more about the mathematics, google about Chaumian blinding.)
+Whether you use an account or not, *The digital cash instrument itself is always untraceable, either way.* Meaning, the server can see that account# 38272 exchanged a token, but it doesn't know what withdrawal the token originally came from, and it won't know where and when it will eventually be spent. (Because tokens are blinded when the server signs them, and the server only sees a token's ID after it has been redeemed.)
+In fact, the server doesn't even know if you're just exchanging the same token over and over again because you're bored. (To learn more about the mathematics, google about "Chaumian blinding".)
 
-_Then by adding an HTTPS interface, *you gain full anonymity for cash token exchanges*_ (as long as the user connects over Tor). But of course, in this case the user doesn't have access to accounts, cheques, transfers, or cashier's cheques, since he is now operating *"cash-only".* 
+_Then by adding an HTTPS cash-only interface (for token exchange), *you gain full anonymity*_ (as long as the user connects over I2P). But of course, in this case the user cannot use accounts, cheques, transfers, or cashier's cheques, since he is now operating *"cash-only".* 
+
+By full anonymity, I mean that all token exchanges, while already untraceable between the parties, are now additionally mixed with _all of the other users'_ token exchanges (which are also being performed at the same cash-only interface), since _the same account is used for all of them_ (a dummy server Nym). There is no record of any account balance changing, since no asset account is involved... plus, the token exchange cannot be tied to any other transactions for your Nym, since a shared, common Nym is being used for _all_ exchanges... finally, real-life identity cannot be tied to the server when connecting over an anonymous network.
+
+If the OT server itself is also running on a network such as I2P, then even the server may hide its identity and location, if it so chooses. Issuers may do the same, but this does not solve issues of trust.
 
 ==<hr />==
 
@@ -33,9 +37,10 @@ The other digital financial instruments are much the same as their paper equival
 - digital *cash* (Like a real cash withdrawal. Funds are transferred to bank, who then issues blinded, untraceable, bearer certificates),
 *New: 2-way trades and re-occurring billing* are also now functional!
 
-*Remember, _physical_ cash is not the actual value, it is only a transfer mechanism.* YOU have to trust your government that your physical cash is BACKED with real value. (Whether that is gold, or silver, or "their full faith and credit" or whatever they claim that their currency is backed with.)
+*Remember, _physical_ cash is not the actual value, it is only a transfer mechanism.* YOU have to trust your government that your physical cash is backed with real value. (Whether that is gold, or silver, or "their full faith and credit" or whatever they claim that their currency is backed with.)
 
-*_Digital_ cash is ALSO NOT actual value, it is ONLY a transfer mechanism.* YOU have to trust the issuer of that cash, and the contract he used to issue it, if it is backed with real value.  And that is why Open Transactions is designed as best possible to distribute risk across multiple issuers (through basket currencies) as well as distributing risk in other ways (across multiple transaction servers, across a diversity of jurisdictions, etc)
+*_Digital_ cash is ALSO NOT actual value, it is ONLY a transfer mechanism.* YOU have to trust the issuer of that cash, and the contract he used to issue it, and decide whether you trust that it is backed with real value. There is no escaping this basic fact (of electronic trading of any good) -- _someone_ has to store the actual gold, or whatever it is, that supplies the actual backing value to the currency.
+And that is why Open Transactions is designed as best possible to distribute risk across multiple issuers (through basket currencies) as well as distributing risk in other ways (across a federation of transaction servers, across a diversity of jurisdictions, etc)
 
 _In Open Transactions, anyone can issue a currency. But the *users* still decide *what they want to trade* and *who they want to trust.*_
 
@@ -44,16 +49,19 @@ _In Open Transactions, anyone can issue a currency. But the *users* still decide
 *So I can just give myself 1000000000000 Weaselbucks and then I can pay you in weaselbucks?
 Maybe I just don't get it.*
 
+Most users will _not_ issue any currency -- they will merely trade in established currencies, or baskets of those currencies. But anyone _could_ issue a currency if he wanted to -- the market ultimately decides which currencies actually get used. *Most likely the currency he chooses to trade in will be some sort of Pecunix or other digital gold currency, not weaselbucks.*
+
+In Open Transactions, an issuer can make his currency available on his choice of transaction servers (as many as he wants.) A single currency can also have multiple issuers, via using basket currencies. Users may choose to distribute their funds across a multiplicity of servers in a diversity of locations. A user's wallet software could even be written to have a list of servers, and do this distribution automatically. 
+
 Imagine an eco-system with various different entities...
 
-Open Transactions is the software itself. It's what would be running on the *transaction server.* Whereas the *issuer* is a different entity. Anyone can connect to a transaction server and issue a currency. MOREOVER, there will be a *multiplicity* of issuers _and_ transaction servers, all operating in a *diversity* of jurisdictions.
+Open Transactions is the software for the *transaction server.* 
 
-To answer your question:
-Most users will _not_ issue any currency -- they will merely trade in established currencies, or baskets of those currencies. But anyone _could_ issue a currency if he wanted to -- the market decides which currencies to trade in.
+Anyone choosing to act as an *issuer* could connect to such a transaction server and issue a currency. (Or even operate his own server.)
 
-In Open Transactions, a user can distribute his currency across multiple issuers (through basket currencies), and he can distribute his funds across multiple servers (using his wallet software.) *Most likely the currency he chooses to trade in will be some sort of Pecunix or other digital gold currency, not weaselbucks.*
+MOREOVER, there will be a _multiplicity_ of issuers _and_ transaction servers, all operating in a _diversity_ of jurisdictions. This is like the concept of "Federated Software" such as that proposed by the Diaspora project. 
 
-There are other entities in this eco-system as well. The *exchange* companies in the local markets perform the work of exchanging digital currencies for the local "coin of the realm." (Exchangers always pop up wherever there are multiple currencies. In fact, you could buy chinese video game money right now, if you wanted to.) 
+There are other entities in this eco-system as well. The *exchange* companies in the local markets perform the work of exchanging digital currencies for the local "coin of the realm." (Exchangers always pop up wherever there are multiple currencies. In fact, you could buy chinese video game money right now, if you wanted to.) The exchanger, for you, might be your local coin shop.
 
 Digital currencies such as Pecunix, E-Gold (or Bitcoin) could all be used as backing for currencies issued on Open Transactions. It's all up to the issuer, who may or may not also be one of those entities. Users will take advantage of baskets in order to distribute risk across their favorite issuers.
 
@@ -117,28 +125,23 @@ Update: The Spent Token Database is now operational as well!
 
 *HOW DOES THIS COMPARE TO BITCOIN?*
 
-Biggest advantage of Bitcoin, IMO:
-* Decentralized and distributed.
+Bitcoin cannot be used for issuing commodity-backed currencies. On Open Transactions, anyone can issue a new currency by drawing up the "currency contract":https://github.com/FellowTraveler/Open-Transactions/wiki/Sample-Currency-Contract and signing it. _Any_ asset type can be issued in such a contract.
 
-Unlike Bitcoin, Open Transactions still has a client and a server, but it is still designed to distribute risk as best as possible, using wallet software to distribute accounts across multiple servers, using basket currencies to distribute risk across different issuers, etc. Whereas Bitcoin is fully distributed, as far as I know. 
+A transaction server like Open Transactions also makes possible various different instruments, such as cheques, vouchers, markets, and especially untraceable digital cash.
 
-With OT, in my opinion, *this will happen first on the client side.* An OT client could be written that is simultaneously a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/wallet/anonymous-node side where all these sorts of technologies will start to be tied together.
+Bitcoin is more properly termed a commodity than a currency. Bitcoin could actually be used as backing for a currency issued on an Open Transactions server. In many ways Bitcoin would be ideal for this purpose, since it is fully decentralized and distributed, cannot be counterfeited, and since Bitcoin reserves are publicly-auditable. 
 
-I would like to see the server side of OT become completely distributed as well. However, remember that even Tor has directory servers, as well as special bridge nodes and relay nodes. An Open Transactions server would be a simliar service, and could even help solve problems of resource allocation on such anonymous networks.
+OT clients will end up as p2p software, since they derive benefits from comparing notes on the servers. An OT client could be written that is simultaneously a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/wallet/anonymous-node side where all these sorts of technologies will start to be tied together.
 
-Another advantage of Bitcoin: 
-* Currency backing cannot be counterfeited.
+I would like to see the server side of OT become completely distributed as well. However, I expect that in the near future this picture will more closely resemble a federated system such as that proposed by Diaspora. Remember that even Tor has directory servers, as well as special bridge nodes and relay nodes. An Open Transactions server would be a similar service, and could run hidden on an anonymous network, and could even profit while doing so, since OT makes anonymous profits possible. More importantly, this means that digital cash software like OT can help solve problems of resource allocation on anonymous networks.
 
 Bitcoin is curiously similar to gold -- perfectly fungible, stores value in some esoteric way (so far), can't be counterfeited, can't be printed en masse by national governments...
-
 
 Disadvantages of Bitcoin:
 * More traceable (then again not EVERY instrument has to be untraceable)
 * No choice of backing
 
-
 With Bitcoin you can't choose to issue a currency based on gold, or based on silver, or based on a basket of dollars, bitcoins, and gold. You are restricted to one backing: computing power. This is all well and good, and in fact I think it's a really cool idea, but it also means that there will still be a demand for software that allows people to issue specific currency contracts and trade in them--especially if they have the option to do so untraceably.
-
 
 *One user from the Bitcoin forum had this idea:*
 Blinded cash issuers (using for example this system) and the bitcoin system could make a pretty good combination.  It could be similar to how private banks kept gold reserves and issued bank notes:
