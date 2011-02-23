@@ -17,9 +17,9 @@ In fact, the server doesn't even know if you're just exchanging the same token o
 
 _Then by adding an HTTPS cash-only interface (for token exchange), *you gain full anonymity*_ (as long as the user connects over I2P). But of course, in this case the user cannot use accounts, cheques, transfers, or cashier's cheques, since he is now operating *"cash-only".* 
 
-By full anonymity, I mean that all token exchanges, while already untraceable between the parties, are now additionally mixed with _all of the other users'_ token exchanges (which are also being performed at the same cash-only interface), since _the same account is used for all of them_ (a dummy server Nym). There is no record of any account balance changing, since no asset account is involved... plus, the token exchange cannot be tied to any other transactions for your Nym, since a shared, common Nym is being used for _all_ exchanges... finally, real-life identity cannot be tied to the server when connecting over an anonymous network.
+By full anonymity, I mean that all token exchanges, while already untraceable between the parties, are now additionally mixed with _all of the other users' token exchanges_ (which are also being performed at the same cash-only interface), since _the same user account is used for all of them_ (a dummy server Nym). There is also no record of any account balance changing, since no asset account is needed to exchange a token... plus, the token exchange cannot be tied to any other transactions for your Nym, since a shared, common Nym is being used for all exchanges... finally, real-life identity is hidden when connecting over an anonymous network. Here's a "diagram":http://opentransact.nevermeta.com/OT-Anon-CashOnly.jpg
 
-If the OT server itself is also running on a network such as I2P, then even the server may hide its identity and location, if it so chooses. Issuers may do the same, but this does not solve issues of trust.
+If the OT server itself is running on a network such as I2P, then the server may also hide its identity and location, if it so chooses. Issuers may do the same. (Of course, this does not solve issues of trust.)
 
 ==<hr />==
 
@@ -49,9 +49,9 @@ _In Open Transactions, anyone can issue a currency. But the *users* still decide
 *So I can just give myself 1000000000000 Weaselbucks and then I can pay you in weaselbucks?
 Maybe I just don't get it.*
 
-Most users will _not_ issue any currency -- they will merely trade in established currencies, or baskets of those currencies. But anyone _could_ issue a currency if he wanted to -- the market ultimately decides which currencies actually get used. *Most likely the currency he chooses to trade in will be some sort of Pecunix or other digital gold currency, not weaselbucks.*
+Most users will _not_ issue any currency -- they will merely trade in established currencies, or baskets of those currencies. But anyone _could_ issue a currency if he wanted to -- and the market ultimately decides which currencies actually get used. *Most likely the currency people will choose to trade in will be some sort of Pecunix or other digital gold currency, not "weaselbucks."*
 
-In Open Transactions, an issuer can make his currency available on his choice of transaction servers (as many as he wants.) A single currency can also have multiple issuers, via using basket currencies. Users may choose to distribute their funds across a multiplicity of servers in a diversity of locations. A user's wallet software could even be written to have a list of servers, and do this distribution automatically. 
+In Open Transactions, you can issue a currency onto multiple transaction servers (as many as you want.) A single currency can also have multiple issuers (via using basket currencies.) Users may choose to distribute their funds across a multiplicity of servers in a diversity of locations. A user's wallet software could even be written to have a list of servers, and do this distribution automatically. 
 
 Imagine an eco-system with various different entities...
 
@@ -61,7 +61,7 @@ Anyone choosing to act as an *issuer* could connect to such a transaction server
 
 MOREOVER, there will be a _multiplicity_ of issuers _and_ transaction servers, all operating in a _diversity_ of jurisdictions. This is like the concept of "Federated Software" such as that proposed by the Diaspora project. 
 
-There are other entities in this eco-system as well. The *exchange* companies in the local markets perform the work of exchanging digital currencies for the local "coin of the realm." (Exchangers always pop up wherever there are multiple currencies. In fact, you could buy chinese video game money right now, if you wanted to.) The exchanger, for you, might be your local coin shop.
+There are other entities in this eco-system as well. The *exchange* companies in the local markets perform the work of exchanging digital currencies for the local "coin of the realm." The exchanger, for you, might be your local coin shop. (Exchangers _always_ pop up wherever there are multiple currencies. You could even buy chinese video game money right now, if you wanted to.) 
 
 Digital currencies such as Pecunix, E-Gold (or Bitcoin) could all be used as backing for currencies issued on Open Transactions. It's all up to the issuer, who may or may not also be one of those entities. Users will take advantage of baskets in order to distribute risk across their favorite issuers.
 
