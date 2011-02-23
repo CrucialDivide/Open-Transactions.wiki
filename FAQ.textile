@@ -17,9 +17,9 @@ In fact, the server doesn't even know if you're just exchanging the same token o
 
 _Then by adding an HTTPS cash-only interface (for token exchange), *you gain full anonymity*_ (as long as the user connects over I2P). But of course, in this case the user cannot use accounts, cheques, transfers, or cashier's cheques, since he is now operating *"cash-only".* 
 
-By full anonymity, I mean that all token exchanges, while already untraceable between the parties, are now additionally mixed with _all of the other users' token exchanges_ (which are also being performed at the same cash-only interface), since _the same user account is used for all of them_ (a dummy server Nym). There is also no record of any account balance changing, since no asset account is needed to exchange a token... plus, the token exchange cannot be tied to any other transactions for your Nym, since a shared, common Nym is being used for all exchanges... finally, real-life identity is hidden when connecting over an anonymous network. Here's a "diagram":http://opentransact.nevermeta.com/OT-Anon-CashOnly.jpg
+By full anonymity, I mean that all token exchanges, while already untraceable between the parties, are now additionally mixed with _all of the other users' token exchanges_ (which are also being performed at the same cash-only interface), since _the same user account is used for all of them_ (a dummy server Nym). There is also no record of any account balance changing, since no asset account is needed to exchange a token... and your real-life identity is hidden when connecting over an anonymous network. Here's a "diagram":http://opentransact.nevermeta.com/OT-Anon-CashOnly.jpg of the fully-anonymous operation of OT.
 
-If the OT server itself is running on a network such as I2P, then the server may also hide its identity and location, if it so chooses. Issuers may do the same. (Of course, this does not solve issues of trust.)
+If the OT server itself is running on a network such as I2P, then the server may also choose to hide its identity and physical location, if it so chooses. Issuers may do the same. (Of course, this does not solve issues of trust.)
 
 ==<hr />==
 
