@@ -2,7 +2,7 @@
 
 > Is this the *real* stuff? With blinded tokens? As in, invented by David Chaum?
 
-Yes, Open Transactions provides a full and working implementation of Chaumian blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in his __Lucre__ project.  You can read more about it here:  "The Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
+Yes, Open Transactions provides a full and working implementation of Chaumian blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in his "Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
 
 Here's an intro "article on digital cash":http://jya.com/nsamint.htm
 
