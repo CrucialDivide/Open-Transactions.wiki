@@ -236,9 +236,9 @@ Open Transactions has definitely adopted the *"Ricardian Contract":http://iang.o
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _eCache_?*
 
-*eCache* is an actual, anonymous internet bank, whereas Open Transactions is the _sort of software_ that such a bank might run.
+*eCache* is an actual, anonymous internet bank, whereas Open Transactions is the _sort of software_ that such a bank might run. (As a library, OT has many more uses than this, but this is a pretty good description for the OT server software.)
 
-As far as I know, eCache supports a *"Tor / HTTPS, Cash-Only Interface" like the one described below,* and their users exchange bearer tokens through it, *backed in gold* and other precious metals.
+As far as I know, eCache supports a *"Tor / HTTPS, Cash-Only Interface" like the one described in this FAQ,* and their users exchange bearer tokens through it, *backed in gold* and other precious metals.
 
 (What actual software they use over at eCache, and their math implementation, I have no idea -- I haven't seen their code.)
  
