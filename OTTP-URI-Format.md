@@ -18,7 +18,7 @@ The web server need not know the account number or Nym of the user.  It's import
 
 ex.  `OTTP://src=^MAINACCOUT;dst=23j324jjkuyoi23fsd;amt=1234.44`
 
-this also exposes the user to IP tracing because the web site can simply correlate payments and web usage and link the records.  Thus security features such as Tor and time-deferment of payment can be employed.  NAMES can also be dependent on the REFERRER domain (the web site they live in) , as for instance the user may want a default account for one web site and a default account for another.
+this also exposes the user to IP tracing because the web site can simply correlate payments and web usage and link the records.  Thus security features such as Tor and time-deferment of payment can be employed.  NAMES can also be dependent on the REFERRER domain (the web site they live in) , as for instance the user may want a default account for one web site and a default account for another.  It should be noted however, that in order to maintain security the** Server and the Web Site should be different, unrelated parties**.
 
 
 
