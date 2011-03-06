@@ -6,9 +6,7 @@ USE CASES:
 
 a link should be able to perform the following:
 
-1.  Send a Nym a Message.  ex.  OTTP://nym=123fae34sdfsd3rsfsd;msg="hello world!"
-
-2.  Transfer funds. ex.  OTTP://src=234jjk234kj234jk23l423;dst=34nnskfsdui923jkwekrjfsd;amt=234.344
-also supports 'default' accounts which are set in the GUI
+1 Send a Nym a Message.  ex.  OTTP://nym=123fae34sdfsd3rsfsd;msg="hello world!"
+2 Transfer funds. ex.  OTTP://src=234jjk234kj234jk23l423;dst=34nnskfsdui923jkwekrjfsd;amt=234.344.  also supports 'default' accounts which are set in the GUI, so the web app does not have to specify what the src account is.
 
 
