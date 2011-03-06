@@ -35,4 +35,4 @@ This also means that the server can have expiring and rotating Mint files, usefu
 This also means that the server can give different token keys to one user that it gives to another, thus breaking untraceability.  ONE EASY VERIFICATION MECHANISM TO PREVENT THIS is for users to COMPARE the public mint files that they store in their wallets. This is the sort of client-side stuff that I haven't really explored deeply enough in thought (yet).  If the wallets are also anonymous network nodes and/or clients, then it seems they are all connected anyway, so why wouldn't they share public mint files as a way of keeping the servers clean? The nodes would derive a benefit from this.  Any user COULD do this himself, in fact. Just create multiple user accounts from multiple VPN locations, and compare the public minting keys.
  
 
-> any chance you could write a sequence diagram for how this process works?  [[http://www.ibm.com/developerworks/rational/library/3101.html]]
+> any chance you could write a sequence diagram for how this process works? 
