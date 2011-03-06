@@ -16,7 +16,7 @@ ex. `OTTP://src=SRCACCOUNT;dst=DSTACCOUNT;amt=123.44;msg=<div><h1>You are about 
 
 The web server need not know the account number or Nym of the user.  It's important to allow for this functionality in order to support anonymity, as web site owners can then link an account with a IP address and other identifiable information.  Also it is possible to have a OTTP link that performs simple actions like payment or account transfer, without any prior knowledge about the user.   The links themselves can refer to a NAME (discussed also in [[GUI Notes]]) , which is set in a variety of ways in the GUI (often times by default).  Thus links do not have to contain specific Account numbers.
 
-ex.  OTTP://src=^MAINACCOUT;dst=23j324jjkuyoi23fsd;amt=1234.44
+ex.  `OTTP://src=^MAINACCOUT;dst=23j324jjkuyoi23fsd;amt=1234.44`
 
 this also exposes the user to IP tracing because the web site can simply correlate payments and web usage and link the records.  Thus security features such as Tor and time-deferment of payment can be employed.  NAMES can also be dependent on the REFERRER domain (the web site they live in) , as for instance the user may want a default account for one web site and a default account for another.
 
