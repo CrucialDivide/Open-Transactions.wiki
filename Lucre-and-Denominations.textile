@@ -33,6 +33,55 @@ So it turned out that denominations were necessary, but that cut-and-choose was 
 This also means that the server can have expiring and rotating Mint files, useful for expiring tokens and therefore keeping the spent token database manageable.
 
 This also means that the server can give different token keys to one user that it gives to another, thus breaking untraceability.  ONE EASY VERIFICATION MECHANISM TO PREVENT THIS is for users to COMPARE the public mint files that they store in their wallets. This is the sort of client-side stuff that I haven't really explored deeply enough in thought (yet).  If the wallets are also anonymous network nodes and/or clients, then it seems they are all connected anyway, so why wouldn't they share public mint files as a way of keeping the servers clean? The nodes would derive a benefit from this.  Any user COULD do this himself, in fact. Just create multiple user accounts from multiple VPN locations, and compare the public minting keys.
- 
 
-> any chance you could write a sequence diagram for how this process works? 
+-----------------------
+ 
+*any chance you could write a sequence diagram for how this process works?*
+
+In Open Transactions, when the client software withdraws cash, it constructs blinded prototokens and sends them to the server. The server debits the asset account, signs the prototokens, and then sends those tokens back to the client, who unblinds them. (Now they are now ready to spend.)
+
+If you are an anonymous user connecting over Tor, then this step will occur through one of the server's exchange accounts, over an HTTPS interface specially set up for cash exchanges. (Meaning, you don't even need to have an account.)
+
+Later, when the token is spent, the payee deposits it into his own account at the server. (Or exchanges it.) When he does, the server sees the Token ID for the *first time; it has no way of tracing it back to the withdrawal.* The server then stores the token ID into a spent token database, in order to prevent double-spending of the token.
+
+You can see the full progression of the blinding code if you look here:
+
+
+1) WITHDRAW (CREATE) PROTOTOKENS
+OTClient.cpp: 
+else if (OTClient::notarizeWithdrawal == requestedCommand) // NOTARIZE WITHDRAWAL
+
+2) SIGN PROTOTOKENS
+OTServer.cpp:  
+void OTServer::NotarizeWithdrawal(OTPseudonym & theNym, 
+OTAccount  theAccount, OTTransaction & tranIn, OTTransaction & tranOut)
+
+3) UNBLIND TOKENS
+OTClient.cpp:  
+void OTClient::ProcessWithdrawalResponse(OTTransaction & theTransaction,
+OTServerConnection & theConnection, OTMessage & theReply)
+
+
+[The tokens are ready to spend now, and untraceable. Later, the client
+spends some tokens, by passing them to another wallet user. That payee
+deposits the tokens to verify them (perhaps immediately withdrawing
+again, if he just wants to exchange them for new ones.) The server has
+no way of knowing where the tokens came from, since they were blinded
+when they were issued. The server also has no way of knowing if the
+tokens represent a new payment to me from someone else, or if I am
+just exchanging and re-exchanging tokens that I already had, perhaps
+to fix an approaching expiration date. Below this point, that payee is
+now the client, since he now has the tokens...]
+
+
+4) DEPOSIT TOKENS (IN PURSE)
+OTClient.cpp: 
+else if (OTClient::notarizePurse == requestedCommand) // NOTARIZE PURSE (deposit)
+
+5) VERIFY TOKENS
+OTServer.cpp:  
+void OTServer::NotarizeDeposit(OTPseudonym & theNym, OTAccount & theAccount, 
+OTTransaction & tranIn, OTTransaction & tranOut)
+
+*Also I suggest reading the OTToken and OTMint classes to see the actual 
+Lucre calls being made.*
