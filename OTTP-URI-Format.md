@@ -25,7 +25,7 @@ this also exposes the user to IP tracing because the web site can simply correla
 
 FILETYPES
 
-also, some file types in hyperlinks will trigger the gui.  for instance, checks, cash, vouchers can be embedded as files in web pages and be picked up automatically when clicked.  ie. The voucher will be downloaded as a file, the GUI will pick it up, prompt the user, and inform the user the voucher has been processed.  This also suggests another important usage: Web Servers will be generating vouchers, checks, cash and other instruments so these functions need to be available to web scripting languages such as PHP.
+also, some file types in hyperlinks will trigger the gui.  for instance, checks, cash, vouchers can be embedded as files in web pages(or attached to emails) and be picked up automatically when clicked.  ie. The voucher will be downloaded as a file, the GUI will pick it up, prompt the user, and inform the user the voucher has been processed.  This also suggests another important usage: Web Servers will be generating vouchers, checks, cash and other instruments so these functions need to be available to web scripting languages such as PHP.
 
 this means we need a special file type suffix and that suffix needs to be associated with the GUI application.
 
