@@ -26,7 +26,7 @@ The INBOX is a LEDGER. (Used for receiving incoming transfers and receipts.)
 The OUTBOX is a LEDGER. (Used for outgoing transfers.)
 The NYMBOX is a LEDGER. (Used for receiving messages and for receiving new transaction numbers.)
 
-A ledger is also constructed to send to the server, whenever you need to signal acceptance or rejection of specific transactions that are sitting in your inbox.
+A ledger is also constructed by the wallet, to send to the server, whenever you need to signal acceptance or rejection of specific transactions that are sitting in your inbox.
 
 ---------------------------------
 
