@@ -47,7 +47,7 @@ For example, if I'm responsible for transaction #14, then I have to sign for it 
 
 But once I actually write a cheque using #14, my wallet will remove #14 from my AVAILABLE list. (It's still in my RESPONSIBLE FOR list.) Then once the cheque is deposited by the recipient, the OT Server will also remove #14 from my AVAILABLE list. (It's still on my RESPONSIBLE FOR list on the server side at this point as well.)
 
-Once I process in my inbox and accept the cheque receipt for #14, then the server will remove #14 from my RESPONSIBLE FOR list (I no longer have to sign for that number; I'm free of it.) Once my wallet receives the successful server reply regarding this, my wallet will then also remove #14 from my RESPONSIBLE FOR list.
+Once I process my inbox and accept the cheque receipt for #14, then the server will remove #14 from my RESPONSIBLE FOR list (I no longer have to sign for that number; I'm free of it.) Once my wallet receives the successful server reply regarding this, my wallet will then also remove #14 from my RESPONSIBLE FOR list.
 
 -------------------------------------
 
