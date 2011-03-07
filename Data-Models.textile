@@ -19,6 +19,7 @@ Each ASSET ACCOUNT has 1 ASSET TYPE (the currency contract), 1 SERVER (the serve
 A LEDGER stores a list of TRANSACTIONS.
 
 A TRANSACTION stores a list of TRANSACTION ITEMS.
+Currently any transaction has two items: the transaction's main item (deposit, withdrawal, etc), as well as the balance agreement item (balance agreement must be successful or the transaction will be rejected.)
 
 ---------------------------------
 
