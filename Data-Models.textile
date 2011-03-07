@@ -6,7 +6,9 @@ WALLETS HAVE:
   any number of ASSET CONTRACTS (asset types)
   any number of ASSET ACCOUNTS (where funds go)
 
-A NYM may be registered at any SERVER, and will have the same Nym ID (and public key) on every server.
+A NYM may be registered at any SERVER, and will have the same NYM ID (and public key) on every server.
+
+An ASSET CONTRACT may be registered at any SERVER, and will have the same ASSET TYPE ID on every server.
 
 A NYM may create many ASSET ACCOUNTS on any SERVER. An Asset Account lives on a single server.
 
