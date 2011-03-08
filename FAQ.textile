@@ -274,7 +274,7 @@ OT, at a basic level, _is_ client/server. (There must be a signer in order to ha
 
 *However, OT will end up with P2P Clients and Federated Servers. Here's why:*
 
-On the server side, my vision for OT is of *FEDERATED servers, similar to DIASPORA or the FREEDOM BOX*. That is, many servers, operated by separate entities, forming a single eco-system for all, but with no central point of failure. Just like Diaspora.
+On the server side, my vision for OT is of *FEDERATED servers, similar to DIASPORA or the FREEDOM BOX*. That is, many servers, operated by separate entities, forming a single eco-system for all, but with no central point of failure. Just like Diaspora. (And those servers could run on anonymous networks. In the past, anonymous servers had no way of receiving payment, and thus remained the realm of enthusiasts and hobbyists--but OT solves this.)
 
 This is already becoming the case. For example, Loom is operational, and we know it will not be the only transaction server in the world. Thus the same issuers will undoubtably issue the same digital assets on Loom AND other transaction servers simultaneously. Therefore we can already see that there will be multiple issuers, and multiple transaction servers, and that these separate entities will operate in a diversity of jurisdictions, and indeed this is already what is happening.
 
