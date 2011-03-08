@@ -268,7 +268,7 @@ it is actually a new token each time. And it has no idea where it came from.
 
 ==<hr />==
 
-*Is OT "distributed" or "federated" or "p2p" or "client/server" ...or what?*
+*IS OT "DISTRIBUTED" or "FEDERATED" or "P2P" or "CLIENT/SERVER" ...OR WHAT?*
 
 OT, at a basic level, is client/server. (There must be a signer in order to have untraceable cash.)  Fully distributed commodities, like Bitcoin, rely on block chains and therefore cannot be untraceable.)
 
