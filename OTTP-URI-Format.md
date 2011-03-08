@@ -20,6 +20,10 @@ ex.  `OTTP://src=^MAINACCOUT;dst=23j324jjkuyoi23fsd;amt=1234.44`
 
 this also exposes the user to IP tracing because the web site can simply correlate payments and web usage and link the records.  Thus security features such as Tor and time-deferment of payment can be employed.  NAMES can also be dependent on the REFERRER domain (the web site they live in) , as for instance the user may want a default account for one web site and a default account for another.  It should be noted however, that in order to maintain security the** Server and the Web Site should be different, unrelated parties**.
 
+# E-Commerce
+
+In order to facilitate E-Commerce, links that enable transfers must have an added feature- that of a linkback to a 'success' page.  In other words, after the payment is processed, then the web application must have a way of responding to that.  This pattern can be seen in a PayPal link found throughout the web.
+
 
 
 
