@@ -270,9 +270,9 @@ it is actually a new token each time. And it has no idea where it came from.
 
 *IS OT "DISTRIBUTED" or "FEDERATED" or "P2P" or "CLIENT/SERVER" ...OR WHAT?*
 
-OT, at a basic level, is client/server. (There must be a signer in order to have untraceable cash.)  Fully distributed commodities, like Bitcoin, rely on block chains and therefore cannot be untraceable.)
+OT, at a basic level, _is_ client/server. (There must be a signer in order to have untraceable cash.)  Contrast this with fully distributed digital commodities, like Bitcoin, which rely on block chains and therefore cannot be untraceable.
 
-However:
+*However, OT will end up with P2P Clients and Federated Servers. Here's why:*
 
 On the server side, my vision for OT is of *FEDERATED servers, similar to DIASPORA or the FREEDOM BOX*. That is, many servers, operated by separate entities, forming a single eco-system for all, but with no central point of failure. Just like Diaspora.
 
