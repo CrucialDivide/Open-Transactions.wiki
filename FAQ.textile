@@ -268,6 +268,48 @@ it is actually a new token each time. And it has no idea where it came from.
 
 ==<hr />==
 
+*Is OT "distributed" or "federated" or "p2p" or "client/server" ...or what?*
+
+OT, at a basic level, is client/server. (There must be a signer in order to have untraceable cash.)  Fully distributed commodities, like Bitcoin, rely on block chains and therefore cannot be untraceable.)
+
+However:
+
+On the server side, my vision for OT is of *FEDERATED servers, similar to DIASPORA or the FREEDOM BOX*. That is, many servers, operated by separate entities, forming a single eco-system for all, but with no central point of failure. Just like Diaspora.
+
+This is already becoming the case. For example, Loom is operational, and we know it will not be the only transaction server in the world. Thus the same issuers will undoubtably issue the same digital assets on Loom AND other transaction servers simultaneously. Therefore we can already see that there will be multiple issuers, and multiple transaction servers, and that these separate entities will operate in a diversity of jurisdictions, and indeed this is already what is happening.
+
+*Because the SAME digital asset types, from the SAME issuer, will be available on MORE THAN ONE server, this means that transfers from server to server can be directly negotiated by the issuers directly, as well as by the users (via a Ripple-like protocol.) In other words, cutting the transaction servers themselves out of the loop*.
+
+For example, if I wanted to move pecunix from Server A to Server B, then I don't have to involve the servers directly. I just make the request to pecunix, and THEY do the transfer, since they already exist at both ends. (Pecunix is no relation to the OT project, I'm just using them as a hypothetical example.)
+
+Similarly, wallet users can devise rules about WHICH asset types they accept, and WHICH servers they trust, and what CUT they charge for exchanging between those types... allowing funds to "flow" p2p from user to user, even changing currency types in between. (This is the whole idea behind Ryan Fugger's Ripple system.) So if I have dollars, and I want to pay someone who only accepts gold, then the Ripple just finds a "6 degrees of separation" between us through our friends, and converts the currency as it ripples.
+
+I think that *servers can also directly negotiate transfers to other servers*. (Since they both have signed receipts from the same issuer, they can potentially negotiate the transfer between each other, from server to server, and drop the receipts into the issuer's accounts on both sides. This might require the issuer to run a server of his own for the transfer protocol to work, I have to think about it.)
+
+This, btw, does NOT mean that the cash tokens from one server would be redeemable at another server. They would not: When a SPECIFIC TOKEN has been issued by a SPECIFIC SERVER, then that token must be REDEEMED at the SAME SERVER. This is because only that server knows for sure if the tokens are still good. But the funds can nevertheless flow rather easily between servers, as described above, once they have been redeemed.
+
+*ON THE CLIENT SIDE, the wallets ALSO NEED TO BE P2P!!!!* This is because the wallets need to COMPARE NOTES with each other on the various servers, TO KEEP THE SERVERS HONEST.
+
+*For example, if a server gave you a different public mint file than it gave to the other users, then your cash -- which you thought was untraceable -- suddenly becomes fully traceable*. Therefore your wallet has a strong incentive to compare its copy of the public mint file (or a hash of that file) with the same data of other wallets on the p2p network.
+
+*The wallets will also need to be p2p due to the "Ripple" possibilities outlined above. Users will automatically earn percentage cuts for money flows through their wallets, and centralized sources will no longer be necessary for "wire transfers" as they were in the 20th Century*.
+
+EVERY TRANSACTION must be accompanied by a signed receipt containing a balance agreement.  This means that in the event of a dispute, or *if any specific transaction server goes down, ALL OF THE USERS should be able to present their LATEST SIGNED RECEIPTS to the issuer, and recreate their accounts*.
+
+Since the cash is untraceable, it becomes possible for transaction servers to run, AT A PROFIT, anonymously and untraceably, on an anonymous network such as I2P. *(Meaning, even though a server is NECESSARY, and I can't currently get around that, it CAN BE HIDDEN, AND FEDERATED, and PAID FOR. Think of it like a Tor Directory Server or something.)*
+
+Just as the issuer on Loom does not actually operate the Loom server, so will the issuers who use various OT servers be able to operate independently of the server operation itself. Even unauthorized 3rd parties could issue their own "pecunix-backed" currency on an OT server(s) somewhere, if they wanted to--and it is up to the market to DECIDE WHO THEY TRUST.
+
+*A single currency can also be distributed across multiple issuers (using basket currencies.)* A user might feel unsafe putting his currency in 100% pecunix. Perhaps he prefers 33% pecunix, 33% goldmoney, and 33% c-gold. That's fine! Users can define baskets and trade them on markets, etc, and distribute a single currency across multiple issuers. Even a hundred or a thousand issuers!  And the basket currencies do not take any additional system resources, they are just another asset type ID the same as any normal asset type.
+
+Another example of risk distribution: *A nice wallet software can be designed to automatically distribute funds across MULTIPLE SERVERS. The little "pile of gold" that I see on the screen might actually be distributed across 10 accounts on 10 different servers.* But this is seamless for me (LIKE DIASPORA) since transfers are possible between the servers, since the same issuers are available on multiple servers.
+
+For the user it's as easy as making a list of the servers he trusts, and the asset types that he trusts, and the wallet can be programmed to DO THE REST AUTOMATICALLY.
+
+So FYI, OT is NOT fully-distributed/p2p, and in fact cannot be so currently (the cash instrument needs a server somewhere in order to be untraceable), but it still has a vision for the DISTRIBUTION OF RISK and for solving THE NAPSTER PROBLEM (single point of failure.)
+
+==<hr />==
+
 *AN INVOICE IS JUST A NEGATIVE CHEQUE? PLEASE EXPLAIN.*
 
 If I write you a cheque for $50, and then you present it at the OT Server, (at that time selecting a specific account to deposit it to) then the server will take $50 out of my account (the one the cheque is drawn on), and put $50 into your selected account.
