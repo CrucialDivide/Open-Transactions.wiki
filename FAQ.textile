@@ -390,33 +390,41 @@ Similarly, if you are somewhere else on the internet, then we are probably commu
 
 *HIGH LEVEL INTERFACE?*
 
-Open Transactions now supports a high-level interface...
+Open Transactions now supports a high-level interface. Here's the breakdown of everything...
 
-OTLib
-The OTLib folder contains the main library, libOTLib.a, which includes most of the classes (but no transport code.)
-(OTLib is the "low level interface.")
+*OTLib*
+The OTLib folder contains the core library, libOTLib.a, which includes most of the classes (but no transport code.)
+You can link to this static library, but most will not. (OTLib is the "low level interface.") If you do, just include whatever headers you need from the OTLib folder.
 
-API
-Once you build that, the testwallet folder can be built EITHER as a command-line test client (testwallet.exe), OR as
-ANOTHER library, libOTAPI.a, which includes the first lib PLUS the transport code, as well as the C and C++ APIs.
+*C API*
+On top of that, the testwallet folder can be built either as a command-line test client (testwallet.exe), OR as
+ANOTHER library: libOTAPI.a, which includes the above lib PLUS the transport code and the C/C++ APIs.
 Whenever you link to this static lib, include OTAPI.h for the C functions, and OpenTransactions.h for the C++ class.
 
-Other languages...
+*SWIG wrappers in various languages...*
 You can also build the testwallet folder for other languages, like this:
-make -f Makefile.API LANGUAGE=perl5
-make -f Makefile.API LANGUAGE=java
-make -f Makefile.API LANGUAGE=lisp TRANSPORT=XmlRpc
-Etc...
 
-See the API instructions available here:
+make -f Makefile.API LANGUAGE=*perl5* TRANSPORT=XmlRpc
+make -f Makefile.API LANGUAGE=*php5* TRANSPORT=XmlRpc
+make -f Makefile.API LANGUAGE=*java* TRANSPORT=XmlRpc
+make -f Makefile.API LANGUAGE=*lisp* TRANSPORT=XmlRpc
+Etc.
+
+There are also TOP-LEVEL build options:
+cd Open-Transactions && make clean && make *java*
+cd Open-Transactions && make clean && make *perl5*
+cd Open-Transactions && make clean && make *php5*
+cd Open-Transactions && make clean && make *python*
+cd Open-Transactions && make clean && make *ruby*
+Etc.
+
+The appropriate dynamic library will be built into the testwallet folder. There are usually helper classes. For example, to use the libotapi.so in java, you will probably use the testwallet/otapi.java file.
+
+For all the languages, see the API instructions available here:
 https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt
-
-NOTE: Now (for certain languages anyway) you can build the API from the main folder (the
-Open-Transactions folder).  Just type "make python" or "make ruby" etc.  See the instructions.
 
 I will be very responsive to developer needs on this high-level interface.
 
-UPDATE: There are also top-level build options (from the Open-Transactions main folder) for certain languages, such as java, php5, perl5, python, and ruby.
 ==<hr />==
 
 *LINUX?*
