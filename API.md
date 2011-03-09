@@ -40,9 +40,9 @@ also posted some information on the OT [[Messaging]] protocol.
 I hope to have all of the classes documented on this Wiki or somewhere soon, but in
 the meantime, the notes provided here should be a great help to developers...
 
-*NOTE: The below is in C.*
-If you prefer, [Java](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.java), [PHP](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.php), [Perl](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.pm), [Python](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.py), [C-Sharp](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapiPINVOKE.cs), etc.
-*You'll still need to refer to the comments on _this page_, since the above files are auto-generated.*
+**NOTE: The below is in C.**
+If you prefer to see the wrapper in your language, [Java](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.java), [PHP](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.php), [Perl](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.pm), [Python](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.py), [C-Sharp](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapiPINVOKE.cs), etc.
+**You'll still need to refer to the comments on *THIS PAGE*, since those wrappers are auto-generated.**
 
 ```cpp
 
