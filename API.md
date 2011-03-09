@@ -40,7 +40,8 @@ also posted some information on the OT [[Messaging]] protocol.
 I hope to have all of the classes documented on this Wiki or somewhere soon, but in
 the meantime, the notes provided here should be a great help to developers...
 
-NOTE: the below is in C. If you prefer, you may view this interface in [Java](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.java), [PHP](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.php), [Perl](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.pm), [Python](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.py), [C-Sharp](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapiPINVOKE.cs), etc.
+NOTE: Below is in C. 
+If you prefer, [Java](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.java), [PHP](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.php), [Perl](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.pm), [Python](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.py), [C-Sharp](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapiPINVOKE.cs), etc.
 
 ```cpp
 
