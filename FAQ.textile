@@ -220,6 +220,11 @@ THE SERVER
 - The server gets Alice's signature acknowledging Bob's acceptance (when she removes his accept notice from her inbox.)
 - The server will also have Alice AND Bob's agreement on both of their balances, allowing the server to destroy any other records.
 
+Not to complicate things, but on each of the above (on each balance agreement), there is also:
+ - a list of transaction numbers still outstanding (signed out by the Nym).
+ - a list of pending transactions, and signed receipts, awaiting approval in the inbox.
+ - ...and a similar list of pending outgoings (in the outbox.)
+
 You can see why we call it "[[TRIPLE SIGNED RECEIPTS]]" for account transfer!
 
 For more info, check out Bill St. Clair's document:  [[http://truledger.com:8080/doc/plain-english.html]]
