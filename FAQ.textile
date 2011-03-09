@@ -323,7 +323,7 @@ Whereas if I write you a cheque for -$50 (NEGATIVE 50!), and then you present it
 
 So it is the exact thing happening either way. The only difference is, when you use a negative amount, the functionality mirrors that of an invoice, so I decided to allow negative amounts on a cheque (the wallet software should know to display such instruments as invoices, as opposed to regular cheques, since it can see the amount.)
 
-Negative transfers do not occur with any other instrument, such as payment plans, markets, cash, and account transfer.  They are only allowed with cheques, because the functionality is so useful on both sides (and requires voluntary signing and submission on both sides in other to be processed, in any case...)
+Negative transfers do not occur with any other instrument, such as payment plans, markets, cash, and account transfer.  They are only allowed with cheques, because the functionality is so useful on both sides (and requires voluntary signing and submission on both sides in order to be processed, in any case...)
 
 
 ==<hr />==
