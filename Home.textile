@@ -1,4 +1,4 @@
-*Diagrams:*  *[[Architecture Overview|http://opentransact.nevermeta.com/OT%20Diagram.jpg]]*, *[[Fully-Anonymous|http://opentransact.nevermeta.com/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://opentransact.nevermeta.com/OT-Pseudonym-Instruments.jpg]]* (using accounts).
+*Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
 
 ---------------------------
 
