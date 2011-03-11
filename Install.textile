@@ -26,6 +26,12 @@ From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowT
 		openssl version
 		( it should say OpenSSL 1.0.0.x )
 
+        * For 64bit Linux you need to config with
+		./config shared -fPIC
+
+		(you also need to compile all the sources with the -fPIC switch)
+
+
 For Windows:  [[Windows Instructions incl. OpenSSL|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
 </code></pre>
 
