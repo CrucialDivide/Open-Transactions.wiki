@@ -44,7 +44,7 @@ So by the time I wrote cheque #45, that means #45 was already signed out to me. 
 
 This means that #45 will be on _every balance agreement I sign_, for _every_ transaction, and will _continue to appear_ on every "last signed receipt" that I get, until whenever #45 is finally closed out. Until that happens, all of my receipts will show that I am still responsible for cheque #45. Furthermore, when the cheque is cashed, a receipt will pop into my inbox, showing for example "Cheque #45 in the amount of 100 clams" -- and this data will ALSO be on every balance agreement that I sign (until I close it out of my inbox by signing a new balance agreement.)
 
-This is how the server covers its ass: If your balance has dropped by 100 clams, until you have signed a new balance agreement, then the server _needs_ that cheque receipt to stay in the inbox, in order to prove the current balance! (Remember, the server cannot "set" a balance, only a user can! The server must have your signature.)
+This is how the server covers its ass: If your balance has dropped by 100 clams, then until you have signed a _new_ balance agreement, then the server still _needs_ that cheque receipt to stay in the inbox, along with the _old_ balance agreement, in order to prove the _current_ balance! (Remember, the server cannot "set" a balance, only a user can! The server must have your signature _for every clam_.)
 
 This is also how instruments are proven good or bad: If I really _did_ authorize cheque #45, then not only will the server have my signature on the cheque, but it'll also have my signature on the last receipt, which includes a list of transaction numbers assigned to me--and #45 appears on that list! That's how the server proves that the instrument is valid. 
 
