@@ -139,7 +139,7 @@ Bitcoin is not untraceable. (Due to being publicly auditable.)
 Bitcoin does not feature immediate settlement. (It takes time for several blocks before your transaction is secure.)
 
 Opportunities:
-Since Bitcoin is publicly auditable, use it as the reserves for a currency issued on OT. Now it can be used untraceably, traded on markets, and have instant finality of settlement. It's also now easily convertible to any of the other currencies traded on the same OT server.
+Since Bitcoin is publicly auditable, use it as the reserves for a currency issued on OT. Now it can be used untraceably, traded on markets, and have instant finality of settlement. It's also now easily convertible to any of the other currencies traded on the same OT server, AND you can now use all the OT instruments in BTC (cheques, cash, invoices, payment plans, vouchers, etc.)
 
 --
 
