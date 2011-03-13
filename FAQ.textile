@@ -125,21 +125,21 @@ Update: The Spent Token Database is now operational as well!
 
 *HOW DOES THIS COMPARE TO BITCOIN?*
 
-Bitcoin is a distributed, p2p-based cryptocurrency.
+Bitcoin is a distributed, p2p-based cryptocurrency, and its properties are quite complementary with Open Transactions. Both systems seem to solve different problems and indeed they solve problems for each other.
 
-Pros:
+Bitcoin Pros:
 Bitcoin cannot be confiscated since there are no real-world assets backing it.
-Bitcoin cannot be shut down since there is no central server.
+Bitcoin cannot be shut down since there is no central server. (Unlike Napster...)
 Bitcoin is publicly auditable, meaning reserves of Bitcoin can be verified. (This is a benefit of Bitcoin, for using it as a backing reserve, but it means that anonymizing layers are still necessary.)
 Bitcoin cannot be counterfeited. Bitcoin is curiously similar to gold -- perfectly fungible, stores value in some esoteric way (so far), can't be printed en masse by national governments...
 
-Cons:
-Bitcoin cannot be used for issuing currencies. (It's better to think of the Bitcoins as a commodity, which is available p2p in a public way, but which could also be traded untraceably on an OT server the same as any other commodity or asset type.)
-Bitcoin is not untraceable. (Due to being publicly auditable.)
+Bitcoin Cons:
+Bitcoin cannot be used for issuing currencies based on different asset types. (It's better to think of the Bitcoins themselves as a commodity, which is available p2p in a public way, but which could also be traded untraceably on an OT server the same as any other commodity or asset type.)
+Bitcoin is not untraceable by itself. (Due to being publicly auditable.)
 Bitcoin does not feature immediate settlement. (It takes time for several blocks before your transaction is secure.)
 
 Opportunities:
-Since Bitcoin is publicly auditable, use it as the reserves for a currency issued on OT. Now it can be used untraceably, traded on markets, and have instant finality of settlement. It's also now easily convertible to any of the other currencies traded on the same OT server, AND you can now use all the OT instruments in BTC (cheques, cash, invoices, payment plans, vouchers, etc.)
+Since Bitcoin is publicly auditable, use it as the backing reserves for a currency issued on OT. (These reserves can also be backed up on a distributed hash table.) Now those Bitcoins can be used untraceably as OT cash, and they can have instant finality of settlement (with receipts, if you prefer.) The BTC is also now easily convertible in or out of any of the other currencies traded on the same OT server, AND you can now use the BTC with all the standard OT instruments (cheques, cash, invoices, payment plans, vouchers, etc.)
 
 --
 
@@ -160,6 +160,48 @@ Those who don't care about their privacy or who want to be issuers with trustwor
 The whole system could be far more secure than the old gold-reserve + banknote system, because the "gold" is more difficult to steal but far easier to securely audit, and the "bank notes" far harder to counterfeit and (especially against modern investigation techniques) more difficult to trace/identify users.   The "gold window" for these banks could be far more secure from various threats than in the old private bank note issuers.  And it's all conveniently online.
 
 So my take is to take advantage of the public and basically non-anonymous nature of bitcoin/RPOW type systems to securely audit people who claim to own X of them (such as currency issuers), while using blinded digital cash for transactions where privacy is more important than public audit.
+
+==<hr />==
+
+*IS OT "DISTRIBUTED" or "FEDERATED" or "P2P" or "CLIENT/SERVER" ...OR WHAT?*
+
+OT, at a basic level, _is_ client/server. (There must be a signer in order to have untraceable cash.)  Contrast this with fully distributed digital commodities, like Bitcoin, which rely on block chains and therefore cannot be untraceable.
+
+*However, OT will end up with P2P Clients and Federated Servers. Here's why:*
+
+On the server side, my vision for OT is of *FEDERATED servers, similar to DIASPORA or the FREEDOM BOX*. That is, many servers, operated by separate entities, forming a single eco-system for all, but with no central point of failure. Just like Diaspora. (And those servers could run on anonymous networks. In the past, anonymous servers had no way of receiving payment, and thus remained the realm of enthusiasts and hobbyists--but OT solves this.)
+
+This is already becoming the case. For example, Loom is operational, and we know it will not be the only transaction server in the world. Thus the same issuers will undoubtably issue the same digital assets on Loom AND other transaction servers simultaneously. Therefore we can already see that there will be multiple issuers, and multiple transaction servers, and that these separate entities will operate in a diversity of jurisdictions, and indeed this is already what is happening.
+
+*Because the SAME digital asset types, from the SAME issuer, will be available on MORE THAN ONE server, this means that transfers from server to server can be directly negotiated by the issuers directly, as well as by the users (via a Ripple-like protocol.) In other words, cutting the transaction servers themselves out of the loop*.
+
+For example, if I wanted to move some FT-Gold from Server A to Server B, then I don't have to involve Server A or B directly. Instead, I just make the request to FT-Gold, and THEY do the transfer, since they already exist at both ends.
+
+Similarly, wallet users themselves can perform this function. They can even devise lists and rules about WHICH asset types they accept, and WHICH servers they trust, and how much of a cut they charge for exchange... allowing funds to "flow" p2p from user to user, even changing currency types along the way. (This is the whole idea behind Ryan Fugger's _Ripple_ system.) So if I have dollars, and I want to pay someone who only accepts gold, then the Ripple just finds a "6 degrees of separation" between us through our friends, and converts the currency as it ripples.
+
+I think that *servers can also directly negotiate transfers to other servers*. (Since they both have signed receipts from the same issuer, they can potentially negotiate the transfer between each other, from server to server, and drop the receipts into the issuer's accounts on both sides. This might require the issuer to run a server of his own for the transfer protocol to work, I have to think about it.)
+
+This, btw, does NOT mean that the cash tokens from one server would be redeemable at another server. They would not: When a SPECIFIC TOKEN has been issued by a SPECIFIC SERVER, then that token must be REDEEMED at the SAME SERVER. This is because only that server knows for sure if the tokens are still good. But the funds can nevertheless flow rather easily between servers, as described above, once they have been redeemed.
+
+*ON THE CLIENT SIDE, the wallets ALSO NEED TO BE P2P!!!!* This is because the wallets need to COMPARE NOTES with each other on the various servers, TO KEEP THE SERVERS HONEST.
+
+*For example, if a server gave you a different public mint file than it gave to the other users, then your cash -- which you thought was untraceable -- suddenly becomes fully traceable*. Therefore your wallet has a strong incentive to compare its copy of the public mint file (or a hash of that file) with the same data of other wallets on the p2p network.
+
+*The wallets will also need to be p2p due to the "Ripple" possibilities outlined above. Users will automatically earn percentage cuts for money flows through their wallets, and centralized sources will no longer be necessary for "wire transfers" as they were in the 20th Century*.
+
+EVERY TRANSACTION must be accompanied by a signed receipt containing a balance agreement.  This means that in the event of a dispute, or *if any specific transaction server goes down, ALL OF THE USERS should be able to present their LATEST SIGNED RECEIPTS to the issuer, and recreate their accounts*.
+
+Since the cash is untraceable, it becomes possible for transaction servers to run, AT A PROFIT, anonymously and untraceably, on an anonymous network such as I2P. *(Meaning, even though a server is NECESSARY, and I can't currently get around that, it CAN BE HIDDEN, AND FEDERATED, and PAID FOR. Think of it like a Tor Directory Server or something.)*
+
+Just as the issuer on Loom does not actually operate the Loom server, so will the issuers who use various OT servers be able to operate independently of the server operation itself. Even unauthorized 3rd parties could issue their own "pecunix-backed" currency on an OT server(s) somewhere, if they wanted to--and it is up to the market to DECIDE WHO THEY TRUST.
+
+*A single currency can also be distributed across multiple issuers (using basket currencies.)* A user might feel unsafe putting his currency in 100% pecunix. Perhaps he prefers 33% pecunix, 33% goldmoney, and 33% c-gold. That's fine! Users can define baskets and trade them on markets, etc, and distribute a single currency across multiple issuers. Even a hundred or a thousand issuers!  And the basket currencies do not take any additional system resources, they are just another asset type ID the same as any normal asset type.
+
+Another example of risk distribution: *A nice wallet software can be designed to automatically distribute funds across MULTIPLE SERVERS. The little "pile of gold" that I see on the screen might actually be distributed across 10 accounts on 10 different servers.* But this is seamless for me (LIKE DIASPORA) since transfers are possible between the servers, since the same issuers are available on multiple servers.
+
+For the user it's as easy as making a list of the servers he trusts, and the asset types that he trusts, and the wallet can be programmed to DO THE REST AUTOMATICALLY.
+
+So FYI, OT is NOT fully-distributed/p2p, and in fact cannot be so currently (the cash instrument needs a server somewhere in order to be untraceable), but it still has a vision for the DISTRIBUTION OF RISK and for solving THE NAPSTER PROBLEM (single point of failure.)
 
 ==<hr />==
 
@@ -185,19 +227,11 @@ Loom was what inspired me that the issuers could be a separate entity from the s
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO _RIPPLE_?*
 
-"Ripple":http://ripple-project.org/ is a great idea from Ryan Fugger. The concept is that users can be socially networked
-and issue credit to each other. This makes it possible for funds to "flow" through users so that two otherwise unrelated
-parties, using two otherwise unrelated payment systems, can still send payments to each other, via a "six degrees of
-separation" through a social network of mutual friends. (Sort of like Hawala.)
+"Ripple":http://ripple-project.org/ is a great idea from Ryan Fugger. The concept is that users can be socially networked and issue credit to each other. This makes it possible for funds to "flow" through users so that two otherwise unrelated parties, using two otherwise unrelated payment systems, can still send payments to each other, via a "six degrees of separation" through a social network of mutual friends. (Sort of like Hawala.)
 
-I believe that Ripple, or something like it, will be built into a future version of the client software for Open Transactions
-(or something like it.) It's just obviously on the horizon, as far as I can tell. This will allows users all over to send funds
-into different payment systems *without having to involve a central authority or do a wire transfer.* Instead, the transfer
-will just flow through other users and cut out any "banking system transfer" entirely.
+I believe that Ripple, or something like it, will be built into a future version of the client software for Open Transactions (or something like it.) It's just obviously on the horizon, as far as I can tell. This will allows users all over to send funds into different payment systems *without having to involve a central authority or do a wire transfer.* Instead, the transfer will just flow through other users and cut out any "banking system transfer" entirely.
 
-With users incorporating such software, it will no longer even be necessary to add "server transfer" features to Open
-Transactions. Users will do their own transfers using Ripple. I can't wait to see the first really cool client software that
-incorporates all of these ideas.
+With users incorporating such software, it will no longer even be necessary to add "server transfer" features to Open Transactions. Users will do their own transfers using Ripple. I can't wait to see the first really cool client software that incorporates all of these ideas.
  
 ==<hr />==
 
@@ -275,48 +309,6 @@ you will spend them to. Cash is like this whether you use an account or not.
 In fact, even if you exchange a thousand tokens, the server doesn't even know whether
 you are just exchanging the same token over and over again a thousand times or whether
 it is actually a new token each time. And it has no idea where it came from.
-
-==<hr />==
-
-*IS OT "DISTRIBUTED" or "FEDERATED" or "P2P" or "CLIENT/SERVER" ...OR WHAT?*
-
-OT, at a basic level, _is_ client/server. (There must be a signer in order to have untraceable cash.)  Contrast this with fully distributed digital commodities, like Bitcoin, which rely on block chains and therefore cannot be untraceable.
-
-*However, OT will end up with P2P Clients and Federated Servers. Here's why:*
-
-On the server side, my vision for OT is of *FEDERATED servers, similar to DIASPORA or the FREEDOM BOX*. That is, many servers, operated by separate entities, forming a single eco-system for all, but with no central point of failure. Just like Diaspora. (And those servers could run on anonymous networks. In the past, anonymous servers had no way of receiving payment, and thus remained the realm of enthusiasts and hobbyists--but OT solves this.)
-
-This is already becoming the case. For example, Loom is operational, and we know it will not be the only transaction server in the world. Thus the same issuers will undoubtably issue the same digital assets on Loom AND other transaction servers simultaneously. Therefore we can already see that there will be multiple issuers, and multiple transaction servers, and that these separate entities will operate in a diversity of jurisdictions, and indeed this is already what is happening.
-
-*Because the SAME digital asset types, from the SAME issuer, will be available on MORE THAN ONE server, this means that transfers from server to server can be directly negotiated by the issuers directly, as well as by the users (via a Ripple-like protocol.) In other words, cutting the transaction servers themselves out of the loop*.
-
-For example, if I wanted to move some FT-Gold from Server A to Server B, then I don't have to involve Server A or B directly. Instead, I just make the request to FT-Gold, and THEY do the transfer, since they already exist at both ends.
-
-Similarly, wallet users themselves can perform this function. They can even devise lists and rules about WHICH asset types they accept, and WHICH servers they trust, and how much of a cut they charge for exchange... allowing funds to "flow" p2p from user to user, even changing currency types along the way. (This is the whole idea behind Ryan Fugger's _Ripple_ system.) So if I have dollars, and I want to pay someone who only accepts gold, then the Ripple just finds a "6 degrees of separation" between us through our friends, and converts the currency as it ripples.
-
-I think that *servers can also directly negotiate transfers to other servers*. (Since they both have signed receipts from the same issuer, they can potentially negotiate the transfer between each other, from server to server, and drop the receipts into the issuer's accounts on both sides. This might require the issuer to run a server of his own for the transfer protocol to work, I have to think about it.)
-
-This, btw, does NOT mean that the cash tokens from one server would be redeemable at another server. They would not: When a SPECIFIC TOKEN has been issued by a SPECIFIC SERVER, then that token must be REDEEMED at the SAME SERVER. This is because only that server knows for sure if the tokens are still good. But the funds can nevertheless flow rather easily between servers, as described above, once they have been redeemed.
-
-*ON THE CLIENT SIDE, the wallets ALSO NEED TO BE P2P!!!!* This is because the wallets need to COMPARE NOTES with each other on the various servers, TO KEEP THE SERVERS HONEST.
-
-*For example, if a server gave you a different public mint file than it gave to the other users, then your cash -- which you thought was untraceable -- suddenly becomes fully traceable*. Therefore your wallet has a strong incentive to compare its copy of the public mint file (or a hash of that file) with the same data of other wallets on the p2p network.
-
-*The wallets will also need to be p2p due to the "Ripple" possibilities outlined above. Users will automatically earn percentage cuts for money flows through their wallets, and centralized sources will no longer be necessary for "wire transfers" as they were in the 20th Century*.
-
-EVERY TRANSACTION must be accompanied by a signed receipt containing a balance agreement.  This means that in the event of a dispute, or *if any specific transaction server goes down, ALL OF THE USERS should be able to present their LATEST SIGNED RECEIPTS to the issuer, and recreate their accounts*.
-
-Since the cash is untraceable, it becomes possible for transaction servers to run, AT A PROFIT, anonymously and untraceably, on an anonymous network such as I2P. *(Meaning, even though a server is NECESSARY, and I can't currently get around that, it CAN BE HIDDEN, AND FEDERATED, and PAID FOR. Think of it like a Tor Directory Server or something.)*
-
-Just as the issuer on Loom does not actually operate the Loom server, so will the issuers who use various OT servers be able to operate independently of the server operation itself. Even unauthorized 3rd parties could issue their own "pecunix-backed" currency on an OT server(s) somewhere, if they wanted to--and it is up to the market to DECIDE WHO THEY TRUST.
-
-*A single currency can also be distributed across multiple issuers (using basket currencies.)* A user might feel unsafe putting his currency in 100% pecunix. Perhaps he prefers 33% pecunix, 33% goldmoney, and 33% c-gold. That's fine! Users can define baskets and trade them on markets, etc, and distribute a single currency across multiple issuers. Even a hundred or a thousand issuers!  And the basket currencies do not take any additional system resources, they are just another asset type ID the same as any normal asset type.
-
-Another example of risk distribution: *A nice wallet software can be designed to automatically distribute funds across MULTIPLE SERVERS. The little "pile of gold" that I see on the screen might actually be distributed across 10 accounts on 10 different servers.* But this is seamless for me (LIKE DIASPORA) since transfers are possible between the servers, since the same issuers are available on multiple servers.
-
-For the user it's as easy as making a list of the servers he trusts, and the asset types that he trusts, and the wallet can be programmed to DO THE REST AUTOMATICALLY.
-
-So FYI, OT is NOT fully-distributed/p2p, and in fact cannot be so currently (the cash instrument needs a server somewhere in order to be untraceable), but it still has a vision for the DISTRIBUTION OF RISK and for solving THE NAPSTER PROBLEM (single point of failure.)
 
 ==<hr />==
 
