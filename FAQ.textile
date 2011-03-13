@@ -134,7 +134,7 @@ Bitcoin is publicly auditable, meaning reserves of Bitcoin can be verified. (Thi
 Bitcoin cannot be counterfeited. Bitcoin is curiously similar to gold -- perfectly fungible, stores value in some esoteric way (so far), can't be printed en masse by national governments...
 
 Cons:
-Bitcoin cannot be used for issuing currencies. It's better to think of the Bitcoins as a commodity, which is available p2p in a public way, but which could also be traded untraceably on an OT server the same as any other commodity or asset type.)
+Bitcoin cannot be used for issuing currencies. (It's better to think of the Bitcoins as a commodity, which is available p2p in a public way, but which could also be traded untraceably on an OT server the same as any other commodity or asset type.)
 Bitcoin is not untraceable. (Due to being publicly auditable.)
 Bitcoin does not feature immediate settlement. (It takes time for several blocks before your transaction is secure.)
 
