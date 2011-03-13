@@ -139,7 +139,10 @@ Bitcoin is not untraceable by itself. (Due to being publicly auditable.)
 Bitcoin does not feature immediate settlement. (It takes time for several blocks before your transaction is secure.)
 
 Opportunities:
-Since Bitcoin is publicly auditable, use it as the backing reserves for a currency issued on OT. (These reserves can also be backed up on a distributed hash table.) Now those Bitcoins can be used untraceably as OT cash, and they can have instant finality of settlement (with receipts, if you prefer.) The BTC is also now easily convertible in or out of any of the other currencies traded on the same OT server, AND you can now use the BTC with all the standard OT instruments (cheques, cash, invoices, payment plans, vouchers, etc.)
+Since Bitcoin is publicly auditable, use it as the backing reserves for a currency issued on OT. (These reserves can also be backed up on a distributed hash table.) 
+Now those Bitcoins can be used untraceably (as OT cash), and they can have instant finality of settlement (with receipts, if you prefer.) The BTC is also now easily convertible in-or-out of any of the other asset types traded on the same OT server, AND you can now use the BTC with all the standard OT instruments (cheques, cash, invoices, payment plans, vouchers, etc.)
+
+*I would also like to point out that Bitcoin will probably serve as a "glue" between OT Servers and between various currencies, since it can be issued on any OT Server, and traded against all the other asset types on any server. This makes Bitcoin a universal medium as a result of its unique properties.*
 
 --
 
@@ -183,7 +186,9 @@ I think that *servers can also directly negotiate transfers to other servers*. (
 
 This, btw, does NOT mean that the cash tokens from one server would be redeemable at another server. They would not: When a SPECIFIC TOKEN has been issued by a SPECIFIC SERVER, then that token must be REDEEMED at the SAME SERVER. This is because only that server knows for sure if the tokens are still good. But the funds can nevertheless flow rather easily between servers, as described above, once they have been redeemed.
 
-*ON THE CLIENT SIDE, the wallets ALSO NEED TO BE P2P!!!!* This is because the wallets need to COMPARE NOTES with each other on the various servers, TO KEEP THE SERVERS HONEST.
+*I would also like to point out that Bitcoin will probably serve as a "glue" between OT Servers and between various currencies, since it can be issued on any OT Server, and traded against all the other asset types on any server. This makes Bitcoin a universal medium as a result of its unique properties.*
+
+ON THE CLIENT SIDE, the wallets ALSO NEED TO BE P2P!!!! This is because the wallets need to COMPARE NOTES with each other on the various servers, TO KEEP THE SERVERS HONEST.
 
 *For example, if a server gave you a different public mint file than it gave to the other users, then your cash -- which you thought was untraceable -- suddenly becomes fully traceable*. Therefore your wallet has a strong incentive to compare its copy of the public mint file (or a hash of that file) with the same data of other wallets on the p2p network.
 
