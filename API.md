@@ -153,7 +153,7 @@ const char * OT_API_GetAccountWallet_Name(const char * ACCOUNT_ID);	 // returns 
 const char * OT_API_GetAccountWallet_Balance(const char * ACCOUNT_ID);	 // returns the account balance, based on account ID.
 const char * OT_API_GetAccountWallet_Type(const char * ACCOUNT_ID);	 // returns the account type (simple, issuer, etc)
 const char * OT_API_GetAccountWallet_AssetTypeID(const char * ACCOUNT_ID);	 // returns asset type ID of the account
-const char * OT_API_GetAccountWallet_ServerID(const char * SERVER_ID);	 // returns Server ID of the account
+const char * OT_API_GetAccountWallet_ServerID(const char * ACCOUNT_ID);	 // returns Server ID of the account
 
 
 
