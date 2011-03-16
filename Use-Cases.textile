@@ -230,7 +230,12 @@ Now that it's all set up, call @OT_API_exchangeBasket()@ to actually message the
 *PROCESSING YOUR INBOX*
 
 *Process the Receipts and Pending Transfers in your Inbox*
-First, call @OT_API_getInbox()@ to grab the latest inbox from the server. 
+First, call @OT_API_getInbox()@ to grab the latest inbox from the server.
+(You will also probably want to call @OT_API_getOutbox@ as well as
+@OT_API_getAccount@, since you need to have the latest versions of
+those files, or your balance agreement will be calculated wrong,
+causing your transaction to fail.)
+
 Then call @OT_API_LoadInbox()@ to load it from local storage.
  
  (During this time, your user has the opportunity to peruse the
