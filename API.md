@@ -1180,9 +1180,18 @@ void OT_API_notarizeTransfer(const char * SERVER_ID,
  
  -- Then you call OT_API_LoadInbox to load it from local storage.
  
- (During this time, your user has the opportunity to peruse the
+ During this time, your user has the opportunity to peruse the
  inbox, and to decide which transactions therein he wishes to 
- accept or reject.)
+ accept or reject.  If you want to display the inbox items on
+ the screen, use these functions to loop through them:
+ @OT_API_Ledger_GetCount@
+ @OT_API_Ledger_GetTransactionByIndex@
+ @OT_API_Ledger_GetTransactionIDByIndex@
+
+  You will probably ask me for more introspection on the transactions themselves. 
+  (Just ask -- No problem.)  Here's what you have right now:
+  @OT_API_Transaction_GetType@
+  @OT_API_Transaction_GetSuccess@
  
  -- Then call OT_API_Ledger_CreateResponse in order to create a
  'response' ledger for that inbox, which will be sent to the server.
