@@ -1,9 +1,9 @@
-*Open Transactions requires OpenSSL version 1.0.0*.
+*OpenSSL version 1.0.0 is required...*
 
 <pre><code>
 From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]]:
 
-	* To check current version:  openssl version
+	* To check current version of OpenSSL:  openssl version
 
 	* To upgrade on Mac:    sudo port install openssl
 	  If that doesn't work: sudo port install openssl-devel
