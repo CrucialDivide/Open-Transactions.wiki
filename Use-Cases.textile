@@ -107,9 +107,15 @@ User wants to download a currency contract from the server (for a given asset ty
 since this is verified whenever a contract is loaded up.)
 
 *Create a new Asset Account*
-User sends message: @OT_API_createAssetAccount()@
-Server replies with failure or success with new asset account ID.
-(Use @OT_API_PopMessageBuffer()@ and assorted functions if you want to peer inside the server reply.)
+Clear the reply buffer:  Call @OT_API_FlushMessageBuffer@.
+Wallet sends message to server: @OT_API_createAssetAccount()@
+Server replies with FAILURE/SUCCESS, and the new account is automatically stored in your wallet (if applicable.)
+Use @OT_API_PopMessageBuffer()@ to peer inside the server reply.
+Call @OT_API_Message_GetCommand@ to find out the command (there are many commands possible in an OT message.) Print the command out onto the screen, so you can see what it looks like. That! is the string you want to compare for in your project's code, to make sure you are looking at the correct reply.
+There may be multiple replies in the buffer, but probably not, since we FLUSHED it before sending the message...
+Call @OT_API_Message_GetSuccess@ to find out if the reply was SUCCESS or FAILURE.
+If it was a SUCCESS, then refresh the list of accounts in your display (from the OT API) since your new asset account should now be there.
+
 (You can also use the "decode" command in the test wallet anytime you want to base64-decode something.)
 
 --------------------------
@@ -160,9 +166,13 @@ Alice then withdraws from her asset account, by messaging server:  @OT_API_notar
 Server replies with untraceable cash, which is stored in the purse folder in local storage.
 
 *Deposit cash*
+Alice calls @OT_API_FlushMessageBuffer@.
 Alice sends message to server requesting deposit: @OT_API_notarizeDeposit()@
 Server replies success or failure.
-Alice uses @OT_API_PopMessageBuffer()@ whenever she needs to check a server reply.
+Alice uses @OT_API_PopMessageBuffer()@ to check the server reply.
+@OT_API_Message_GetCommand@ to find out the command (there are many commands possible in an OT message.) Print the command out onto the screen, so you can see what it looks like. That! is the string you want to compare for in your project's code, to make sure you are looking at the correct reply.
+There may be multiple replies in the buffer, but probably not, since we FLUSHED it before sending the message...
+Call @OT_API_Message_GetSuccess@ to find out if the reply says SUCCESS or FAILURE.
 
 *Account-to-Account Transfer*
 Call @OT_API_notarizeTransfer()@ to send a transfer from one asset account to another.
@@ -177,9 +187,8 @@ Withdrawing in voucher form is similar to withdrawing in cash: the server debits
 But with cash, it's automatically saved to your purse, whereas with a voucher, you 
 have to read the voucher out of the server reply, and display it on the screen!
 
-First, call @OT_API_withdrawVoucher()@ in order to send the request to the server. 
-(You may optionally call @OT_API_FlushMessageBuffer()@ before doing this.)
-
+Call @OT_API_FlushMessageBuffer@
+Call @OT_API_withdrawVoucher()@ to send the request to the server. 
 Then, call @OT_API_PopMessageBuffer()@ to retrieve any server reply.
 
 If there is a message from the server in reply, then call 
