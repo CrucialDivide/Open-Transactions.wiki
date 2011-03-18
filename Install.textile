@@ -9,9 +9,9 @@ From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowT
 	  If that doesn't work: sudo port install openssl-devel
 
 	* On Linux: 
-		wget http://www.openssl.org/source/openssl-1.0.0c.tar.gz
-		tar -xf openssl-1.0.0c.tar.gz
-		cd openssl-1.0.0c
+		wget http://www.openssl.org/source/openssl-1.0.0d.tar.gz
+		tar -xf openssl-1.0.0d.tar.gz
+		cd openssl-1.0.0d
 		./config
 		make
 		sudo make install
