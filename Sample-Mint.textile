@@ -16,9 +16,9 @@ Hash: SAMY
 <?xml version="1.0"?>
 
 <mint version="1.0"
- serverID="c8d51447808b8c5bcb63e27e707383ba81449dfd518f492096dbdb46ff60a89148cca60ea4093c7acacd4019a21aa054b96fd4f252c535a717edf91ae816868c"
- assetTypeID="d7a11ee80460a10b91a4ad49069a7fc2a34c349433ffbd33dad7e31ba8b170d482c524a911c1569ccde5a11e680c2c6b00053d5fc718b7a884057352f56060b9"
- cashAcctID="3d88d19c66cb6560d359706aebe1651eb6be9463b541dcdea1ba746376d1112ba5406599fef26a0db8ed5329ed251e1e9eb1ff8a7ea5be11b927a7194680f66d"
+ serverID="44FmyPAgrmGu671RywGnhrt8aR6tzmNFn9WKQ92BXn"
+ assetTypeID="XUHBvdsWAEmErZMzHaRKaNPaAVsUvKwL4uLY4nOY2s4"
+ cashAcctID="khlj2LLL9EYxPimNR4yAYDDzO5QzSg7LSxxsGc1RpsP"
  series="0"
  expiration="1289641563"
  validFrom="1281865563"
