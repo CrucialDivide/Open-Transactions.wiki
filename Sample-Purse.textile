@@ -11,8 +11,8 @@ Hash: SAMY
 
 <purse version="1.0"
  userID=""
- assetTypeID="d7a11ee80460a10b91a4a[truncated]b7a884057352f56060b9"
- serverID="0bb39523d6b54381c5477aea[truncated]8945d01430fdfe68d81f">
+ assetTypeID="XUHBvdsWAEmErZMzHaRKaNPaAVsUvKwL4uLY4nOY2s4"
+ serverID="44FmyPAgrmGu671RywGnhrt8aR6tzmNFn9WKQ92BXn">
 
 <token>
 AAAAgFRofqqN/HNHy1hblXaPxZGUMtma79fT8m/XCaC0fGN/Vdu+S6NUTyQnWIS1
