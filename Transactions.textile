@@ -13,9 +13,9 @@ Hash: SAMY
  version="1.0">
 
 <notarizeTransactions
- nymID="7d1cff65a7febacaa0bbab73fd65032e6620e6501f41961b2be3ad556d891d4f5cab52acc87c07da91fbdc940da865249cb6e0b3a6fe7d66f6b3f8eb94591b5d"
- serverID="4cc4dd50cb6a7d9c7d05240e09daf2befcd189331d69a07f7dd11ed86967de12c9ffd4e3c2d70d0d7a02891e280f2df1fdf05543586840f2bf7b37d4299ad6de"
- accountID="757f4952cec358e8fa282ed6df1ae26135fc6e496e1956ee7b119b6a956940a696d8ac73b1d6e8dacf760d1c2e9791341530a506ba1bb11606a806a9611cb9db"
+ nymID="Bg2QrSTomOEU5ICfvhfYfBYxQZPktDSnaVPpMLYxUnz"
+ serverID="44FmyPAgrmGu671RywGnhrt8aR6tzmNFn9WKQ92BXn"
+ accountID="PhmhKernutijMa2XXxH1dZnTluIDQUVn1tifSOq9H4x"
  requestNum="274" >
 
 <accountLedger>
@@ -135,9 +135,9 @@ Hash: SAMY
 
 <accountLedger version="1.0"
  type="message"
- accountID="757f4952cec358e8fa282ed6df1ae26135fc6e496e1956ee7b119b6a956940a696d8ac73b1d6e8dacf760d1c2e9791341530a506ba1bb11606a806a9611cb9db"
- userID="7d1cff65a7febacaa0bbab73fd65032e6620e6501f41961b2be3ad556d891d4f5cab52acc87c07da91fbdc940da865249cb6e0b3a6fe7d66f6b3f8eb94591b5d"
-serverID="4cc4dd50cb6a7d9c7d05240e09daf2befcd189331d69a07f7dd11ed86967de12c9ffd4e3c2d70d0d7a02891e280f2df1fdf05543586840f2bf7b37d4299ad6de" >
+ accountID="PhmhKernutijMa2XXxH1dZnTluIDQUVn1tifSOq9H4x"
+ userID="Bg2QrSTomOEU5ICfvhfYfBYxQZPktDSnaVPpMLYxUnz"
+serverID="44FmyPAgrmGu671RywGnhrt8aR6tzmNFn9WKQ92BXn" >
 
 <transaction>
 eJx9WMcOrEiyfWu+4upu0R28a81tqfCm8FBQtcN7KLz5+qGnF9Orh4SUJBmRJ08o
@@ -245,9 +245,9 @@ Here's the transaction:
 Hash: SAMY
 
 <transaction type="withdrawal"
- accountID="757f4952cec358e8fa282ed6df1ae26135fc6e496e1956ee7b119b6a956940a696d8ac73b1d6e8dacf760d1c2e9791341530a506ba1bb11606a806a9611cb9db"
- userID="7d1cff65a7febacaa0bbab73fd65032e6620e6501f41961b2be3ad556d891d4f5cab52acc87c07da91fbdc940da865249cb6e0b3a6fe7d66f6b3f8eb94591b5d"
- serverID="4cc4dd50cb6a7d9c7d05240e09daf2befcd189331d69a07f7dd11ed86967de12c9ffd4e3c2d70d0d7a02891e280f2df1fdf05543586840f2bf7b37d4299ad6de"
+ accountID="PhmhKernutijMa2XXxH1dZnTluIDQUVn1tifSOq9H4x"
+ userID="Bg2QrSTomOEU5ICfvhfYfBYxQZPktDSnaVPpMLYxUnz"
+ serverID="44FmyPAgrmGu671RywGnhrt8aR6tzmNFn9WKQ92BXn"
  transactionNum="854"
  inReferenceTo="0" >
 
@@ -337,9 +337,9 @@ Hash: SAMY
 <item type="withdrawal"
  status="request"
  transactionNum="854"
- serverID="4cc4dd50cb6a7d9c7d05240e09daf2befcd189331d69a07f7dd11ed86967de12c9ffd4e3c2d70d0d7a02891e280f2df1fdf05543586840f2bf7b37d4299ad6de"
- userID="7d1cff65a7febacaa0bbab73fd65032e6620e6501f41961b2be3ad556d891d4f5cab52acc87c07da91fbdc940da865249cb6e0b3a6fe7d66f6b3f8eb94591b5d"
- fromAccountID="757f4952cec358e8fa282ed6df1ae26135fc6e496e1956ee7b119b6a956940a696d8ac73b1d6e8dacf760d1c2e9791341530a506ba1bb11606a806a9611cb9db"
+ serverID="44FmyPAgrmGu671RywGnhrt8aR6tzmNFn9WKQ92BXn"
+ userID="Bg2QrSTomOEU5ICfvhfYfBYxQZPktDSnaVPpMLYxUnz"
+ fromAccountID="PhmhKernutijMa2XXxH1dZnTluIDQUVn1tifSOq9H4x"
  toAccountID=""
  inReferenceTo="0"
  amount="1000" >
@@ -420,8 +420,8 @@ Hash: SAMY
 <purse version="1.0"
  totalValue="1000"
  userID=""
- assetTypeID="96806b47575d158f221dbd980225bbb965e16d41e18b23bfd4b147e889d8922a68525e3150823be758650d97260f862183bca08bf9d6d3f8f6a2b2219992eda2"
- serverID="4cc4dd50cb6a7d9c7d05240e09daf2befcd189331d69a07f7dd11ed86967de12c9ffd4e3c2d70d0d7a02891e280f2df1fdf05543586840f2bf7b37d4299ad6de">
+ assetTypeID="XUHBvdsWAEmErZMzHaRKaNPaAVsUvKwL4uLY4nOY2s4"
+ serverID="44FmyPAgrmGu671RywGnhrt8aR6tzmNFn9WKQ92BXn">
 
 <token>
 AAAAgJHvHWPPQqvphXMx51bksFsd2k1gzzSckvyjk1NJ6HENHwDxtHe0a77/Lis3
