@@ -35,3 +35,7 @@ From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowT
 
 For Windows:  [[Windows Instructions incl. OpenSSL|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
 </code></pre>
+
+Note: If you are concerned about your machine configuration and version of OpenSSL, that's fine, you can leave OpenSSL 0.9.8 as your system version, and install a separate build of OpenSSL 1.0.0d specially for Open Transactions to use:  Just download openssl and put it in a folder called "openssl" that is in the same folder as the "Open-Transactions" folder. OT will look in ../openssl instead of /usr/lib/whatever as long as you build with DSP=1 build option.
+
+[[Install]] notes for Open Transactions: OpenSSL 1.0.0
