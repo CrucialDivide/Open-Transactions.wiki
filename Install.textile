@@ -1,39 +1,6 @@
 *OpenSSL version 1.0.0 is required...*
 
-<pre><code>
-From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]]:
-
-	* To check current version of OpenSSL:  openssl version
-
-	* To upgrade on Mac:    sudo port install openssl
-	  If that doesn't work: sudo port install openssl-devel
-
-	* On Linux: 
-		wget http://www.openssl.org/source/openssl-1.0.0d.tar.gz
-		tar -xf openssl-1.0.0d.tar.gz
-		cd openssl-1.0.0d
-		./config
-		make
-		sudo make install
-
-	* On FreeBSD (as root):  cd /usr/ports/security/openssl/ && make install clean
-
-        * On Ubuntu 10.x:  note: Ubuntu does not currently have packages for OpenSSL 1.0.x .  [[Based on this thread|http://ubuntuforums.org/showthread.php?t=1478303]] you can try this:
-		./config --prefix=/usr
-		./sudo make
-		./sudo make install
-
-		openssl version
-		( it should say OpenSSL 1.0.0.x )
-
-        * For 64bit Linux you need to config with
-		./config shared -fPIC
-
-		(you also need to compile all the sources with the -fPIC switch)
-
-
-For Windows:  [[Windows Instructions incl. OpenSSL|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
-</code></pre>
+[[Click here for OpenSSL instructions|Install OpenSSL]]
 
 ------------
 
