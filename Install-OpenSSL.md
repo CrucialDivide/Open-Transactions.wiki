@@ -18,7 +18,8 @@ From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowT
 
 	* On FreeBSD (as root):  cd /usr/ports/security/openssl/ && make install clean
 
-        * On Ubuntu 10.x:  note: Ubuntu does not currently have packages for OpenSSL 1.0.x .  [[Based on this thread|http://ubuntuforums.org/showthread.php?t=1478303]] you can try this:
+        * On Ubuntu 10.x:  note: Ubuntu does not currently have packages for OpenSSL 1.0.x .  
+              [[Based on this thread|http://ubuntuforums.org/showthread.php?t=1478303]] you can try this:
 		./config --prefix=/usr
 		./sudo make
 		./sudo make install
