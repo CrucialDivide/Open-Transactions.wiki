@@ -13,8 +13,8 @@ Featuring:
   * **Anyone An Issuer** ([[Ricardian-style Contracts|Sample Currency Contract]])
   * **[[Triple-Signed Receipts]]** ("asset account" == the receipt).
   * **Basket Currencies**
-  * NEW! **[[Markets]] with Trades**
-  * NEW! **Payment Plans**
+  * **[[Markets]] with Trades**
+  * **Payment Plans** (Re-occurring payments)
   * *Native [[API]]* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
   * Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* [[transport|Messaging]] now available.)
   * [[Soon|Future Direction]]: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
