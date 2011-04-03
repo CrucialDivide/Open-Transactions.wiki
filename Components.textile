@@ -1,13 +1,13 @@
 *Open Transactions* is quickly turning into a family of components:
 
-NAME: *Xml-OTC*      — A file format.         *LICENSE: GNU Free Documentation License ? Unlicense? RFC?*
-NAME: *Xml-OTX*      — A messaging protocol.  *LICENSE: GNU Free Documentation License ? Unlicense? RFC?*
-NAME: *OTTP*         — A URI format.          *LICENSE: GNU Free Documentation License ? Unlicense? RFC?*
-NAME: *OTLib*        — A class library.       *LICENSE: LAGPLv3*  
-NAME: *OT-API*       — A Client API.          *LICENSE: LAGPLv3* 
-NAME: *OT-Server*    — A Server Application.  *LICENSE: AGPLv3*
-NAME: *testwallet*   — A command-line client. *LICENSE: LAGPLv3 
-NAME: *OT-TestGUI*   — A Java Client App.     *LICENSE: GPLv3*
+NAME: *Xml-OTC*      — A file format..........LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
+NAME: *Xml-OTX*      — A messaging protocol...LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
+NAME: *OTTP*         — A URI format...........LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
+NAME: *OTLib*        — A class library........LICENSE: *LAGPLv3*  
+NAME: *OT-API*       — A Client API...........LICENSE: *LAGPLv3* 
+NAME: *OT-Server*    — A Server Application...LICENSE: *AGPLv3*
+NAME: *testwallet*   — A command-line client..LICENSE: *LAGPLv3 
+NAME: *OT-TestGUI*   — A Java Client App......LICENSE: *GPLv3*
 --------------------------------------------
 
 *Xml-OTX* and *Xml-OTC* will be described by an as-yet-unwritten RFC (I guess.)
@@ -16,8 +16,10 @@ The *OT-API* implements the client side of the Xml-OTX protocol, as a C++ class 
 The *OT-Server* (transaction.exe) is a software implementation of the server side of the Xml-OTX protocol.
 *Testwallet* is a command-line test program — a software implementation of the client side of the Xml-OTX protocol.
 The *TestGUI* is a Java client GUI that operates via the OT-API (in Java).
+
 ——————————————————————
-Licenses:
+
+*Licenses*
 
 *GPLv3*: You are required to open-source your code if it links to this OT code, but only if you are distributing binaries of your own code. If you are instead running your code on your website only (so-called “software as a service”), and you are not distributing binaries, then you do not have to open-source your own code in order to link to this OT code.
 
