@@ -1,0 +1,30 @@
+The OT Test GUI is meant to be run from the testwallet folder. 
+
+-------------------------
+
+To install it:
+
+1) Copy JavaWrapper.jar to the testwallet folder.
+
+2) Unzip lib.zip to the testwallet folder.
+
+-------------------------
+
+To run it:
+
+   cd Open-Transactions/testwallet 
+   java -jar JavaWrapper.jar
+
+-------------------------
+
+Note: This will only work if OT is already built in Java mode. (The GUI assumes that the OTAPI shared library is already built and ready-to-go in the testwallet folder.)
+
+If this is not the case, here are instructions to build OT in Java mode:
+
+1) cd Open-Transactions
+
+2) make clean
+
+3) make java
+
+From here, then @cd testwallet@ and run the Jar.
