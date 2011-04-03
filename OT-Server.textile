@@ -8,3 +8,10 @@ You will probably end up running it this way:
 @./transaction.exe test /users/whatever/Open-Transactions/transaction/data_folder@
 
 See the transaction/OTServer.h and transaction/OTServer.cpp files for the bulk of the server code.
+
+------------------------------------
+
+*See also:*
+The [[OT Test GUI|TestGUI]]
+The [[command line test wallet|Test Wallet commands]]
+The [[OT API|API]] and [[Use Cases]].
