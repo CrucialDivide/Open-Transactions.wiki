@@ -7,7 +7,7 @@ NAME: *OTLib*..............— A _class library_..............*LICENSE*: LAGPLv3
 NAME: *OT-API*.............— A _Client API_................*LICENSE*: LAGPLv3
 NAME: *OT-Server*........— A _Server Application_......*LICENSE*: AGPLv3
 NAME: *testwallet*........— A _command-line client_....*LICENSE*: LAGPLv3
-NAME: *OT-TestGUI*...— A Java _Client App_............*LICENSE*: GPLv3
+NAME: *OT-TestGUI*....— A Java _Client App_............*LICENSE*: GPLv3
 
 --------------------------------------------
 
