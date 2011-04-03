@@ -1,4 +1,5 @@
-The OT Test GUI is meant to be run from the "testwallet":https://github.com/FellowTraveler/Open-Transactions/tree/master/testwallet folder. (That is the same folder containing the [[command line test wallet|Test Wallet commands]] as well as the [[OT API|API]].)
+The OT Test GUI is meant to be run from the "testwallet":https://github.com/FellowTraveler/Open-Transactions/tree/master/testwallet folder. 
+(That is the same folder containing the [[command line test wallet|Test Wallet commands]] as well as the [[OT API|API]].)
 
 -------------------------
 
@@ -26,3 +27,8 @@ If this is not the case, here are instructions to build OT in Java mode:
 @make java@
 
 From here, then @cd testwallet@ and run the Jar. (Above.)
+
+-------------------------
+
+See also:  [[OT-Server]]
+
