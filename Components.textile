@@ -15,7 +15,8 @@ NAME: *OT-TestGUI*......— A Java _Client App_.........*LICENSE*: GPLv3
 
 -- *OTLib* is the core foundational library of C++ classes. It doesn’t include any transport code, server code, or client code.
 
--- The *OT-API* implements the client side of the Xml-OTX protocol, as a C++ class or as a set of C functions. (With wrappers for Ruby, Python, Php5, Perl5, Java, etc.)
+-- The *OT-API* implements the client side of the Xml-OTX protocol, as a C++ class or as a set of C functions. 
+      (With wrappers for Ruby, Python, Php5, Perl5, Java, etc.)
 
 -- The *OT-Server* (transaction.exe) is a software implementation of the server side of the Xml-OTX protocol.
 
