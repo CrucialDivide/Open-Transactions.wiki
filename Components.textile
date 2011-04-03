@@ -7,22 +7,23 @@ NAME: *OTLib*..............— A _class library_..............*LICENSE*: LAGPLv3
 NAME: *OT-API*.............— A _Client API_................*LICENSE*: LAGPLv3
 NAME: *OT-Server*........— A _Server Application_......*LICENSE*: AGPLv3
 NAME: *testwallet*........— A _command-line client_....*LICENSE*: LAGPLv3
-NAME: *OT-TestGUI*......— A Java _Client App_.........*LICENSE*: GPLv3
+NAME: *OT-TestGUI*.....— A Java _Client App_..........*LICENSE*: GPLv3
 
 --------------------------------------------
 
--- *Xml-OTX* and *Xml-OTC* will be described by an as-yet-unwritten RFC (I guess.)
+-- *[[Xml-OTX|Messaging]]*, which describes the internal OTMessage format (a russian-doll metaphor of nested, signed contracts) and *[[Xml-OTC|Sample Currency Contract]]*, which describes the basic file format it is based on, will be fully illuminated in as-yet-unwritten RFCs (I guess.)
 
--- *OTLib* is the core foundational library of C++ classes. It doesn’t include any transport code, server code, or client code.
+-- *[[OTLib|List of Classes]]* is the core foundational library of C++ classes. It doesn’t include any transport code, server code, or client code.
 
--- The *OT-API* implements the client side of the Xml-OTX protocol, as a C++ class or as a set of C functions. 
-      (With wrappers for Ruby, Python, Php5, Perl5, Java, etc.)
+-- The *[[OT-API|API]]* implements the [[client side of the Xml-OTX protocol|Use Cases]], as a C++ class as well as a header file with straight C functions. (OT also includes wrappers for Java, Ruby, Python, Php5, Perl5, LISP, etc.) The OT API is the high-level interface that most developers will actually use.
 
--- The *OT-Server* (transaction.exe) is a software implementation of the server side of the Xml-OTX protocol.
+-- The *[[OTTP URI Format]]* (incomplete) Would enable Open Transactions links to be added to HTML and other hyperlinked media. (Open Transactions requires client-side processing and storage, for verifying receipts, withdrawing cash, signing cheques, etc.) The use of OTTP URIs would allow web developers to link to OT resources, which could then be processed on the client side with the user's approval (and via the user's GUI.)
 
--- *Testwallet* is a command-line test program — a software implementation of the client side of the Xml-OTX protocol.
+-- The *[[OT Server]]* (transaction.exe) is a software implementation of the server side of the Xml-OTX protocol.
 
--- The *TestGUI* is a Java client GUI that operates via the OT-API (in Java).
+-- The *[[testwallet|Test Wallet commands]]* is a command-line test program — a software implementation of the client side of the Xml-OTX protocol.
+
+-- The *[[TestGUI]]* is a Java client GUI that operates via the OT-API (in Java).
 
 --------------------------------------------
 
