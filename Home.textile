@@ -4,7 +4,7 @@
 
 WHAT IS **"Open Transactions"** ?
   * It's a solid, [[easy-to-use|Use Cases]], **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
-  * Including an **[[API]]**, a working **[[SERVER|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
+  * Including a **[[client API|API]]**, a working **[[SERVER|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
 
 Featuring:
   * **Untraceable Digital Cash** (real blinded tokens).
