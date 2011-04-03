@@ -12,9 +12,8 @@ To install it:
 
 To run it:
 
-   cd Open-Transactions/testwallet 
-   
-   java -jar JavaWrapper.jar
+@cd Open-Transactions/testwallet@
+@java -jar JavaWrapper.jar@
 
 -------------------------
 
@@ -22,10 +21,8 @@ Note: This will only work if OT is already built in Java mode. (The GUI assumes 
 
 If this is not the case, here are instructions to build OT in Java mode:
 
-1) cd Open-Transactions
+@cd Open-Transactions@
+@make clean@
+@make java@
 
-2) make clean
-
-3) make java
-
-From here, then @cd testwallet@ and run the Jar.
+From here, then @cd testwallet@ and run the Jar. (Above.)
