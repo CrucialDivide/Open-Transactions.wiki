@@ -7,6 +7,18 @@ When you run it this way, it gives some instructions: @./transaction.exe@
 You will probably end up running it this way:
 @./transaction.exe test /users/whatever/Open-Transactions/transaction/data_folder@
 
+From here, *watch the output* while you are running your client, so you can see what is happening on the server side.
+
+------------------------------------
+
+The default data store for the server is:
+@Open-Transactions/transaction/data_folder@
+
+And the main datafile is:
+@Open-Transactions/transaction/data_folder/notaryServer.xml@
+
+------------------------------------
+
 See the transaction/OTServer.h and transaction/OTServer.cpp files for the bulk of the server code.
 
 ------------------------------------
