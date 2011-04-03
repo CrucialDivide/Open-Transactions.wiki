@@ -1,13 +1,13 @@
 *Open Transactions* is quickly turning into a family of components:
 
-NAME: *Xml-OTC*      — A file format..........LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
-NAME: *Xml-OTX*      — A messaging protocol...LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
-NAME: *OTTP*         — A URI format...........LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
-NAME: *OTLib*        — A class library........LICENSE: *LAGPLv3*  
-NAME: *OT-API*       — A Client API...........LICENSE: *LAGPLv3* 
-NAME: *OT-Server*    — A Server Application...LICENSE: *AGPLv3*
-NAME: *testwallet*   — A command-line client..LICENSE: *LAGPLv3 
-NAME: *OT-TestGUI*   — A Java Client App......LICENSE: *GPLv3*
+NAME: *Xml-OTC*......— A file format..........LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
+NAME: *Xml-OTX*......— A messaging protocol...LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
+NAME: *OTTP*.........— A URI format...........LICENSE: *GNU Free Documentation License ? Unlicense? RFC?*
+NAME: *OTLib*........— A class library........LICENSE: *LAGPLv3*  
+NAME: *OT-API*.......— A Client API...........LICENSE: *LAGPLv3* 
+NAME: *OT-Server*....— A Server Application...LICENSE: *AGPLv3*
+NAME: *testwallet*...— A command-line client..LICENSE: *LAGPLv3 
+NAME: *OT-TestGUI*...— A Java Client App......LICENSE: *GPLv3*
 --------------------------------------------
 
 *Xml-OTX* and *Xml-OTC* will be described by an as-yet-unwritten RFC (I guess.)
