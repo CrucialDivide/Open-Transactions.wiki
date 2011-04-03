@@ -13,6 +13,7 @@ To install it:
 To run it:
 
    cd Open-Transactions/testwallet 
+   
    java -jar JavaWrapper.jar
 
 -------------------------
