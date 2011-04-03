@@ -577,6 +577,10 @@ This will only work if the nym is loaded (as long as you have typed "load" you'l
 
 *I THINK THE GNU LICENSE IS TOO RESTRICTIVE...*
 
+The various components of Open Transactions are released under the GPLv3, APGLv3, and LAGPLv3 licences (depending on which component.) Developers: If you are only using the OT-API, then you are under the LAGPL, not the AGPL, *meaning you do not have to release your own source code if you don't want to*. [[See this article for more details.|Components]]
+
+NOTES:
+
 I didn't understand the GNU license very well until I started researching the best license to use for this software. Now that I have researched the issue, I'm a big fan of Stallman and the whole "Free Software Movement.":http://www.fsf.org/ 
 
 Here is the basic meaning of the GNU license that OT uses:
@@ -597,7 +601,7 @@ Here is the basic meaning of the GNU license that OT uses:
 
 8) The Open Transactions software is intended for an audience of users who may choose to run it in an anonymous and untraceable manner. Due to this, obviously, it won't always be possible to enforce the license.
 
-9) Also, if you develop software that uses Open Transactions, but your users download the two separately, then you are not bound by any of the license terms at all (only your users are.) For example, users of FireGPG must download GPG _itself_ separately, and install that first, before they can download and install FireGPG. In this way, FireGPG is able to be offered under the Mozilla License, even though GPG itself is offered under the GNU license. This is because the FireGPG developer was not bound by the terms of the GPL, since users download the two separately.
+9) Also, if you develop software that uses Open Transactions, but does not directly link to it, then you are not bound by any of the license terms at all (only your users are.) For example, users of FireGPG must download GPG _itself_ separately, and install that first, before they can download and install FireGPG. In this way, FireGPG is able to be offered under the Mozilla License, even though GPG itself is offered under the GNU license. This is because the FireGPG developer was not bound by the terms of the GPL, since users download the two separately, and the two programs do not actually link together.
 
 Makes sense? 
 
