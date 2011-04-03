@@ -575,39 +575,16 @@ This will only work if the nym is loaded (as long as you have typed "load" you'l
 
 ==<hr />==
 
-*I THINK THE GNU LICENSE IS TOO RESTRICTIVE...*
+*LICENSE ?*
 
-The various components of Open Transactions are released under the GPLv3, APGLv3, and LAGPLv3 licences (depending on which component.) Developers: If you are only using the OT-API, then you are under the LAGPL, not the AGPL, *meaning you do not have to release your own source code if you don't want to*. [[See this article for more details.|Components]]
+The various components of Open Transactions are released under the GPLv3, APGLv3, and LAGPLv3 licenses (depending on which component.) Developers: If you are only using the OT-API, then you are under the LAGPL, _not_ the AGPL, *meaning you do not have to release your own source code if you don't want to*. [[See this article for more details.|Components]]
 
-NOTES:
-
-I didn't understand the GNU license very well until I started researching the best license to use for this software. Now that I have researched the issue, I'm a big fan of Stallman and the whole "Free Software Movement.":http://www.fsf.org/ 
-
-Here is the basic meaning of the GNU license that OT uses:
-
-1) This software was written by me, and therefore I start out owning all the rights to it, in the eyes of all that is good and holy. (This first line is actually true for all licenses, and is presumed by law in cases where there is no license.) 
-
-2) I have released this creation as free software, so that YOU have freedom to also use it, and so that you and everyone else may benefit from all of the contributions of the entire community back into the code.
-
-3) You can freely download Open Transactions, and read it, and run it, and modify it, and redistribute it, and have your own users, and even run your own commercial business based on it, and even make MONEY off of it -- and even *keep all the money to yourself!*
-
-*4) ...But only under the condition that the code YOU write, using Open Transactions, is ALSO free software!*
-
-5) In this way, others may benefit from _your_ open source, just as you benefit from _this_ open source.
-
-6) The GNU license creates a protective, legal "buffer zone":http://www.dwheeler.com/blog/2006/09/01/#gpl-bsd so that a long-term community can build around the software, safely contributing to it, to the benefit of all, even amongst a large group of business competitors (see Linux, for example.) The license creates an incentive for separate entities to plow money into development of the software, without any fear that their competitors will simply copy the code without reciprocating.
-
-7) This GNU license is also completely optional. If you don't like it, you can always contact the developer and arrange for a different license. (In fact, this is true for ALL software licenses.)
-
-8) The Open Transactions software is intended for an audience of users who may choose to run it in an anonymous and untraceable manner. Due to this, obviously, it won't always be possible to enforce the license.
-
-9) Also, if you develop software that uses Open Transactions, but does not directly link to it, then you are not bound by any of the license terms at all (only your users are.) For example, users of FireGPG must download GPG _itself_ separately, and install that first, before they can download and install FireGPG. In this way, FireGPG is able to be offered under the Mozilla License, even though GPG itself is offered under the GNU license. This is because the FireGPG developer was not bound by the terms of the GPL, since users download the two separately, and the two programs do not actually link together.
-
-Makes sense? 
-
-Everyone has their favorite license, just like everyone has their favorite language. I think GNU AGPL one is pretty fair and unrestrictive, and it's supportive of any efforts to run OT servers. It also supports the free software movement, and protects the interests of a long-term community based around OT (just like the GNU license has done for Linux.) Proprietary, closed-source outfits also still have an option to arrange for a commercial license to the original OT code, for those who wish to put their resources towards maintaining their own fork of the code.
-
-*IMPORTANT SECURITY NOTE ON THE LICENSE:*  The GPL license is also an important security precaution, because it requires people to release their source code for any project that includes the Open Transactions library. Under other open-source licenses, anyone could download OT and incorporate it into closed-source projects, making it possible to skim or perform other skullduggery, _on users' computers_ where the open-source community could not audit and verify the quality of the code.  
-
-Imagine a fancy new anonymous p2p wallet and file-sharing software that you get for free, not realizing that it skims 1% of the resource allocation from your wallet and sends it back to the software developer. These things can happen when source is closed... And where OT is concerned, we're talking about software that's designed to transfer value securely and untraceably. People will have trouble trusting the name "Open Transactions" if they associate it with one scandal after another. The best solution is to force developers to open their code -- just like GPG.
+NAME: *Xml-OTC*..........— A _file format_................*LICENSE*: GNU Free Documentation License ? Unlicense? RFC?
+NAME: *Xml-OTX*..........— A _messaging protocol_...*LICENSE*: GNU Free Documentation License ? Unlicense? RFC?
+NAME: *OTTP*...............— A _URI format_...............*LICENSE*: GNU Free Documentation License ? Unlicense? RFC?
+NAME: *OTLib*..............— A _class library_..............*LICENSE*: LAGPLv3  
+NAME: *OT-API*.............— A _Client API_................*LICENSE*: LAGPLv3
+NAME: *OT-Server*........— A _Server Application_......*LICENSE*: AGPLv3
+NAME: *testwallet*........— A _command-line client_....*LICENSE*: LAGPLv3
+NAME: *OT-TestGUI*......— A Java _Client App_.........*LICENSE*: GPLv3
 
