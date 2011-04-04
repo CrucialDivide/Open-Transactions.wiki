@@ -24,7 +24,7 @@ Featuring:
 ---------------------------
 
 *[[FAQ]]*
-*[[Components and Licensing|Components]]*
+*[[Components and GNU Licensing|Components]]*
 *[[Install Notes|Install]]*
 *[[Use Cases]]*
 *[[API]]*
