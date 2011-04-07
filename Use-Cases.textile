@@ -241,13 +241,22 @@ Now that it's all set up, call @OT_API_exchangeBasket()@ to actually message the
 *PROCESSING YOUR INBOX*
 
 *Process the Receipts and Pending Transfers in your Inbox*
-First, call @OT_API_getInbox()@ to grab the latest inbox from the server.
-(You will also probably want to call @OT_API_getOutbox@ as well as
-@OT_API_getAccount@, since you need to have the latest versions of
-those files, or your balance agreement will be calculated wrong,
-causing your transaction to fail.)
+Call @OT_API_FlushMessageBuffer@
+Call @OT_API_getInbox()@ to grab the latest inbox from the server. 
+YOU NEED TO WAIT A FEW MS HERE SO YOU HAVE TIME TO RECEIVE THE REPLY.
+Then, call @OT_API_PopMessageBuffer()@ to retrieve any server reply.
 
-Then call @OT_API_LoadInbox()@ to load it from local storage.
+
+You will also probably want to call @OT_API_getAccount@ as well as
+@OT_API_getOutbox@, using the above method, since you need to have
+the latest versions of those files, or your balance agreement will
+be calculated wrong, causing your transaction to fail.
+NOTE: You only have to getOutbox for a brand new account. After that, 
+OT will keep it in sync automatically. But the Account and the Inbox
+need to be downloaded all the time, since they change on server side
+occasionally.
+
+Then call @OT_API_LoadInbox()@ to load the inbox ledger from local storage.
  
  (During this time, your user has the opportunity to peruse the
  inbox, and to decide which transactions therein he wishes to 
