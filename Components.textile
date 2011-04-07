@@ -35,7 +35,7 @@ NAME: *OT-TestGUI*.....— A Java _Client App_..........*LICENSE*: GPLv3
 
 *AGPLv3*: Even when you are not distributing binaries, but you are using this OT code in your site — “software as a service” — then *your own code that links to it must be open-source as well*. (Otherwise contact the developer for an alternate license.)
 
-*LAGPLv3*:  The "LAGPL":http://mo.morsi.org/blog/node/270 license is like *LGPL combined with AGPL*. Basically: even when you’re not distributing binaries, but *you are using the OT-API in your website — “software as a service” — then your own code may remain private, but any improvements to the OT library or API code itself must be made publicly available*. (Just as the LGPL is now written as a set of additional permissions on top of GPL, so is the LAGPL written as a set of additional permissions on top of AGPL.)
+*LAGPLv3*:  The "LAGPL":http://mo.morsi.org/blog/node/270 license is like *AGPL enforcement but with LGPL permissions*. Basically: whether you are distributing binaries, or you are using the OT-API in your website (“software as a service”) either way, *your own code may remain private, but any improvements to the OT library or API code itself must be made publicly available*. (Just as the LGPL is now written as a set of additional permissions on top of GPL, so is the LAGPL written as a set of additional permissions on top of AGPL.)
 
 -------------------------------------------------------
 
