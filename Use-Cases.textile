@@ -258,9 +258,11 @@ occasionally.
 
 Then call @OT_API_LoadInbox()@ to load the inbox ledger from local storage.
  
- (During this time, your user has the opportunity to peruse the
+ During this time, your user has the opportunity to peruse the
  inbox, and to decide which transactions therein he wishes to 
- accept or reject.)
+ accept or reject. Usually the inbox is display on the screen,
+ then the user selects various items to accept or reject, and
+ then the user clicks "Process Inbox" and then you do this:
  
 Then call @OT_API_Ledger_CreateResponse()@ in order to create a 'response' ledger for that inbox, which will be sent to the server to signal your responses to the various inbox transactions.
 Then call @OT_API_Ledger_GetCount()@ (pass it the inbox) to find out how many transactions are inside of it.  Use that count to LOOP through them...
