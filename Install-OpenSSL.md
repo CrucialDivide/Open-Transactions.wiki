@@ -5,7 +5,8 @@
 1) Download openssl 1.0.0 and put it in a folder called "openssl". 
 2) Build it however appropriate for your system, but do NOT install it.
 3) Make sure this "openssl" folder is in the same parent folder as your "Open-Transactions" folder is.
-3) Use the DSP=1 build option when building OT, and OT will know to look in the "../openssl" folder for OpenSSL (instead of using /usr/lib/whatever like it normally would.)
+3) Use the DSP=1 build option when building OT, and OT will know to look in the "../openssl" folder for OpenSSL 
+(instead of using /usr/lib/whatever like it normally would.)
 </code>
 </pre>
 
