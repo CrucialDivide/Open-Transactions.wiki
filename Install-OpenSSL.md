@@ -1,4 +1,4 @@
-[[Install]] notes for Open Transactions: OpenSSL 1.0.0
+[[Install]] notes
 
 **Note: If you are concerned about changing your machine configuration and version of OpenSSL, that's fine, you can leave OpenSSL 0.9.8 as your system version, and install a separate build of OpenSSL 1.0.0d specifically for Open Transactions to use:**  
 <pre><code>
