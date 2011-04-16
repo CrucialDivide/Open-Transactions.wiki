@@ -15,7 +15,7 @@ NAME: *OT-TestGUI*.....— A Java _Client App_..........*LICENSE*: GPLv3
 
 -- *[[OTLib|List of Classes]]* is the core foundation library of OT's C++ classes, and comprises the bulk of the code. (Though it doesn’t include any transport code, server code, or client code.) Classes such as OTToken, OTMint, OTCheque, OTMessage, OTIdentifier, etc can be found here.
 
--- The *[[OT-API|API]]* implements the [[client side of the Xml-OTX protocol|Use Cases]], as a C++ class as well as a header file (as straight C functions.) OT also includes wrappers for Java, Ruby, Python, Php5, Perl5, LISP, etc. *The OT API is the high-level interface that most developers will actually use.*
+-- The *[[OT-API|API]]* implements the [[client side of the Xml-OTX protocol|Use Cases]]. *The OT API is the high-level interface that most developers will actually use.* OT also includes interfaces for Java, Ruby, Python, Php5, Perl5, LISP, C, C++, etc. 
 
 -- The *[[OTTP URI Format]]* (incomplete) Would enable Open Transactions links to be added to HTML and other hyperlinked media. (Open Transactions requires client-side processing and storage, for verifying receipts, withdrawing cash, signing cheques, etc.) The use of OTTP URIs would allow web developers to link to OT resources, which could then be processed on the client side with the user's approval (and via the user's GUI.)
 
