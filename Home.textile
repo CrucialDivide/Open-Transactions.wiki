@@ -1,4 +1,4 @@
-*Radio Interview about Open Transactions* (and Bitcoin), on "AgoristRadio":http://agoristradio.com/?p=234.
+_Radio Interview about Open Transactions (and Bitcoin),_ on "AgoristRadio":http://agoristradio.com/?p=234.
 
 *Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
 
