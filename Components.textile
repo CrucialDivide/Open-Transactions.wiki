@@ -7,7 +7,7 @@ NAME: *OTLib*..............— A _class library_..............*LICENSE*: LAGPLv3
 NAME: *OT-API*.............— A _Client API_................*LICENSE*: LAGPLv3
 NAME: *OT-Server*........— A _Server Application_......*LICENSE*: AGPLv3
 NAME: *testwallet*........— A _command-line client_....*LICENSE*: LAGPLv3
-NAME: *OT-TestGUI*.....— A Java _Client App_..........*LICENSE*: GPLv3
+NAME: *Moneychanger*.....— A Java _Client App_..........*LICENSE*: GPLv3
 
 --------------------------------------------
 
@@ -23,7 +23,7 @@ NAME: *OT-TestGUI*.....— A Java _Client App_..........*LICENSE*: GPLv3
 
 -- The *[[testwallet|Test Wallet commands]]* is a command-line test program — a software implementation of the client side of the Xml-OTX protocol.
 
--- The *[[TestGUI]]* is *a client GUI that operates via the OT-API (in Java)*.
+-- The *[[TestGUI]]* is now called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki/ and it's *a client GUI that operates via the OT-API (in Java)*.
 
 --------------------------------------------
 
