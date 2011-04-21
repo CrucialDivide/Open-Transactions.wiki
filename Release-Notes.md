@@ -49,6 +49,17 @@ Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Case
 
 NOTES on the Version:
 
+   0.54 --- OT now stores the last 1024 logs internally, and makes them
+            available via the API. Various other API debugging was done.
+
+   0.53 --- API functions for Nym outbox, and for checking success status
+            of a transaction message. Various other API fixes preparing
+            for the upcoming test GUI.
+
+   0.52 --- API functions for deleting Nyms, Accounts, and Contracts.
+
+   0.51 --- API functions for Mail and Transactions.
+
    0.50 --- BASE-62-ENCODED IDs (much more compact.)
 
    0.45 --- Added a few API functions and updated the Windows build.
