@@ -1,8 +1,9 @@
-
 To get started, see the [[Install]] page, then come here.
 
 To get started _coding_, see the [[Use Cases]], and the [[OT API|API]].
 (The use cases on this page are available through the API.)
+
+If you prefer a GUI client, check out "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki
 
 ============================================================
 
