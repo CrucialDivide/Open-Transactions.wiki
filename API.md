@@ -1,4 +1,4 @@
-See the [[Use Cases]] for descriptions of how these API functions can be used. For examples, check out the "Moneychanger GUI":https://github.com/FellowTraveler/Moneychanger/wiki (it's in Java.)
+See the [[Use Cases]] for descriptions of how these API functions can be used. For examples, check out the [[Moneychanger GUI|https://github.com/FellowTraveler/Moneychanger/wiki]] (it's in Java.)
 Also see the [[Install Instructions|Install]] as well as the [[Test Wallet commands]] 
 for corollary info.
 
