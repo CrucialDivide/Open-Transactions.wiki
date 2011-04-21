@@ -1,3 +1,5 @@
+"Moneychanger official wiki":https://github.com/FellowTraveler/Moneychanger/wiki
+
 The OT Test GUI is meant to be run from the "testwallet folder":https://github.com/FellowTraveler/Open-Transactions/tree/master/testwallet 
 (That is the same folder containing the [[command line test wallet|Test Wallet commands]] as well as the [[OT API|API]].)
 
@@ -31,4 +33,4 @@ From here, then @cd testwallet@ and run the Jar. (Above.)
 -------------------------
 
 See also:  [[OT-Server]]
-
+See also:  "Moneychanger official wiki":https://github.com/FellowTraveler/Moneychanger/wiki
