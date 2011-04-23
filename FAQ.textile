@@ -1,3 +1,11 @@
+**DO YOU HAVE A GUI YET?**
+
+Yes. I didn't have time to write one, so I actually paid a guy to do it on contract.
+
+It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki.
+
+---------------------------------------------
+
 **UNTRACEABLE DIGITAL CASH? ... FOR REAL?**
 
 > Is this the *real* stuff? With blinded tokens? As in, invented by David Chaum?
