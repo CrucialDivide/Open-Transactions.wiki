@@ -135,6 +135,12 @@ Update: The Spent Token Database is now operational as well!
 
 Bitcoin is a distributed, p2p-based cryptocurrency, and its properties are quite complementary with Open Transactions. Both systems seem to solve different problems and indeed they solve problems for each other.
 
+**Bitcoin gives OT:**  a universal "glue" between servers, a network of existing exchangers, and a publicly-auditable, reserve currency that cannot be confiscated or shut down.
+
+**OT gives Bitcoin:** Untraceable cash, instant finality of settlement, and convertibility to other currencies on OT Markets.
+
+In more detail:
+
 Bitcoin Pros:
 Bitcoin cannot be confiscated since there are no real-world assets backing it.
 Bitcoin cannot be shut down since there is no central server. (Unlike Napster...)
