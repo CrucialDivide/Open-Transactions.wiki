@@ -1,11 +1,11 @@
-"Moneychanger official wiki":https://github.com/FellowTraveler/Moneychanger/wiki
+Click here for the "Moneychanger official page":https://github.com/FellowTraveler/Moneychanger
 
-The OT Test GUI is meant to be run from the "testwallet folder":https://github.com/FellowTraveler/Open-Transactions/tree/master/testwallet 
+__Moneychanger__ is meant to be run from the "testwallet folder":https://github.com/FellowTraveler/Open-Transactions/tree/master/testwallet 
 (That is the same folder containing the [[command line test wallet|Test Wallet commands]] as well as the [[OT API|API]].)
 
 -------------------------
 
-To install the GUI there:
+To install __Moneychanger__ there:
 
 1) Copy JavaWrapper.jar to the testwallet folder.
 
@@ -27,6 +27,12 @@ If this is not the case, here are instructions to build OT in Java mode:
 @cd Open-Transactions@
 @make clean@
 @make java@
+
+Moneychanger also requires one change to OT, before building...
+Do a search-and-replace on one file:
+* Open this file: Open-Transactions/testwallet/OTAPI_java.c
+* Search and replace. Search for this string: Java_otapiJNI
+* Replace (entire file): Java_com_wrapper_core_jni_otapiJNI
 
 From here, then @cd testwallet@ and run the Jar. (Above.)
 
