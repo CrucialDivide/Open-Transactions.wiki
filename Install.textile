@@ -87,7 +87,7 @@ Once the server is running, then try the java GUI in a separate terminal:
 
 @cd Open-Transactions && cd testwallet && java -jar JavaWrapper.jar@
 
-The Java GUI ("Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki) will only work if OT is built in Java mode. That means using @make java@, instead of @make rpc@ (in the Open-Transactions folder when you build OT.)
+The Java GUI ("Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki) will only work if OT is built in Java mode. That means using @make java@, instead of @make rpc@ (in the Open-Transactions folder when you build OT.) This will also only work if you have copied the Moneychanger files (JavaWrapper.jar, and the lib directory) into your Open-Transactions/testwallet folder.  See Moneychanger instructions for more details.
 
-The _data folder_ for the client is @Open-Transactions/testwallet/data_folder@
+The _data folder_ for the client (either testwallet or Moneychanger) is @Open-Transactions/testwallet/data_folder@
 If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
