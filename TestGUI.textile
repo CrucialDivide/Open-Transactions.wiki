@@ -22,17 +22,17 @@ To run it:
 
 Note: This will only work if OT is already built in Java mode. (The GUI assumes that the OTAPI shared library is already built and ready-to-go in the testwallet folder.)
 
-If this is not the case, here are instructions to build OT in Java mode:
-
-@cd Open-Transactions@
-@make clean@
-@make java@
-
-Moneychanger also requires one change to OT, before building...
+Also: Moneychanger also requires one change to OT, before building...
 Do a search-and-replace on one file:
 * Open this file: Open-Transactions/testwallet/OTAPI_java.c
 * Search and replace. Search for this string: Java_otapiJNI
 * Replace (entire file): Java_com_wrapper_core_jni_otapiJNI
+
+To build OT in Java mode:
+
+@cd Open-Transactions@
+@make clean@
+@make java@
 
 From here, then @cd testwallet@ and run the Jar. (Above.)
 
