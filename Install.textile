@@ -2,6 +2,8 @@ These are the abbreviated install notes. For actual instructions:
 [[Mac/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]]
 [[Windows Instructions incl. OpenSSL|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
 
+For Troubleshooting notes, "click here":https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting.
+
 ------------
 
 *OpenSSL version 1.0.0 is required...*
