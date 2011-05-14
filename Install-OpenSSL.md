@@ -1,12 +1,26 @@
 Click to go back to the [[OT install notes|Install]].
+[Click here for the Troubleshooting notes.](https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting)
 
-**Note: If you are concerned about changing your machine configuration and version of OpenSSL, that's fine, you can leave OpenSSL 0.9.8 as your system version, and install a separate build of OpenSSL 1.0.0d specifically for Open Transactions to use:**  
+**Note: If you are concerned about changing your machine configuration and 
+version of OpenSSL, that's fine, you can leave OpenSSL 0.9.8 as your system 
+version, and install a separate build of OpenSSL 1.0.0d specifically for 
+Open Transactions to use:**  
 <pre><code>
 1) Download openssl 1.0.0 and put it in a folder called "openssl". 
 2) Build it however appropriate for your system, but do NOT install it.
-3) Make sure this "openssl" folder is in the same parent folder as your "Open-Transactions" folder is.
-3) Use the DSP=1 build option when building OT, and OT will know to look in the "../openssl" folder for OpenSSL 
-(instead of using /usr/lib/whatever like it normally would.)
+
+NOTE: If you are using 64-bit Linux, and if you plan on using the OT API, then you most likely 
+want to configure OpenSSL in SHARED MODE before building OpenSSL, (OpenSSL will not be built in 
+this manner by default, on your system.) If you fail to do this, then you will get -fPIC errors 
+when trying to build OT. See the troubleshooting document for full instructions.
+
+3) Make sure the new "openssl" folder (steps 1/2) is in the same parent folder as your 
+"Open-Transactions" folder is. So if you type 'ls', then you will see the openssl folder 
+and the Open-Transactions folder sitting side-by-side.
+4) ALSO add a symbolic link INSIDE the Open-Transactions folder, which points back to the 
+same openssl folder. Like this:  cd Open-Transactions && ln -s ../openssl .
+5) Use the DSP=1 build option when building OT, and OT will know to look in the '../openssl' 
+folder for OpenSSL (instead of using /usr/lib/whatever/openssl like it normally would.)
 </code>
 </pre>
 
@@ -31,7 +45,8 @@ From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowT
 	* On FreeBSD (as root):  cd /usr/ports/security/openssl/ && make install clean
 
         * On Ubuntu 10.x:  note: Ubuntu does not currently have packages for OpenSSL 1.0.x .  
-              [[Based on this thread|http://ubuntuforums.org/showthread.php?t=1478303]] you can try this:
+              (See Linux instructions above.)
+		[[Based on this thread|http://ubuntuforums.org/showthread.php?t=1478303]] you can try this:
 		./config --prefix=/usr
 		./sudo make
 		./sudo make install
@@ -39,13 +54,15 @@ From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowT
 		openssl version
 		( it should say OpenSSL 1.0.0.x )
 
-        * For 64bit Linux you need to config with
+        * For 64bit Linux you need to config OpenSSL (before building it) with:
 		./config shared -fPIC
 
-		(you also need to compile all the sources with the -fPIC switch)
+		(you also need to compile all other sources with the -fPIC switch. Though OT itself already uses it automatically, when appropriate, there's no guarantee for the other libraries, such as OpenSSL.)
 
 
 For Windows:  [[Windows Instructions incl. OpenSSL|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
 </code></pre>
 
-[[Install]] notes
+Click to go back to the [[OT install notes|Install]].
+[Click here for the Troubleshooting notes.](https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting)
+
