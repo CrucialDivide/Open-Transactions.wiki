@@ -1,17 +1,35 @@
 These are the abbreviated install notes. For actual instructions:
-[[Mac/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]]
-[[Windows Instructions incl. OpenSSL|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
+[[Mac|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]] / [[LINUX|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]] / [[FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]] / [[Windows|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
 
-For Troubleshooting notes, "click here":https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting.
+"For Troubleshooting notes, click here.":https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting
 
 ------------
 
-*OpenSSL version 1.0.0 is required...*
-*Version 0.9.8 will not work, and that's probably what you have now.*
+INSTALL:   *OpenSSL version 1.0.0 is required...*
+
+Version 0.9.8 will not work, and that's probably what you have now.
 
 [[Click here for OpenSSL instructions|Install OpenSSL]]
 
-------------
+---------------------------------------------------------------
+
+INSTALL:  MsgPack Library (data packing library now used by OT.)
+
+Available here:  msgpack.org
+To install from command line:  @port install msgpack@
+(OR) @brew install msgpack@
+
+Install instructions for all platforms:
+http://wiki.msgpack.org/display/MSGPACK/QuickStart+for+C+Language
+
+---------------------------------------------------------------
+
+INSTALL: Google's Protocol Buffers library (another data packer.)
+
+Available here: 
+http://code.google.com/p/protobuf/downloads/list
+
+---------------------------------------------------------------
 
 *DOWNLOAD OPEN TRANSACTIONS*
 
@@ -35,8 +53,10 @@ Source code (FYI): [[https://github.com/FellowTraveler/Open-Transactions]]
 *BUILD THE OT API*
 
 To build the API for a specific language, try:
-
+	@make clean@   (Between every build!!)
+(Then...)
 	@make java@
+	@make csharp@
 	@make python@
 	@make php5@
 	@make perl5@
@@ -51,6 +71,8 @@ Etc. (Do this in the "Open-Transactions" main folder.) Use @make clean@ between 
 
 See [[API-README|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for full instructions on building the API for the various different languages. 
 (There are more languages available.)
+
+"For Troubleshooting notes, click here.":https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting
 
 ------------
 
