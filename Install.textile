@@ -9,7 +9,9 @@ INSTALL:   *OpenSSL version 1.0.0 is required...*
 
 Version 0.9.8 will not work, and that's probably what you have now.
 
-[[Click here for OpenSSL instructions|Install OpenSSL]]
+Furthermore, if you are using 64-bit Linux, and you're planning to use the OT API,
+then you almost certainly need to configure/rebuild OpenSSL in shared mode, before 
+it will link properly:  [[Click here for OpenSSL instructions|Install OpenSSL]]
 
 ---------------------------------------------------------------
 
