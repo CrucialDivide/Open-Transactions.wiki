@@ -49,6 +49,39 @@ Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Case
 
 NOTES on the Version:
 
+   0.62 --- Load/SaveWallet uses the new Storage class. Dynamic casting
+            was added to the storable objects. Pack/Unpack were debugged.
+            Store/Query now supports plain strings. Contact ID was added.
+            Storable objects now use smart pointers for internals.
+
+   0.61 --- Added new Storage context class! Currently filesystem supported
+            only, BUT you can now add any new storage you want simply by
+            subclassing OTDB::Storage and implementing a few methods!! Many
+            other storage methods can now quickly and easily be added.
+
+            Furthermore, the Storage object was designed to make it easy to
+            swap Packing libraries. OT now supports MsgPack IN ADDITION TO
+            Google's Protobuf library. Soon these will also be used to
+            clear up any binary incompatibilities between different
+            systems running OT. (So the contracts will work on all systems
+            equally.)
+
+   0.60 --- Added password callback! Works in the API, in Java, etc.
+
+   0.59 --- Fixed ANOTHER old bug in receipt verification.
+
+   0.58 --- Added API stub for Import Nym
+
+   0.57 --- Fixed an old bug in receipt verification.
+
+   0.56 --- "Verify Last Signed Receipt against intermediary files" has
+            officially been added to the API. Also added more ability to
+            manipulate Tokens through the API. Also some debugging in 
+            balance agreement (cleaned up an old bug that prevented
+            transactions while certain receipt types were in the inbox.) 
+
+   0.55 --- Minor release, goes along with Moneychanger (new Java GUI.)
+
    0.54 --- OT now stores the last 1024 logs internally, and makes them
             available via the API. Various other API debugging was done.
 
