@@ -33,6 +33,13 @@ http://code.google.com/p/protobuf/downloads/list
 
 ---------------------------------------------------------------
 
+INSTALL: ZeroMQ (transport library)
+
+Available here: 
+http://www.zeromq.org/
+
+---------------------------------------------------------------
+
 *DOWNLOAD OPEN TRANSACTIONS*
 
 @git clone git://github.com/FellowTraveler/Open-Transactions.git@
