@@ -50,10 +50,10 @@ Source code (FYI): [[https://github.com/FellowTraveler/Open-Transactions]]
 
 *BUILD the OT LIBRARY, SERVER and TEST CLIENT*
 
-@cd Open-Transactions && make clean && make rpc@
+@cd Open-Transactions && make clean && make@
 
-"make rpc" builds the (preferred) XmlRpc version of OT, as well as the command-line test client. 
-(Most likely you do _not_ want "make", which is the SSL/TCP version.)
+"make" builds the (preferred) ZEROMQ version of OT, as well as the command-line test client. 
+(Most likely you do _not_ want "make tcp", which is the SSL/TCP version.)
 
 (You are done.)
 
