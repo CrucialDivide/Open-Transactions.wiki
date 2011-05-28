@@ -1,7 +1,6 @@
 _Radio Interview about Open Transactions (and Bitcoin), on AgoristRadio:_ "Part 1":http://agoristradio.com/?p=234 "Part 2":http://agoristradio.com/?p=246
 
 *Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
-Mailing list: open-transactions-subscribe@rayservers.com
 
 ---------------------------
 
@@ -25,6 +24,8 @@ Featuring:
   * [[Soon|Warehouse Receipts]]: Multi-signer Escrow, serial-numbered warehouse receipts, property titles, and arbitration.
 
 ---------------------------
+
+Mailing list: open-transactions-subscribe@rayservers.com
 
 *[[FAQ]]*
 *[[Components and GNU Licensing|Components]]*
