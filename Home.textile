@@ -18,8 +18,7 @@ Featuring:
   * **[[Markets]] with Trades**
   * **Payment Plans** (Re-occurring payments)
   * *Native [[API]]* now available in **Java, Ruby, Python, PHP, Perl, C, C++, Objective-C, C#, Tcl, and LISP.**
-  * Open Transactions as a **Web Service** (*XmlRpc* / *HTTP* [[transport|Messaging]] now available.)
-  * [[Soon|Future Direction]]: Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
+  * [[Soon|Future Direction]]: Real Bills, Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
   * [[Soon|Future Direction]]: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
   * [[Soon|Warehouse Receipts]]: Multi-signer Escrow, serial-numbered warehouse receipts, property titles, and arbitration.
 
@@ -69,9 +68,11 @@ The server itself is a [[transaction processor|Transactions]] in the cypherpunk 
 
   * The software is fully **cross-platform**: **Linux, Mac OS X, FreeBSD, Android, and Windows** are supported with makefiles, project files, and instructions.
 
-  * STORAGE... The library itself is  **storage neutral**, and could be utilized across a variety of different storage systems. All objects serialize to a string, and it is very easy to add support for new storage methods. (Current testserver and testclient use the filesystem with key/value pairs.)
+  * STORAGE... The library itself is  **storage neutral**, and could be utilized across a variety of different storage systems. All objects serialize to a string, and it is very easy to add support for new storage methods. (Current testserver and testclient use the filesystem with key/value pairs.) **Adding a new storage method is as easy as subclassing OTDB::Storage and overriding a few methods. Use any DB you want.**
 
-  * [[TRANSPORT|Messaging]]... The library itself is **transfer-protocol neutral**, and can be utilized across a variety of different transfer protocols. The test server and client support two different modes of transport: (*OTMessage->Xml-Rpc->HTTP*) and (*OTMessage->TCP->SSL*). All objects serialize to a string, and it is very easy to add support for new transport methods via a callback function. For example, the XmlRpc/HTTP server is only about 300 lines of code.
+  * [[TRANSPORT|Messaging]]... The library itself is **transfer-protocol neutral**, and can be utilized across a variety of different transfer protocols. The default implementation uses the "ZeroMQ library":http://zeromq.org/ for transport. Transport is implemented as a callback function, so it's very easy (a few dozen lines of code) to swap in some other system, if you wish.
+
+  * OT currently supports MsgPack and Protobuf for data packing, though new packers can be added by subclassing OTDB::Packer. (JSON is on the horizon...)
 
 The intention is for this software to be integrated as many places as possible... Games, digital cash wallets, distributed data stores, secure voip apps, anonymous bit torrent networks, mixnets, remailers, nym servers, etc. There are many other potential uses.
 
