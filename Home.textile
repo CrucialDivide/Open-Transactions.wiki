@@ -19,7 +19,7 @@ Featuring:
   * **Basket Currencies**
   * **[[Markets]] with Trades**
   * **Payment Plans** (Re-occurring payments)
-  * *Native [[API]]* now available in **Java, Ruby, Python, PHP, Perl, C, D, C++, Objective-C, C#, Tcl, and LISP.**
+  * *Native [[API]]* now available in **Java, Ruby, Python, PHP, Perl, C, "D":http://www.digitalmars.com/d/2.0/overview.html, C++, Objective-C, C#, Tcl, and LISP.**
   * [[Soon|Future Direction]]: Real Bills, Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
   * [[Soon|Future Direction]]: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
   * [[Soon|Warehouse Receipts]]: Multi-signer Escrow, serial-numbered warehouse receipts, property titles, and arbitration.
@@ -66,7 +66,7 @@ The server itself is a [[transaction processor|Transactions]] in the cypherpunk 
 
   * **All communications are secured with OpenSSL.** All messages are also signed and encrypted. All transactions require signatures from relevant parties including the server. 
 
-  * Open Transactions is **open-source**, written in C++, object-oriented, and includes **Native [[API]]s** for **Java, Ruby, Python, PHP, Perl, C, D, C++, Objective-C, C#, Tcl, and LISP.** (Also supporting JRuby, Jython, Scala, Clojure, Groovy, and any other language that works on the JVM.)
+  * Open Transactions is **open-source**, written in C++, object-oriented, and includes **Native [[API]]s** for **Java, Ruby, Python, PHP, Perl, C, "D":http://www.digitalmars.com/d/2.0/overview.html, C++, Objective-C, C#, Tcl, and LISP.** (Also supporting JRuby, Jython, Scala, Clojure, Groovy, and any other language that works on the JVM.)
 
   * The software is fully **cross-platform**: **Linux, Mac OS X, FreeBSD, Android, and Windows** are supported with makefiles, project files, and instructions.
 
