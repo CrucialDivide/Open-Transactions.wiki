@@ -1,53 +1,28 @@
-<pre>
-<code>
-WHAT IS 'Open Transactions' ?
-
-It's a solid, easy-to-use, FINANCIAL CRYPTO and DIGITAL CASH LIBRARY.
-Including an operational API, SERVER and testCLIENT.
-
-Diagrams:  
-Architecture Overview: http://billstclair.com/ot/ot-diagram.jpg
-Fully-Anonymous (cash only): http://billstclair.com/ot/OT-Anon-CashOnly.jpg
-Pseudo-Anonymous (using accounts): http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg
-
-Featuring: 
-    -- Untraceable Digital Cash (real blinded tokens). 
-    -- Pseudonymous User Accounts ('account' == PGP key). 
-    -- Many Financial Instruments (cheques, cash, vouchers, invoices...)
-    -- Anyone An Issuer (Ricardian-style Contracts) 
-    -- Triple-Signed Receipts 
-    -- Basket Currencies
-    -- NEW! Markets with Trades
-    -- NEW! Payment Plans 
-    -- NEW! Native API for Java, Ruby, Python, PHP, Perl, C, 
-       C++, Objective-C, C#, Tcl, and LISP
-    -- NEW! XmlRpc/HTTP transport layer (build option)
-    -- Soon: Stocks that pay dividends, Bonds that pay interest,
-       and even Collateralized Debt Obligations.
-    -- Soon: 2-D Barcodes to make possible 'Any screen a cash
-       register' and 'Any camera phone a customer.'
-
-Please see the Project page:
-http://github.com/FellowTraveler/Open-Transactions/wiki
-
-Use Cases:
-http://github.com/FellowTraveler/Open-Transactions/wiki/Use-Cases
-
-FAQ:
-http://github.com/FellowTraveler/Open-Transactions/wiki/FAQ
-
-Business Cases:
-http://github.com/FellowTraveler/Open-Transactions/wiki/Business-Cases
-
-"Seeking developers to contribute by writing client software and doing
-other integrations!  I will support you on the OT API. Let's make this
-happen!" -Fellow Traveler
- </code>
-</pre>
 
 Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
 NOTES on the Version:
+
+   0.65 --- THE SAMPLE DATA WAS ALL RE-GENERATED... So grab it, plus the
+            latest version of the code. What all changed?
+ 
+            I added default packing to all OTASCIIArmor strings. I think
+            OT should now be binary compatible across all platforms, but
+            we'll see. Oh and, due to this, re-generated all sample data.
+
+            ===> Also added bindings for **the D programming language**
+                 http://www.digitalmars.com/d/2.0/overview.html
+
+            ===> Also added .ot_ini files! (What sorts of options would 
+                 YOU like to see in the configuration files for OT?)
+
+            Also did some bug fixes in OTString, OTMint, and createmint.
+
+   0.64 --- Added default packing (currently protobuf) to all binary
+            to base64 encoding. I had a recent complaint about binary
+            incompatibility across platform, and this is either the
+            complete fix, or at least a strong beginning of a drive to
+            ensure binary compatibility across all platforms.
 
    0.63 --- Open Transactions has entirely been converted to the NEW
             STORAGE CLASS. (This means you can easily switch to different
