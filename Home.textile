@@ -7,9 +7,9 @@ New: A Java client app has also been added, which is built on the OT-API.
 
 **WHAT DOES IT DO?**
 
-  * Open-Transactions allows users to **create pseudonyms** based on public-key cryptography, as well as **issue new digital assets** based on contracts, **create accounts** for those assets, and **transfer those assets securely** between accounts ('securely' meaning that even the server cannot forge or change your balance.)
+  * Open-Transactions allows users to issue and manipulate digital assets. Accounts can be owned by pseudonyms created by the user, and the user can transfer digital assets securely between accounts (meaning that even the server cannot change balances or forge transactions.) Users can also operate "cash-only" (without accounts) for maximum anonymity.
 
-  * Open-Transactions supports a range of financial instruments, such as **cheques**, vouchers, and **untraceable digital cash** (_those preferring not to use accounts, must use OT "cash-only"_.) These are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, the differences between them, and how to use them.
+  * Open-Transactions supports a range of **financial instruments**, such as **cheques**, vouchers, and **untraceable digital cash**. These are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, the differences between them, and how to use them.
 
   * Open-Transactions also implements higher-level, **contract-based transactions** such as **payment plans** and **markets with trades**. The markets on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market.
 
