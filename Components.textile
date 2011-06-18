@@ -31,11 +31,15 @@ NAME: *Moneychanger*.....— A Java _Client App_..........*LICENSE*: GPLv3
 
 *GPLv3*: *You are required to open-source your code if it links to this OT code, but only if you are distributing binaries of your own code.* If you are instead running your code on your website only (so-called “software as a service”), and you are not distributing binaries, then you do not have to open-source your own code in order to link to this OT code.
 
-*LGPLv3*: Whether you are distributing binaries, or “software as a service,” either way, you may use this library without having to open-source your code. However, *if you are distributing binaries*, and if you make any improvements to the OT library itself, then you must make those improvements publicly available (*your own application code may remain private, but improvements to OT must be shared*.)
+*LGPLv3*: Whether you are distributing binaries, or “software as a service,” either way, you may use this library without having to open-source your code. However, *if you are distributing binaries*, and if you make any improvements to the OT library itself, then you must make those improvements available (*your own application code may remain private, but improvements to OT must be shared*.)
 
-*AGPLv3*: Even when you are not distributing binaries, but you are using this OT code in your site — “software as a service” — then *your own code that links to it must be open-source as well*. (Otherwise contact the developer for an alternate license.)
+*AGPLv3*: Whether you are distributing binaries, or even if you are only using this OT code in your website — so-called “software as a service” — either way, *your own code that links to OT must be open-source as well*. (Otherwise contact the developer for an alternate license.)
 
-*LAGPLv3*:  The "LAGPL":http://mo.morsi.org/blog/node/270 license is like *AGPL enforcement but with LGPL permissions*. Basically: whether you are distributing binaries, or you are using the OT-API in your website (“software as a service”) either way, *your own code may remain private, but any improvements to the OT library or API code itself must be made publicly available*. (Just as the LGPL is now written as a set of additional permissions on top of GPL, so is the LAGPL written as a set of additional permissions on top of AGPL.)
+*LAGPLv3*: Whether you are distributing binaries that link to the OT-API, or if you are using the OT-API in your website — so-called “software as a service” — either way, *your own code may remain private, but any improvements to the OT library or API code itself must be made available open-source*. 
+(Just as the LGPL is written as a set of additional permissions on top of the GPL, so in like manner, the _LAGPL_ is written as a set of additional permissions on top of _AGPL_. The "LAGPL":http://mo.morsi.org/blog/node/270 license starts with the AGPL (closing the software-as-a-service loophole) and then it grants the additional LGPL permissions, so that developers can use the OT-API even in their proprietary code.)
+
+RECENT RELAXATION IN LICENSING:
+Open-Transactions recently relaxed the OTLib and OT-API licensing from AGPL to LAGPL.
 
 -------------------------------------------------------
 
