@@ -9,9 +9,9 @@ New: A Java client app has also been added.
 
   * **Open-Transactions allows users to issue and manipulate digital assets.** Users may create many _pseudonyms_ (public keys), each of which may own many asset accounts of various types. Users can transfer digital assets _securely_ between accounts **(even a server cannot change balances or forge transactions.) __Users can also operate "cash-only" (without accounts) for maximum anonymity__.**
 
-  * Open-Transactions supports a range of **financial instruments**, such as **cheques**, vouchers, and **untraceable digital cash**. These are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, the differences between them, and how to use them.
+  * Open-Transactions supports a range of **financial instruments**, such as **cheques**, vouchers, and **untraceable digital cash**. These are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, because we use them regularly in our normal daily lives.
 
-  * Open-Transactions also implements higher-level, **contract-based transactions** such as **payment plans** and **markets with trades**. The markets on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market. OT also supports _basket currencies_.
+  * Open-Transactions also implements higher-level, **contract-based transactions** such as **payment plans** and **markets with trades**. The markets on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market. OT also supports **basket currencies**.
 
   * All of this is accomplished in such a way that _all parties are able to prove_, at all times, _which transactions have cleared and which instruments are authorized_, without having to store their entire transaction history, but merely by keeping the **last signed receipt**. 
 
