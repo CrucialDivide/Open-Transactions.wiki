@@ -17,10 +17,12 @@ New: A Java client app has also been added, which is built on the OT-API.
 
 The real beauty of Open-Transactions is the as-yet-unwritten future of _new ideas_ that you can build with it, and the future liberty and security of your children that you can help to protect by doing so--in a very real and tangible way.
 
+---------------------------
+
 **IS Open-Transactions CENTRALIZED?**
 
-The vision is not of a central server that you must trust. 
-Rather, the vision is of a federation of anonymous servers that you don't trust.
+__The vision is not of a central server that you must trust.__
+__Rather, the vision is of federated servers you don't have to trust.__
 
 ---------------------------
 
