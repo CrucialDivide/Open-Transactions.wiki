@@ -7,7 +7,7 @@ New: A Java client app has also been added.
 
 **WHAT DOES IT DO?**
 
-  * **Open-Transactions allows users to issue and manipulate digital assets.** Users may create many _pseudonyms_ (public keys), each of which may own many asset accounts of various types. Users can transfer digital assets _securely_ between accounts **(even a server cannot change balances or forge transactions.) __Users can also operate "cash-only" (without accounts) for maximum anonymity__.**
+  * **Open-Transactions allows users to issue and manipulate digital assets.** Users may create many _pseudonyms_ (public keys), each of which may own asset accounts of various types. Users can transfer digital assets _securely_ between accounts **(even a server cannot change balances or forge transactions.) __Users can also operate "cash-only" (without accounts) for maximum anonymity__.**
 
   * Open-Transactions supports a range of **financial instruments**, such as **cheques**, vouchers, and **untraceable digital cash**. These are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, because we use them regularly in our normal daily lives.
 
