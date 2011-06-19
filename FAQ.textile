@@ -1,8 +1,6 @@
 **DO YOU HAVE A GUI YET?**
 
-Yes. I didn't have time to write one, so I actually paid a guy to do it on contract.
-
-It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki.
+Yes. It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki.
 
 ---------------------------------------------
 
@@ -12,7 +10,7 @@ It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki.
 
 Yes, Open Transactions provides a full and working implementation of Chaumian blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in his "Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
 
-Here's an intro "article on digital cash":http://jya.com/nsamint.htm
+Here's an intro "article on digital cash":http://www.cs.bham.ac.uk/~mdr/teaching/modules06/netsec/lectures/DigitalCash.html
 
 ==<hr />==
 
