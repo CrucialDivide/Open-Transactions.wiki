@@ -75,9 +75,9 @@ These same users are then subjected to an aftermath consisting of hacks on their
 
 -------------------------------------
 
-7) — A __typical centralized system__ must store all of its receipts, forever. This is because it cannot prove which instruments are authorized, or which transactions have cleared, without storing them all (in an ever-growing database.) That’s the only way it can prove its case in the event of any dispute. (If parties cannot "prove their case" in a dispute, then the system breaks down.)
+7) — A __typical centralized system__ must store all of its receipts, forever. This is because it cannot prove __which instruments are authorized__, or __which transactions have cleared__, without storing them all (in an ever-growing database.) That’s the only way it can prove its case in the event of any dispute. (If parties cannot "prove their case" in a dispute, then the system breaks down.)
 
-**But OPEN-TRANSACTIONS uses Triple-Signed-Receipts: Parties can prove which __transactions have cleared__, and __which instruments are authorized__, simply by keeping their __last signed receipt__.**
+**But OPEN-TRANSACTIONS uses Triple-Signed-Receipts: Parties can prove __which transactions have cleared__, and __which instruments are authorized__, simply by keeping their __last signed receipt__.**
 
 -------------------------------------
 
