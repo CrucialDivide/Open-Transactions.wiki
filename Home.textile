@@ -20,7 +20,7 @@ The real beauty of Open-Transactions is the as-yet-unwritten future of _new idea
 
 ---------------------------
 
-**IS Open-Transactions CENTRALIZED?**
+**IS Open-Transactions [[CENTRALIZED]]?**
 
 __The vision is not of a central server that you must trust.__
 __Rather, the vision is of federated servers you don't have to trust.__
