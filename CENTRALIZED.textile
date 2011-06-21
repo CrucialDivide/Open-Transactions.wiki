@@ -61,7 +61,7 @@ FYI, the OT Audit protocol is designed but not yet coded.
 
 5) — __A typical centralized system is very vulnerable to hackers__, who make use of all manner of **cross-site-scripting and SQL injection** in order to **gain access to your server account** and do transactions you never authorized.
 
-But on OPEN-TRANSACTIONS, hacking a user would entail gaining access to his private key, which is not stored on the server, as well as installing a keylogger on the user’s machine in order to get his passphrase. Furthermore, the hacker would have to do this for __each individual user__. (The ultimate solution will be to store your private key on a crypto-card. People will start doing this once enough of them have been hacked.)
+But on OPEN-TRANSACTIONS, hacking a user would entail gaining access to his private key--which is not stored on the server--as well as installing a keylogger on the user’s machine (in order to get his passphrase.) Furthermore, the hacker would have to do this for __each individual user__. (The ultimate solution goes even further: store your private key on a crypto-card. People will actually start doing this once enough of them have been hacked.)
 
 **By comparison, MtGox recently had hackers sell-off all of the users’ balances for pennies. This also had the effect of crashing the Bitcoin market and damaging the “bulletproof” reputation of Bitcoin.**
 
@@ -69,7 +69,7 @@ But on OPEN-TRANSACTIONS, hacking a user would entail gaining access to his priv
 
 6) — A __typical centralized system__ is vulnerable to hackers obtaining a copy of their database, and subsequently distributing the users’ email addresses, salted passwords, account balances, and usernames all over the Internet. 
 
-These same users are then subjected to an aftermath consisting of hacks on their Tradehill and Facebook accounts, as well as the imposition of frustrating account-validation and password-changing procedures at all of those sites.
+These same users are then subjected to an aftermath consisting of hacks on their Tradehill, Facebook, etc accounts, as well as the imposition of frustrating account-validation and password-changing procedures at all of those sites.
 
 **But on OPEN-TRANSACTIONS, no passwords are stored on the server OR client side**. Instead, public-key cryptography is used, and the server only responds to signed requests. Users will never have to go and change their Gmail password when using OT-based systems.
 
@@ -77,7 +77,7 @@ These same users are then subjected to an aftermath consisting of hacks on their
 
 7) — A __typical centralized system__ must store all of its receipts, forever. This is because it cannot prove __which instruments are authorized__, or __which transactions have cleared__, without storing them all (in an ever-growing database.) That’s the only way it can prove its case in the event of any dispute. (If parties cannot "prove their case" in a dispute, then the system breaks down.)
 
-**But OPEN-TRANSACTIONS uses Triple-Signed-Receipts: Parties can prove __which transactions have cleared__, and __which instruments are authorized__, simply by keeping their __last signed receipt__.**
+But OPEN-TRANSACTIONS uses Triple-Signed-Receipts: **Parties can prove __which transactions have cleared__, and __which instruments are authorized__, simply by keeping their __last signed receipt__.**
 
 -------------------------------------
 
@@ -91,15 +91,19 @@ The issuer is similarly safe, due to OT’s philosophy of “separation of power
 
 9) — A _typical centralized server_ requires a bailment process to exchange funds onto the server, and back off again.
 
-This is true of Open-Transactions as well, though bailment happens through the issuer, not the transaction server. Additional options are coming soon:
+**Open-Transactions servers don't require any bailment process, since they don't store any reserves**. Instead, the issuer chooses when to issue new units of any currency, and any bailment happens through the issuer directly. (Just like on Loom.)
 
-A user will soon be able to transfer to another user in return for a similar reciprocal transfer on an entirely different system (via Ripple), and even into a completely different currency, with the exchange being negotiated p2p by Ripple. 
+A similar, yet more p2p solution is coming soon for Bitcoin-backed currencies--this is the same new mechanism mentioned in (3).
+
+Additional options also coming soon:
+
+A user will soon be able to transfer to another user in return for a similar reciprocal transfer on an entirely different system (via **Ripple**), and even into a completely different currency, with the exchange being negotiated p2p by the Ripple protocol. 
 
 In effect, this allows users to bail out of specific servers without having to “bail out” at all — instead merely sending an internal transfer to another user, who then pays them in a separate account via Ripple.
 
 Ripple client capabilities are being built into Moneychanger (OT Java client.) Since Moneychanger users will likely list different currency types in their wallets, it only makes sense to connect them all via Ripple. Especially since OT clients will be P2P anyway (they need to compare notes on public mint files for various OT servers.)
 
-**This is where we see the true value of Ripple: Eliminating any need for server-to-server transfer, by allowing currency flows directly through the users.**
+**This is where I see the true value of Ripple: Eliminating any need for server-to-server transfer, by allowing currency flows directly through the users.**
 
 Open-Transactions also allows for users to transfer from one server to another through the issuer, since he already exists at both ends. (Therefore the user doesn’t have to “bail out” in-between.)
 
@@ -111,7 +115,7 @@ Open-Transactions also allows for users to transfer from one server to another t
 
 **But OPEN-TRANSACTIONS currently supports cheques, invoices, vouchers, account transfer, receipts, market trades, payment plans, and untraceable digital cash.**
 
-Many more instruments are coming soon to OT, including those with scriptable custom behaviors. (Imagine having access to all of these instruments on the same server, with instant finality of settlement, and with convertibility into different asset types, on OT Markets.)
+Many more instruments are coming soon to OT, including those with scriptable custom behaviors.
 
 -------------------------------------
 
@@ -124,5 +128,5 @@ OT also uses server contracts, meaning that each OT transaction server is identi
 **In OT, contracts have become the building block of the entire library.** These contracts are self-verifying, and if applied to the domain name problem, they have the potential to entirely decentralize the DNS system.
 
 Coming soon: “Smart contracts” (scriptable clauses.)
-The Bitcoin economy, as well as the DGCs (digital gold currencies) will need more financial instruments in order to grow. Instruments such as Escrow, Real Bills, Stocks, Bonds, etc. There will always be the need for a system that enables that next financial instrument, I propose to make those available through scripts, so that new custom code is not necessary inside OT itself for most new contract types.
+The Bitcoin economy, as well as the DGCs (digital gold currencies) will need more financial instruments in order to grow. Instruments such as Escrow, Real Bills, Stocks, Bonds, etc. There will always be the need for a system that enables that next financial instrument. I propose to make those available through scripts, so that new custom code is not necessary inside OT itself for most new contract types.
 
