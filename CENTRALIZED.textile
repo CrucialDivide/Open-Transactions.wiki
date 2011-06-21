@@ -26,7 +26,7 @@ Therefore the OT server can never sign any balance, or transaction, that you hav
 
 -------------------------------------
 
-3) — A __typical centralized system__ would have the ability to **abscond with your Bitcoins** or gold — **or freeze your account**.
+3) — A __typical centralized system__ would have the ability to **abscond with your Bitcoins** or gold.
 
 **But an OPEN-TRANSACTIONS server cannot disappear with the reserves!**
 
