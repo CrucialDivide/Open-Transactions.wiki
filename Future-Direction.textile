@@ -66,6 +66,21 @@ From there we'd want to add:
 
 ------------------
 
+New thoughts (voting groups, and group control of funds):
+
+* I realized that OT is the ideal library to add classes for voting protocols.
+* ...Using existing asset accounts (for share ownership of stocks), OT is capable of weighted voting.
+* ...Using the existing mint and token classes, OT is capable of secret ballots. (Using chaumian blinding...)
+* ...Using existing inboxes, ballots could be sent to relevant Nyms.
+* Then I realized that a class could be written, a VOTING GROUP, maybe "OTVoterGroup", that would have a list of members, or a way to verify members (based on stock ownership, etc) and that could have its own rules about how decisions are made. Such as, single member authorization, single member veto, majority vote, winner takes all, preferential voting, 2/3rds vote, 3/4s vote, X out of Y, etc. CONFIGURABLE.
+* These voting groups could be used ALL OVER the place... They can be used for multi-signer accounts, they can be used for escrow agreements, they can be used for corporate ownership or agency, they can be used any time you have to make a decision about something.
+* Then I realized that a "political body" is just a collection of voting groups, with the ability to edit its own laws. For example, one model of the USA voting process would have the voters as one voting group, the Senate as another voting group, and the House as another voting group. The first group merely selects the members of the other two groups, who edit the laws.
+* This is also like a corporation. The shareholders are one voting group, with weighted voting and proportional representation on the board of directors, who are another voting group. The shareholders only job is to select the members of the board. The board is responsible to edit the bylaws, and to select the members of the executive team, who are another voting group, with a "dictator" (CEO).
+* Then I realized that what corporations add, starting at the executive team, is the hierarchical distribution of _money_; the ability to open asset accounts and to have funds flow to them, based on the decisions of the voting groups.
+* I saw that the entire hierarchy of employees in a corporation is really just nested departments, the same object repeated inside copies of itself, with funds flowing down and up the hierarchy, with rules set from above. Given that OT already supports asset accounts, nyms, chaumian cash, contracts, and markets, it seems inevitable that these additional building blocks will be coming soon.
+
+------------------
+
 .....Integrate this software with as many legitimate entities as possible.  Such as community currencies and LETS systems. *Make transaction processors a normal part of the Internet with many legitimate uses and users, and integrated everywhere.*
 
 .....Integrate with as many profitable entities as possible. Such as Tor banks, online casinos, and any other online business that benefits from offering anonymity to their customers. *Find specific niches where the software adds value now. Let the money drive it.*
