@@ -1,3 +1,9 @@
+On the Bitcoin board, people are saying:
+* _"Open Transactions is the single most important thing that the bitcoin community needs to adopt to be successful."_
+* _"I have been reading up on this system for a while and it sounds like an amazing sister application for bitcoin."_
+* _"If Open Transactions truly works the way fellowtraveler describes it, then...that really is the right way to do this"_
+* _"It provides the technical groundwork for an entire financial industry done right."_
+
 WHAT IS **"Open Transactions"** ?
 
   * **Open-Transactions allows users to issue and manipulate digital assets.** Users may create many _pseudonyms_ (public keys), each of which may own asset accounts of various types. Users can transfer digital assets _securely_ between accounts **(even a server cannot change balances or forge transactions.) __Users can also operate "cash-only" (without accounts) for maximum anonymity__.**
