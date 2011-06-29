@@ -12,6 +12,7 @@ A NYM may be registered at any SERVER, and will have the same NYM ID (and public
 An ASSET CONTRACT may be registered at any SERVER, and will have the same ASSET TYPE ID on every server.
 
 A NYM may create many ASSET ACCOUNTS on any SERVER. An Asset Account lives on a single server.
+(A "smart wallet" will abstract a single "account" in the user's interface across an actual LIST of accounts that reside on multiple servers.)
 
 Each ASSET ACCOUNT has 1 ASSET TYPE (the currency contract), 1 SERVER (the server contract), and 1 Nym (the owner/signer).
 
