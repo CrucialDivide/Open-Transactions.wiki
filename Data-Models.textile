@@ -15,6 +15,8 @@ A NYM may create many ASSET ACCOUNTS on any SERVER. An Asset Account lives on a 
 (A "smart wallet" will abstract a single "account" in the user's interface across an actual LIST of accounts that reside on multiple servers.)
 
 Each ASSET ACCOUNT has 1 ASSET TYPE (the currency contract), 1 SERVER (the server contract), and 1 Nym (the owner/signer).
+Even BASKET CURRENCIES have 1 ASSET TYPE: the basket contract. Within, multiple asset types are listed, with their IDs and their ratios, based on the formula:   
+x*Basket_Currency == y*Member_CurrencyA + z*Member_CurrencyB + ...
 
 ---------------------------------
 
