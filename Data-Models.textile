@@ -5,6 +5,7 @@ WALLETS HAVE:
   any number of SERVER CONTRACTS (transaction servers)
   any number of ASSET CONTRACTS (asset types)
   any number of ASSET ACCOUNTS (where funds go)
+  a CASH PURSE for each ASSET TYPE
 
 A NYM may be registered at any SERVER, and will have the same NYM ID (and public key) on every server.
 
