@@ -51,7 +51,7 @@ A NYM has a list of REQUEST NUMBERS. (ONE for EACH SERVER that the Nym is regist
 
 FOR EACH SERVER A NYM IS REGISTERED AT: A NYM has a list of TRANSACTION NUMBERS *available*, as well as a list of TRANSACTION NUMBERS *still responsible for*. (Two lists for each server.) A Nym must "sign out" specific transaction numbers beforehand, and store a supply of them, and attach one to each transaction request.
 
-For example, if I'm responsible for transaction #14, then I have to sign for it in every balance agreement. So Transaction #14 will appear on my AVAILABLE list, as well as my RESPONSIBLE FOR list.
+For example, if I'm responsible for transaction #14, then I have to sign for it in every balance agreement. So Transaction #14 will appear on my AVAILABLE list, as well as my RESPONSIBLE FOR list. (ON EVERY "balance agreement" thereafter...)
 
 But once I actually write a cheque using #14, my wallet will remove #14 from my AVAILABLE list. (It's still in my RESPONSIBLE FOR list.) Then once the cheque is deposited by the recipient, the OT Server will also remove #14 from my AVAILABLE list. (It's still on my RESPONSIBLE FOR list on the server side at this point as well.)
 
