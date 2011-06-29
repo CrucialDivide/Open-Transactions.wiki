@@ -1,8 +1,8 @@
 On the Bitcoin board, people are saying:
+* _"It provides the technical groundwork for an entire financial industry done right."_
+* _"If Open Transactions truly works the way fellowtraveler describes it, then...that really is the right way to do this"_
 * _"Open Transactions is the single most important thing that the bitcoin community needs to adopt to be successful."_
 * _"I have been reading up on this system for a while and it sounds like an amazing sister application for bitcoin."_
-* _"If Open Transactions truly works the way fellowtraveler describes it, then...that really is the right way to do this"_
-* _"It provides the technical groundwork for an entire financial industry done right."_
 
 WHAT IS **"Open Transactions"** ?
 
