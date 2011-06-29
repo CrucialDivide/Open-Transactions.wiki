@@ -35,13 +35,13 @@ A PURSE contains a specified amount of cash, stored as a list of TOKENS of vario
 
 ---------------------------------
 
-If you want to deposit some cash, your MESSAGE (a deposit transaction request) will contain LEDGER, which will contain a deposit TRANSACTION, which contains a BALANCE AGREEMENT transaction item, as well as the actual DEPOSIT transaction item, which contains a PURSE, which contains the list of TOKENS.
+If you want to deposit some cash, your MESSAGE (a deposit transaction request) will contain a LEDGER, which will contain a "DEPOSIT" TRANSACTION, which contains a "BALANCE AGREEMENT" TRANSACTION ITEM and the actual "DEPOSIT" TRANSACTION ITEM, which contains a PURSE, which contains the list of TOKENS.
 
 ---------------------------------
 
-A NYM has a list of TRANSACTION NUMBERS *available*, as well as a list of TRANSACTION NUMBERS *still responsible for*.
+A NYM has a list of REQUEST NUMBERS. (ONE for EACH SERVER that the Nym is registered at.) These request numbers must increment with each message, and normally they stay in sync automatically. If they go out of sync, your messages to that server will start failing (there is an API call to re-sync them.) This prevents replay attacks (where an attacker intercepts the message and sends it multiple times.)
 
-(Two lists.)
+FOR EACH SERVER A NYM IS REGISTERED AT: A NYM has a list of TRANSACTION NUMBERS *available*, as well as a list of TRANSACTION NUMBERS *still responsible for*. (Two lists for each server.) A Nym must "sign out" specific transaction numbers beforehand, and store a supply of them, and attach one to each transaction request.
 
 For example, if I'm responsible for transaction #14, then I have to sign for it in every balance agreement. So Transaction #14 will appear on my AVAILABLE list, as well as my RESPONSIBLE FOR list.
 
