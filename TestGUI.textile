@@ -22,12 +22,6 @@ To run it:
 
 Note: This will only work if OT is already built in Java mode. (The GUI assumes that the OTAPI shared library is already built and ready-to-go in the testwallet folder.)
 
-Also: Moneychanger also requires one change to OT, before building...
-Do a search-and-replace on one file:
-* Open this file: Open-Transactions/testwallet/OTAPI_java.c
-* Search and replace. Search for this string: Java_otapiJNI
-* Replace (entire file): Java_com_wrapper_core_jni_otapiJNI
-
 To build OT in Java mode:
 
 @cd Open-Transactions@
@@ -40,3 +34,13 @@ From here, then @cd testwallet@ and run the Jar. (Above.)
 
 See also:  [[OT-Server]]
 See also:  "Moneychanger official wiki":https://github.com/FellowTraveler/Moneychanger/wiki
+
+
+
+THIS IS ALREADY DONE, SAVING THE NOTE FOR POSTERITY:
+Also: Moneychanger also requires one change to OT, before building...
+Do a search-and-replace on one file:
+* Open this file: Open-Transactions/testwallet/OTAPI_java.c
+* Search and replace. Search for this string: Java_otapiJNI
+* Replace (entire file): Java_com_wrapper_core_jni_otapiJNI
+
