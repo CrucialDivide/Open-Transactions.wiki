@@ -1,7 +1,4 @@
-As you know, I've written a digital cash and financial crypto library
-called Open-Transactions.
-
-Once my library is built into a Firefox/Chrome plugin, then it will be
+Once Open-Transactions is built into a Firefox/Chrome plugin, then it will be
 possible to use it as a replacement for the DNS system.  (WITHOUT having
 to have some central DNS registry.)
 
