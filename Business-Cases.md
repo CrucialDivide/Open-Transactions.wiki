@@ -8,13 +8,15 @@
 
 5. Integrated with an anonymous network, Open Transactions solves problems of resource allocation. College kids will leave their computers running all day while they're in class, so that anonymous file-sharing can occur through their computer while they're away (collecting digital cash postage in return.) When they get home, the postage is theirs to keep -- or they can use it to pay for their own downloads. Voila! **Anonymous networks can now be drastically sped-up through the anonymous contribution of resources.** If you don't want to contribute computing resources, that's fine: just pay for those resources with anonymous digital cash instead, and the network will provide you those resources from someone else.
 
-6. Issue a digital gold-based currency (whether or not you actually run the server itself, which could be run by another entity) and earn transaction fees (if you operate it yourself) or issuer fees from the server operator (if someone else operates it.) These fees can be earned anonymously and untraceably. (Make sure to follow the laws in your jurisdiction.)
+6. The above (5) is true for MESH NETWORKS as well. Imagine Mesh routers popping up like MUSHROOMS, the same way that ATM machines pop up today. Instead of paying your ISP for network resources (with a credit card), rather, pay your PEERS of network resources using digital cash (backed in Bitcoin...)
 
-7. If you already run businesses that value privacy, such as porn or gaming, issue a currency so that you can offer anonymity to your customers, thus making you more competitive in your own market.
+7. Issue a digital gold-based currency (whether or not you actually run the server itself, which could be run by another entity) and earn transaction fees (if you operate it yourself) or issuer fees from the server operator (if someone else operates it.) These fees can be earned anonymously and untraceably. (Make sure to follow the laws in your jurisdiction.)
 
-8. Or partner with someone else who issues the currency, in order to keep the two businesses entirely separate.
+8. If you already run businesses that value privacy, such as porn or gaming, issue a currency so that you can offer anonymity to your customers, thus making you more competitive in your own market.
 
-9. Write a Wallet software that is also a file-sharing client, that allows users to pay for faster anonymous resources using digital postage. The wallet also contains an anonymous network node internally, so it has the capability to collect postage as well. If the Wallet software is unregistered, then the postage is sent home to the software company. Also, expired cash reverts to the software company. But once the wallet is registered (with a payment to the software company) then postage is retained by the user and expiring cash is exchanged for the user. The wallet software itself can be distributed for free. **This constitutes a great example for the next generation of file-sharing integrated with digital cash.**
+9. Or partner with someone else who issues the currency, in order to keep the two businesses entirely separate.
+
+10. Write a Wallet software that is also a file-sharing client, that allows users to pay for faster anonymous resources using digital postage. The wallet also contains an anonymous network node internally, so it has the capability to collect postage as well. If the Wallet software is unregistered, then the postage is sent home to the software company. Also, expired cash reverts to the software company. But once the wallet is registered (with a payment to the software company) then postage is retained by the user and expiring cash is exchanged for the user. The wallet software itself can be distributed for free. **This constitutes a great example for the next generation of file-sharing integrated with digital cash.**
 
 
 
