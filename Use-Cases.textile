@@ -169,11 +169,15 @@ Server replies with untraceable cash, which is stored in the purse folder in loc
 Alice calls @OT_API_FlushMessageBuffer@.
 Alice sends message to server requesting deposit: @OT_API_notarizeDeposit()@
 Server replies success or failure.
-YOU NEED TO WAIT A FEW MS HERE SO YOU HAVE TIME TO RECEIVE THE REPLY.
-Alice uses @OT_API_PopMessageBuffer()@ to check the server reply.
-@OT_API_Message_GetCommand@ to find out the command (there are many commands possible in an OT message.) Print the command out onto the screen, so you can see what it looks like. That! is the string you want to compare for in your project's code, to make sure you are looking at the correct reply.
-There may be multiple replies in the buffer, but probably not, since we FLUSHED it before sending the message...
-Call @OT_API_Message_GetSuccess@ to find out if the reply says SUCCESS or FAILURE.
+(YOU NEED TO WAIT A FEW MS HERE, SO YOU HAVE TIME TO RECEIVE THE REPLY FROM THE SERVER.)
+Call @OT_API_PopMessageBuffer()@ to get the server reply out of the buffer. Since you just flushed the buffer (above), we already know what kind of message we're expecting to find. But just in case, we check the Command on it, to see if it really is a "@notarizeDeposit" or whatever server reply we were expecting, in this case a deposit.
+Call @OT_API_Message_GetCommand@ (and pass it the server reply) to find out the exact command, just to make sure you're looking at the right message (See "OTMessage.cpp":https://github.com/FellowTraveler/Open-Transactions/blob/master/OTLib/OTMessage.cpp for all the different commands, if you're curious to see them all + their data!)
+Call @OT_API_Message_GetSuccess@ (and pass it the server reply) to find out if it was a SUCCESS or FAILURE.
+The receipt will be saved automatically into your receipts folder, whether success or fail.
+(The next time you download your inbox, you'll want to call OT_API_VerifyAccountReceipt, which uses that last receipt to make sure the server isn't screwing you.)
+
+Note: Usually whenever something important is downloaded from the server, the OT API will save it automatically to the default storage context, and you can then load it up using another API call. This is usually the most convenient way to do things...
+_You also have the option to dig the data out of the server reply yourself, as shown above, by popping it from the buffer._ (Those replies are always accumulating in the buffer, until you pop/flush them out.)
 
 *Account-to-Account Transfer*
 Call @OT_API_notarizeTransfer()@ to send a transfer from one asset account to another.
