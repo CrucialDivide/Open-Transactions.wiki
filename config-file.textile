@@ -1,6 +1,6 @@
 **.ini file:**
 
-When either the OT Server (transaction.exe), or the OT command-line test client (testwallet.exe) starts up (testwallet), it tries to read from the ini file. The *location of the ini file* is subject to change but for now, it is:
+When either the OT Server (transaction.exe), or the OT command-line test client (testwallet.exe) starts up, it tries to read from the ini file. The *location of the ini file* is subject to change but for now, it is:
 @C:\\ot.ini@    (Windows systems)
 @~/.ot_ini@     (Non-Windows)
 
