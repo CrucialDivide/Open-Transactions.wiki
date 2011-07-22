@@ -19,7 +19,7 @@ server_path=/Users/au/Projects/Open-Transactions/transaction/data_folder
 
 (You don't have to use the .ini file, so far it's just a convenience. You'll otherwise have to provide these paths explicitly, whenever you start OT.)
 
-Eventually the ini file will store all sorts of things. Suggestions?
+**Eventually the ini file will store all sorts of things. Suggestions?**
 
 ---------------------
 
@@ -61,4 +61,6 @@ If the above @logfile_path@ is set (as above), then the OT API will log to that 
 (OT no longer logs to stdout, in preparation for upcoming command-line utilities. )
 
 The @log_level@ ranges from -1 (no output) to 5 (very verbose / debugging). Use 5 to see many logs. 2 or 3 should be plenty high enough for most people, with 0 and 1 preferred.
+
+*What kinds of values would YOU like to see in the config file? Let me know!*
 
