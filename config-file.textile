@@ -3,8 +3,8 @@
 When the OT Server starts up, it tries to read from the .ini file.
 When the OT command-line test client starts up (testwallet), it _also_ tries to read from the ini file.
 The *location of the ini file* is subject to change but for now, it is:
-..     @C:\\ot.ini@    (Windows systems)
-..     @~/.ot_ini@     (Non-Windows)
+@C:\\ot.ini@    (Windows systems)
+@~/.ot_ini@     (Non-Windows)
 
 This ini file (currently) only stores the DEFAULT PATHS for the data_folder. Here's the ini file on my system (located at @~/.ot_ini@):
 
