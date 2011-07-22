@@ -4,7 +4,9 @@ When either the OT Server (transaction.exe), or the OT command-line test client 
 @C:\\ot.ini@    (Windows systems)
 @~/.ot_ini@     (Non-Windows)
 
-This ini file (currently) only stores the DEFAULT PATHS for the data_folder. Here's the ini file on my system (located at @~/.ot_ini@):
+If the ini file fails opening, then OT will assuming the data_folder path is: @./data_folder@
+
+The ini file currently only stores the DEFAULT PATHS for the data_folder. Here's the ini file on my system (located at @~/.ot_ini@):
 
 ```
 
