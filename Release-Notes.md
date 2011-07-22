@@ -1,7 +1,14 @@
-
 Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Cases]]*.
 
 NOTES on the Version:
+
+   0.67 --- Output now goes to a logfile (in the config file) or stderr.
+            No more logs to standard output. OT client no longer hangs if
+            server isn't running. Client and Server now both use ini files
+            as well as config files.
+
+   0.66 --- Added the rest of the Market API, since the GUI will soon
+            support it!
 
    0.65 --- THE SAMPLE DATA WAS ALL RE-GENERATED... So grab it, plus the
             latest version of the code. What all changed?
