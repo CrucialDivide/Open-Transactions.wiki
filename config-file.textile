@@ -3,14 +3,12 @@
 When the OT Server starts up, it tries to read from the .ini file.
 When the OT command-line test client starts up (testwallet), it _also_ tries to read from the ini file.
 The *location of the ini file* is subject to change but for now, it is:
-..     "C:\\ot.ini"    (Windows systems)
-..     "~/.ot_ini"     (Non-Windows)
+..     @C:\\ot.ini@    (Windows systems)
+..     @~/.ot_ini@     (Non-Windows)
 
-This ini file (currently) only stores the DEFAULT PATHS for the data_folder. Here's the ini file on my system:
+This ini file (currently) only stores the DEFAULT PATHS for the data_folder. Here's the ini file on my system (located at @~/.ot_ini@):
 
 ```
-
-> cat ~/.ot_ini
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Open-Transactions ini file
@@ -31,24 +29,22 @@ Eventually the ini file will store all sorts of things. Suggestions?
 
 When you start an OT client, the initial main path to the data_folder is either A. read from your ini file, or B. passed in on the command line, or C. set by a call to OT_API_Init(const char * szPath).
 
-Continuing the above example, this path would be: @"/Users/au/Projects/Open-Transactions/testwallet/data_folder"@
+Continuing the above example, this path would be: @/Users/au/Projects/Open-Transactions/testwallet/data_folder@
 
 The OT API will assume that the configuration file is named "ot_client.cfg", and that it will be found in that same directory, but ONE LEVEL UP. As in, @path/to/../ot_client.cfg@
 
-This is subject to change, but continuing our example, OT would thus assume that the client's config file is located at: @"/Users/au/Projects/Open-Transactions/testwallet/data_folder/../ot_client.cfg"@
-Meaning, it's actually doing this: @"/Users/au/Projects/Open-Transactions/testwallet/ot_client.cfg"@
+This is subject to change, but continuing our example, OT would thus assume that the client's config file is located at: @/Users/au/Projects/Open-Transactions/testwallet/data_folder/../ot_client.cfg@
+Meaning, it's actually doing this: @/Users/au/Projects/Open-Transactions/testwallet/ot_client.cfg@
 
 For the OT server, the config file would similarly be located at:
-@"/Users/au/Projects/Open-Transactions/transaction/data_folder/../ot_server.cfg"@
-aka: @"/Users/au/Projects/Open-Transactions/transaction/ot_server.cfg"@
+@/Users/au/Projects/Open-Transactions/transaction/data_folder/../ot_server.cfg@
+aka: @/Users/au/Projects/Open-Transactions/transaction/ot_server.cfg@
 
 (It's one level up SO THAT you can swap out your data_folder indiscriminately yet without losing your config file.)
 
-Here are the contents of my ot_client.cfg file:
+Here are the contents of my ot_client.cfg file (located at @Open-Transactions/testwallet/ot_client.cfg@):
 
 ```
-
-> cat Open-Transactions/testwallet/ot_client.cfg
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Open-Transactions client-side config file.
