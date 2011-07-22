@@ -17,7 +17,7 @@ server_path=/Users/au/Projects/Open-Transactions/transaction/data_folder
 
 ```
 
-(You don't have to use the .ini file, so far it's just a convenience. You'll otherwise have to provide these paths explicitly, whenever you start OT.)
+(You don't _have_ to use the .ini file, it's just a convenience. You'll otherwise have to provide these paths explicitly, whenever you start OT.)
 
 **Eventually the ini file will store all sorts of things. Suggestions?**
 
