@@ -174,3 +174,15 @@ There's more to it than that, and it involves the *OT audit protocol* as well, w
 I've already got all the code I need on the Bitcoin side, I think, and I've got the new protocol figured out on the OT side (not coded yet). 
 
 I think I can swing this with the existing Bitcoin codebase (no changes to Bitcoin itself), and with the existing mining groups, though I'll have to include some Bitcoin code into OT for everything to work. I hope to be able to demonstrate this protocol soon. (Frankly I'm shocked no one else has done this yet.)
+
+----------------------
+
+A NOTE ON ROLLBACKS!
+
+This is dependent on HOW OFTEN you do the audits!
+
+For example, if there is real-time auditing between the server and the issuer (or the server and the voting pool, in the case of Bitcoin) then it becomes impossible for the transaction server to counterfeit, though you must trust the issuer (or server pool) with a copy of all receipts, (as you would normally trust only a single OT server with those sample receipts.) In this example of real-time auditing, rollbacks are never necessary.
+
+If, on the other hand, there is once-per-day auditing, then bailments OUT of the system (to get your Bitcoins out of the pool and back into your Bitcoin wallet again) must also have a 24-hour delay, since there is always the potential for a rollback to the last audit, in the event that a server is caught counterfeiting.
+
+We already knew that servers could not forge transactions or screw you on your balance, but it is this last piece, the _auditing_, that entirely prevents _counterfeiting_ as well, and thus brings us truly into the realm of **low-trust servers.**
