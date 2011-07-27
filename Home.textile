@@ -12,7 +12,8 @@ WHAT IS **"Open Transactions"** ?
 
 -------------------------------------
 
-  * Users can also transfer digital assets _securely and provably_, with [[receipts|Triple-Signed Receipts]] signed by all parties. **Even an OT server cannot change balances, or forge transactions, without your signature--since it cannot forge your signature on your receipt.**
+  * Users can also transfer digital assets _securely and provably_, with [[receipts|Triple-Signed Receipts]] signed by all parties.
+  * **Even an OT server cannot change balances, or forge transactions, without your signature--since it cannot forge your signature on your receipt.**
   * Open-Transactions supports a range of **[[financial instruments|Instruments]]** such as transfers, **[[cheques|Sample Cheque]]** and vouchers (aka "cashier's cheques" or "banker's cheques"), in addition to receipts and cash.
   * These instruments are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, because we use them regularly in our normal daily lives.
 
