@@ -2,10 +2,10 @@ WHAT IS **"Open Transactions"** ?
 
   * Open-Transactions is a solid, [[easy-to-use|Use Cases]], **financial crypto** and **[[digital cash|Sample Cash]]** [[LIBRARY|List of Classes]].
   * Including a **[[client API|API]]**, a working **[[SERVER|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
-  * **Open-Transactions allows users to issue and manipulate digital assets.** 
 
 -------------------------------------
 
+  * **Open-Transactions allows users to issue and manipulate digital assets.** 
   * Any issuer can sign and distribute new [[currency contracts|Sample Currency Contract]] in order to create new digital asset types.
   * Users may create many _pseudonyms_ (public keys), each of which may own _asset accounts_ of various types, on OT servers.
   * Users can operate **"cash-only"** _(without accounts)_ for maximum anonymity, using **[[untraceable digital cash|Sample Cash]]**.
