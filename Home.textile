@@ -1,21 +1,42 @@
+WHAT IS **"Open Transactions"** ?
+
+  * Open-Transactions is a solid, [[easy-to-use|Use Cases]], **financial crypto** and **[[digital cash|Sample Cash]]** [[LIBRARY|List of Classes]].
+  * Including a **[[client API|API]]**, a working **[[SERVER|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
+  * **Open-Transactions allows users to issue and manipulate digital assets.** 
+
+-------------------------------------
+
+  * Any issuer can sign and distribute new [[currency contracts|Sample Currency Contract]] in order to create new digital asset types.
+  * Users may create many _pseudonyms_ (public keys), each of which may own _asset accounts_ of various types, on OT servers.
+  * Users can operate **"cash-only"** _(without accounts)_ for maximum anonymity, using **[[untraceable digital cash|Sample Cash]]**.
+
+-------------------------------------
+
+  * Users can also transfer digital assets _securely and provably_, with [[receipts|Triple-Signed Receipts]] signed by all parties. **Even an OT server cannot change balances, or forge transactions, without your signature--since it cannot forge your signature on your receipt.**
+  * Open-Transactions supports a range of **[[financial instruments|Instruments]]** such as transfers, **[[cheques|Sample Cheque]]** and vouchers (aka "cashier's cheques" or "banker's cheques"), in addition to receipts and cash.
+  * These instruments are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, because we use them regularly in our normal daily lives.
+
+-------------------------------------
+
+  * Open-Transactions also implements higher-level, **contract-based transactions** such as **payment plans** and **markets with trades**.
+  * The [[markets|Markets]] on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market.
+  * OT also supports **basket currencies**, as well as payment plans (recurring payments.)
+
+-------------------------------------
+
+  * All of this is accomplished in such a way that all parties are able to _prove_, at all times, _which transactions have cleared and which instruments are authorized_, **without having to store their entire transaction history**, but instead by merely keeping the **last signed receipt**.
+  * Without the special mechanism that makes this possible, _all parties would otherwise be forced to store all receipts forever_.
+  * Nyms and Asset Types have consistent IDs across all OT servers, since the ID is formed by hashing the relevant contract or public key.
+
+---------------------------
+
+The real beauty of Open-Transactions is the as-yet-unwritten future of _new ideas_ that you can build with it, and the future liberty and security of your children that you can help to protect by doing so--in a very real and tangible way.
+
 On the Bitcoin board, people are saying:
 * _"It provides the technical groundwork for an entire financial industry done right."_
 * _"If Open Transactions truly works the way fellowtraveler describes it, then...that really is the right way to do this"_
 * _"Open Transactions is the single most important thing that the bitcoin community needs to adopt to be successful."_
 * _"I have been reading up on this system for a while and it sounds like an amazing sister application for bitcoin."_
-
-WHAT IS **"Open Transactions"** ?
-
-  * **Open-Transactions allows users to issue and manipulate digital assets.** Users may create many _pseudonyms_ (public keys), each of which may own asset accounts of various types. Users can transfer digital assets _securely_ between accounts **(even a server cannot change balances or forge transactions.) __Users can also operate "cash-only" (without accounts) for maximum anonymity__.**
-
-  * Open-Transactions supports a range of **financial instruments**, such as **cheques**, vouchers, and **untraceable digital cash**. These are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, because we use them regularly in our normal daily lives.
-
-  * Open-Transactions also implements higher-level, **contract-based transactions** such as **payment plans** and **markets with trades**. The markets on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market. OT also supports **basket currencies**.
-
-  * All of this is accomplished in such a way that all parties are able to _prove_, at all times, _which transactions have cleared and which instruments are authorized_, **without having to store their entire transaction history**, but instead by merely keeping the **last signed receipt**. 
-Without the special mechanism that makes this possible, _all parties would otherwise be forced to store all receipts forever_.
-
-The real beauty of Open-Transactions is the as-yet-unwritten future of _new ideas_ that you can build with it, and the future liberty and security of your children that you can help to protect by doing so--in a very real and tangible way.
 
 ---------------------------
 
@@ -23,8 +44,6 @@ The real beauty of Open-Transactions is the as-yet-unwritten future of _new idea
 
 __The vision is not of a central server that you must trust.__
 __Rather, the vision is of federated servers you don't have to trust.__
-
-  * Open-Transactions is a _software library_, as well as a _server application_ and a _client API_ (built on top of that library.) New: A Java client app has also been added.
 
 ---------------------------
 
@@ -38,27 +57,6 @@ _**Radio Interview** about Open Transactions (and Bitcoin), on AgoristRadio:_ "P
 
 ---------------------------
 
-**WIKI**
-
-  * Open-Transactions is a solid, [[easy-to-use|Use Cases]], **FINANCIAL CRYPTO** and **[[DIGITAL CASH|Sample Cash]]** [[LIBRARY|List of Classes]].
-  * Including a **[[client API|API]]**, a working **[[SERVER|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
-
-Featuring:
-  * **Untraceable Digital Cash** (real blinded tokens).
-  * **Pseudonymous User Accounts** ("user account" == PGP key).
-  * Many **[[Financial Instruments|Instruments]]** ([[cheques|Sample Cheque]], [[cash|Sample Cash]], vouchers, invoices, transfers, etc).
-  * **Anyone An Issuer** ([[Ricardian-style Contracts|Sample Currency Contract]])
-  * **[[Triple-Signed Receipts]]** ("asset account" == the receipt).
-  * **Basket Currencies**
-  * **[[Markets]] with Trades**
-  * **Payment Plans** (Re-occurring payments)
-  * *Native [[API]]* now available in **Java, Ruby, Python, PHP, Perl, C, "D":http://www.digitalmars.com/d/2.0/overview.html, C++, Objective-C, C#, Tcl, and LISP.**
-  * [[Soon|Future Direction]]: Real Bills, Stocks that pay dividends, Bonds that pay interest, and Collateralized Debt Obligations.
-  * [[Soon|Future Direction]]: *2-D Barcodes* to make possible *"Any screen a cash register"* and *"Any camera phone a customer."*
-  * [[Soon|Warehouse Receipts]]: Multi-signer Escrow, serial-numbered warehouse receipts, property titles, and arbitration.
-
----------------------------
-
 Mailing list: open-transactions-subscribe@rayservers.com
 
 *[[FAQ]]*
@@ -69,7 +67,7 @@ Mailing list: open-transactions-subscribe@rayservers.com
 *[[Business Cases]]*
 *[[Release Notes]]*
 
----------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
 
 The server itself is a [[transaction processor|Transactions]] in the cypherpunk tradition. In more detail:
 
