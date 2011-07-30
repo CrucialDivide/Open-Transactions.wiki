@@ -137,7 +137,7 @@ VOTING POOLS:
 
 This post originally posted here:  http://forum.bitcoin.org/index.php?topic=28565.msg363945#msg363945
 
-Benefits?
+Benefits (to Bitcoin) of using an OT layer:
 1) Untraceable transactions
 2) Easy convertibility to other currencies on the OT market.
 3) Instant finality of settlement
