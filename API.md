@@ -146,7 +146,7 @@ int OT_API_AddServerContract(const char * szContract); // returns OT_TRUE (1) or
 int OT_API_AddAssetContract(const char * szContract); // returns OT_TRUE (1) or OT_FALSE(0)
 
 
-
+	
 // --------------------------------------------------
 
 /// NOTE:  THE BELOW FUNCTIONS *DO NOT* SEND ANY MESSAGE TO THE SERVER,
@@ -792,7 +792,7 @@ const char * OT_API_Ledger_FinalizeResponse(const char * SERVER_ID,
 											const char * USER_ID,
 											const char * ACCOUNT_ID,
 											const char * THE_LEDGER); // 'Response' ledger be sent to the server...
-
+										
 
 
 // --------------------------------------------------------------------
@@ -1003,7 +1003,7 @@ int OT_API_Wallet_ImportPurse(const char * SERVER_ID,
 							  const char * ASSET_TYPE_ID,
 							  const char * USER_ID, // you pass in the purse you're trying to import
 							  const char * THE_PURSE); // It should either have your User ID on it, or the key should be inside so you can import.
-
+						  
 /// Messages the server. If failure, make sure you didn't lose that purse!!
 /// If success, the new tokens will be returned shortly and saved into the appropriate purse.
 /// Note that an asset account isn't necessary to do this... just a nym operating cash-only.
@@ -1058,7 +1058,7 @@ const char * OT_API_Token_GetValidFrom(const char * SERVER_ID,
 const char * OT_API_Token_GetValidTo(const char * SERVER_ID,
 									 const char * ASSET_TYPE_ID,
 									 const char * THE_TOKEN);
-
+						  
 
 // ---------
 
@@ -1066,7 +1066,7 @@ const char * OT_API_Token_GetAssetID(const char * THE_TOKEN);
 
 const char * OT_API_Token_GetServerID(const char * THE_TOKEN);
 
-
+						  
 
 // --------------------------------------------------------------------
 
@@ -1753,6 +1753,34 @@ const char * OT_API_Message_GetCommand(const char * THE_MESSAGE);
 /// Also returns OT_FALSE for error.
 ///
 int OT_API_Message_GetSuccess(const char * THE_MESSAGE);
+
+
+
+// -----------------------------------------------------------
+/// GET MESSAGE "DEPTH"   (USED FOR MARKET-SPECIFIC MESSAGES.)
+///
+/// Returns the count of relevant items, so you know whether to bother reading the payload.
+/// Returns -1 if error.
+///
+/// The "depth" variable stores the count of items being returned.
+/// For example, if I call getMarketList, and 10 markets are returned,
+/// then depth will be set to 10. OR, if I call getNym_MarketOffers, and
+/// the Nym has 16 offers on the various markets, then the depth will be 16. 
+/// 
+/// This value is important when processing server replies to market inquiries.
+/// If the depth is 0, then you are done. End. BUT! if it contains a number, such as 10,
+/// then that means you will want to next READ those 10 markets (or offers, or trades, etc)
+/// out of the server reply's payload.
+///
+/// Whereas if success is TRUE, but depth is 0, that means while the message processed
+/// successfully, the list was simply empty (and thus it would be a waste of time trying
+/// to unpack the non-existent, empty list of data items from the payload of your successful 
+/// reply.)
+///
+int OT_API_Message_GetDepth(const char * THE_MESSAGE);
+
+
+
 
 
 // -----------------------------------------------------------
