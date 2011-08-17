@@ -109,7 +109,7 @@ since this is verified whenever a contract is loaded up.)
 *Create a new Asset Account*
 Clear the reply buffer:  Call @OT_API_FlushMessageBuffer@.
 Wallet sends message to server: @OT_API_createAssetAccount()@
-Server replies with FAILURE/SUCCESS, and the new account is automatically stored in your wallet (if applicable.) YOU NEED TO WAIT A FEW MS HERE SO YOU HAVE TIME TO RECEIVE THE REPLY.
+Server replies with FAILURE/SUCCESS, and the new account is automatically stored in your wallet (if applicable.)
 Use @OT_API_PopMessageBuffer()@ to peer inside the server reply.
 Call @OT_API_Message_GetCommand@ to find out the command (there are many commands possible in an OT message.) Print the command out onto the screen, so you can see what it looks like. That! is the string you want to compare for in your project's code, to make sure you are looking at the correct reply.
 There may be multiple replies in the buffer, but probably not, since we FLUSHED it before sending the message...
@@ -169,7 +169,6 @@ Server replies with untraceable cash, which is stored in the purse folder in loc
 Alice calls @OT_API_FlushMessageBuffer@.
 Alice sends message to server requesting deposit: @OT_API_notarizeDeposit()@
 Server replies success or failure.
-(YOU NEED TO WAIT A FEW MS HERE, SO YOU HAVE TIME TO RECEIVE THE REPLY FROM THE SERVER.)
 Call @OT_API_PopMessageBuffer()@ to get the server reply out of the buffer. Since you just flushed the buffer (above), we already know what kind of message we're expecting to find. But just in case, we check the Command on it, to see if it really is a "@notarizeDeposit" or whatever server reply we were expecting, in this case a deposit.
 Call @OT_API_Message_GetCommand@ (and pass it the server reply) to find out the exact command, just to make sure you're looking at the right message (See "OTMessage.cpp":https://github.com/FellowTraveler/Open-Transactions/blob/master/OTLib/OTMessage.cpp for all the different commands, if you're curious to see them all + their data!)
 Call @OT_API_Message_GetSuccess@ (and pass it the server reply) to find out if it was a SUCCESS or FAILURE.
@@ -194,7 +193,6 @@ have to read the voucher out of the server reply, and display it on the screen!
 
 Call @OT_API_FlushMessageBuffer@
 Call @OT_API_withdrawVoucher()@ to send the request to the server. 
-YOU NEED TO WAIT A FEW MS HERE SO YOU HAVE TIME TO RECEIVE THE REPLY.
 Then, call @OT_API_PopMessageBuffer()@ to retrieve any server reply.
 
 If there is a message from the server in reply, then call 
@@ -247,7 +245,6 @@ Now that it's all set up, call @OT_API_exchangeBasket()@ to actually message the
 *Process the Receipts and Pending Transfers in your Inbox*
 Call @OT_API_FlushMessageBuffer@
 Call @OT_API_getInbox()@ to grab the latest inbox from the server. 
-YOU NEED TO WAIT A FEW MS HERE SO YOU HAVE TIME TO RECEIVE THE REPLY.
 Then, call @OT_API_PopMessageBuffer()@ to retrieve any server reply.
 
 
@@ -290,10 +287,91 @@ The payer's wallet activates the payment plan, sending it to the server with thi
 
 
 *Issue a [[Market|Markets]] Offer*
+
+Clear the reply buffer:  Call @OT_API_FlushMessageBuffer@.
 Call this function: @OT_API_issueMarketOffer()@
+Server replies with FAILURE/SUCCESS...
+Use @OT_API_PopMessageBuffer()@ to grab a copy of the server reply.
+Call @OT_API_Message_GetCommand@ to verify it's the correct one. (There may be multiple replies in the buffer, but probably not, since we FLUSHED it before sending the message...)
+Call @OT_API_Message_GetSuccess@ to find out if placing the market offer was a SUCCESS or FAILURE.
+
 Once an offer goes onto the market, multiple trades may occur between it and the other offers on the market.
 (According to the rules in the offers.) Receipts will process into the respective parties' inboxes after each trade.
-An API function is coming soon for checking status of markets, offers, and trades, and also for canceling them.
+
+Use @OT_API_cancelNymMarketOffer@ to remove an offer from a market. Use Flush / Pop / GetSuccess as above, to see if your call was a success.
+
+@OT_API_getMarketList@ retrieves a list of all the markets available on a specific server, and details for each market. If the server call is a success, the data will be retrieved from the OT server, and written to local storage using the OT Storage API, at this path or key (inside your data_folder location): "markets/<serverID>/market_data.bin"
+If you wanted to see if the data is newly available in storage, after a successful call to getMarketList, your code would look like this: 
+@if (otapi.Exists("markets", serverID, "market_data.bin")) bFoundFile = true;@
+
+Here is some Java code that reads the market list object from local storage, assuming bFoundFile is true:
+
+```Java
+	MarketList marketList = null;
+	Storable storable = null;
+
+	if (otapi.Exists("markets", serverID, "market_data.bin")) 
+	{
+		storable =
+			otapi.QueryObject(StoredObjectType.STORED_OBJ_MARKET_LIST,
+				"markets", serverID, "market_data.bin");
+		if (storable==null)
+			return null;
+            marketList = MarketList.ot_dynamic_cast(storable);
+        }
+```
+
+Once you have the market list, here is some sample Java code to read the details of an individual market from that list:
+
+```Java
+public static Object getMarketDetails(String marketID)
+{
+	MarketList marketList = Utility.getMarketList();
+
+	if (marketList == null) 
+	{
+		return null;
+	}
+
+	for (int i=0; i < marketList.GetMarketDataCount(); i++)
+	{
+		MarketData marketData = marketList.GetMarketData(i);
+
+		if (marketData == null)
+			continue;
+
+		String [] row = new String[2];
+
+		if (marketID.equals(marketData.getMarket_id())) 
+		{
+			String[] data = new String[2];
+			marketData.getLast_sale_price();
+			marketData.getCurrent_ask();
+			
+			// Etc!! This is where you get the market details.
+		}
+	}
+
+	// return custom object here (row/data or whatever), or null if failure..
+	return null;
+}
+
+```
+
+@OT_API_getMarketOffers@ retrieves publicly-available info for all offers on a specific market, up until maximum depth, and saves the data here: "markets/<serverID>/offers/<marketID>.bin"
+
+(See testwallet/OTAPI.i for ALL DATA OBJECTS that are used in local storage, including market offers, recent trades, etc. See the code above for a sample on how those data objects are used.)
+
+@OT_API_getMarketRecentTrades@: Retrieves all recent trades on a market (up until maximum depth), and stores them here: "markets/<serverID>/recent/<marketID>.bin"
+
+To retrieve the offers that a specific Nym has out on the market, use: @OT_API_getNym_MarketOffers@
+This "getNym_MarketOffers" data is private, and thus a lot more detailed than what's retrieved via @OT_API_Market_GetOffers@, which is more meant for public use. 
+After a successful retrieval, you can load the data from this location: "nyms/<serverID>/offers/<NymID>.bin"
+
+If you want to see the Nym's private list of his *completed trades*, the path to load it from is here:
+"nyms/trades/<serverID>/<nymID>"
+There is no need to send a server message in this last case--just read the data from local storage directly. (When market trading receipts are accepted and cleared out of your inbox, this is where they will go. So there's no need to download them, since they were already downloaded through your inbox previously.)
+
 
 ----------------------
 
