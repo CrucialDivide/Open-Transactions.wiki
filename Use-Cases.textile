@@ -367,7 +367,7 @@ public static Object getMarketDetails(String marketID)
 @OT_API_getMarketRecentTrades@: Retrieves all recent trades on a market (up until maximum depth), and stores them here: @markets/SERVER_ID/recent/MARKET_ID.bin@
 
 To retrieve the offers that a specific Nym has out on the market, use: @OT_API_getNym_MarketOffers@
-This _getNym_MarketOffers data_ is _private_, and thus a lot more detailed than what's retrieved via @OT_API_Market_GetOffers@, which is more meant for public use. 
+This _getNym_MarketOffers_ data is _private_ and thus a lot more detailed than what's retrieved via @OT_API_Market_GetOffers@, which is more meant for public use. 
 After a successful retrieval, you can load the data from this location: @nyms/SERVER_ID/offers/NYM_ID.bin@
 
 If you want to see the Nym's private list of his *completed trades*, the path to load it from is here:
