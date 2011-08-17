@@ -298,8 +298,10 @@ Call @OT_API_Message_GetSuccess@ to find out if placing the market offer was a S
 Once an offer goes onto the market, multiple trades may occur between it and the other offers on the market.
 (According to the rules in the offers.) Receipts will process into the respective parties' inboxes after each trade.
 
+*Cancel a Market Offer*
 Use @OT_API_cancelNymMarketOffer@ to remove an offer from a market. Use Flush / Pop / GetSuccess as above, to see if your call was a success.
 
+*Retrieving Market Data from OT Server:*
 @OT_API_getMarketList@ retrieves a list of all the markets available on a specific server, and details for each market. If the server call is a success, the data will be retrieved from the OT server, and written to local storage using the OT Storage API, at this path or key (inside your data_folder location): "markets/<serverID>/market_data.bin"
 If you wanted to see if the data is newly available in storage, after a successful call to getMarketList, your code would look like this: 
 @if (otapi.Exists("markets", serverID, "market_data.bin")) bFoundFile = true;@
