@@ -2,6 +2,10 @@ Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Case
 
 NOTES on the Version:
 
+   0.69 --- Bug fixes in preparation for the new MARKETS screen...
+
+   0.68 --- Minor bug fixes at the request of client developers.
+
    0.67 --- Output now goes to a logfile (in the config file) or stderr.
             No more logs to standard output. OT client no longer hangs if
             server isn't running. Client and Server now both use ini files
