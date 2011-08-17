@@ -302,7 +302,7 @@ Once an offer goes onto the market, multiple trades may occur between it and the
 Use @OT_API_cancelNymMarketOffer@ to remove an offer from a market. Use Flush / Pop / GetSuccess as above, to see if your call was a success.
 
 *Retrieving Market Data from OT Server:*
-@OT_API_getMarketList@ retrieves a list of all the markets available on a specific server, and details for each market. If the server call is a success, the data will be retrieved from the OT server, and written to local storage using the OT Storage API, at this path or key (inside your data_folder location): "markets/<serverID>/market_data.bin"
+@OT_API_getMarketList@ retrieves a list of all the markets available on a specific server, and details for each market. If the server call is a success, the data will be retrieved from the OT server, and written to local storage using the OT Storage API, at this path or key (inside your data_folder location): @markets/SERVER_ID/market_data.bin@
 If you wanted to see if the data is newly available in storage, after a successful call to getMarketList, your code would look like this: 
 @if (otapi.Exists("markets", serverID, "market_data.bin")) bFoundFile = true;@
 
@@ -360,20 +360,20 @@ public static Object getMarketDetails(String marketID)
 
 ```
 
-@OT_API_getMarketOffers@ retrieves publicly-available info for all offers on a specific market, up until maximum depth, and saves the data here: "markets/<serverID>/offers/<marketID>.bin"
+@OT_API_getMarketOffers@ retrieves publicly-available info for all offers on a specific market, up until maximum depth, and saves the data here: @markets/SERVER_ID/offers/MARKET_ID.bin@
 
 (See testwallet/OTAPI.i for ALL DATA OBJECTS that are used in local storage, including market offers, recent trades, etc. See the code above for a sample on how those data objects are used.)
 
-@OT_API_getMarketRecentTrades@: Retrieves all recent trades on a market (up until maximum depth), and stores them here: "markets/<serverID>/recent/<marketID>.bin"
+@OT_API_getMarketRecentTrades@: Retrieves all recent trades on a market (up until maximum depth), and stores them here: @markets/SERVER_ID/recent/MARKET_ID.bin@
 
 To retrieve the offers that a specific Nym has out on the market, use: @OT_API_getNym_MarketOffers@
-This "getNym_MarketOffers" data is private, and thus a lot more detailed than what's retrieved via @OT_API_Market_GetOffers@, which is more meant for public use. 
-After a successful retrieval, you can load the data from this location: "nyms/<serverID>/offers/<NymID>.bin"
+This _getNym_MarketOffers data_ is _private_, and thus a lot more detailed than what's retrieved via @OT_API_Market_GetOffers@, which is more meant for public use. 
+After a successful retrieval, you can load the data from this location: @nyms/SERVER_ID/offers/NYM_ID.bin@
 
 If you want to see the Nym's private list of his *completed trades*, the path to load it from is here:
-"nyms/trades/<serverID>/<nymID>"
+@nyms/trades/SERVER_ID/NYM_ID@
 There is no need to send a server message in this last case--just read the data from local storage directly. (When market trading receipts are accepted and cleared out of your inbox, this is where they will go. So there's no need to download them, since they were already downloaded through your inbox previously.)
-
+As before, the appropriate data object can be found in testwallet/OTAPI.i along with all the others.
 
 ----------------------
 
