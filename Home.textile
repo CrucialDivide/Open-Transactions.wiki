@@ -1,4 +1,4 @@
-WHAT IS **"Open Transactions"** ?
+WHAT IS **"Open Transactions"** ?  ("Screenshots":https://github.com/FellowTraveler/Moneychanger)
 
   * Open-Transactions is a solid, [[easy-to-use|Use Cases]], **financial crypto** and **[[digital cash|Sample Cash]]** [[LIBRARY|List of Classes]].
   * Including a **[[client API|API]]**, a working **[[SERVER|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
