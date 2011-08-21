@@ -1,6 +1,6 @@
-Click here for the "Moneychanger official page":https://github.com/FellowTraveler/Moneychanger
+Click here for the "Moneychanger official page":https://github.com/FellowTraveler/Moneychanger and SCREENSHOTS
 
-__Moneychanger__ is meant to be run from the "testwallet folder":https://github.com/FellowTraveler/Open-Transactions/tree/master/testwallet 
+__Moneychanger__ is assumed to be run from the "testwallet folder":https://github.com/FellowTraveler/Open-Transactions/tree/master/testwallet 
 (That is the same folder containing the [[command line test wallet|Test Wallet commands]] as well as the [[OT API|API]].)
 
 -------------------------
