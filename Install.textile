@@ -57,7 +57,9 @@ Source code (FYI): [[https://github.com/FellowTraveler/Open-Transactions]]
 
 (You are done.)
 
-===> PRE-COMPILED BINARIES of Open-Transactions are posted here: "https://github.com/FellowTraveler/Open-Transactions/downloads":https://github.com/FellowTraveler/Open-Transactions/downloads Note: these were built in "Java" mode, so they will work by default with "Moneychanger":https://github.com/FellowTraveler/Moneychanger
+===> PRE-COMPILED BINARIES of Open-Transactions are posted here:
+"https://github.com/FellowTraveler/Open-Transactions/downloads":https://github.com/FellowTraveler/Open-Transactions/downloads
+Note: these were built in "Java" mode, so they will work by default with "Moneychanger":https://github.com/FellowTraveler/Moneychanger
 
 ------------
 
