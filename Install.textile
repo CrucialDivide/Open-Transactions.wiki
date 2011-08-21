@@ -57,11 +57,13 @@ Source code (FYI): [[https://github.com/FellowTraveler/Open-Transactions]]
 
 (You are done.)
 
+===> PRE-COMPILED BINARIES of Open-Transactions are posted here: "https://github.com/FellowTraveler/Open-Transactions/downloads":https://github.com/FellowTraveler/Open-Transactions/downloads Note: these were built in "Java" mode, so they will work by default with "Moneychanger":https://github.com/FellowTraveler/Moneychanger
+
 ------------
 
 *BUILD THE OT API*
 
-To build the API for a specific language, try:
+If you need to build the API for a specific language, try:
 	@make clean@   (Between every build!!)
 (Then...)
 	@make java@
@@ -83,39 +85,42 @@ See [[API-README|https://github.com/FellowTraveler/Open-Transactions/blob/master
 
 "For Troubleshooting notes, click here.":https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting
 
+Contact me or the list if you have any questions or issues.
+
 ------------
 
 *TO START THE SERVER*
 
 @cd transaction && ./transaction.exe@
 
-The server requires a password and a path when it starts up. (It will tell you what to do.)
-
 FYI, the data folder for the server is: @Open-Transactions/transaction/data_folder@
 If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
 
 --------------
 
-*TO RUN THE JAVA GUI*
+*TO RUN THE JAVA TEST GUI ("Moneychanger")*
 
-Once the server is running, then try the java GUI in a separate terminal:
+To download the Moneychanger project: @git clone git://github.com/FellowTraveler/Moneychanger@
 
-@cd Open-Transactions && cd testwallet && java -jar JavaWrapper.jar@
+===> PRE-BUILT JARS of Moneychanger (the OT Java test GUI) are available for download here: "https://github.com/FellowTraveler/Moneychanger/downloads":https://github.com/FellowTraveler/Moneychanger/downloads
 
-The Java GUI ("Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki) will only work if OT is built in Java mode. That means using @make java@, instead of @make@ (in the Open-Transactions folder when you build OT.) This will also only work if you have copied the Moneychanger files (JavaWrapper.jar, and the lib directory) into your Open-Transactions/testwallet folder.  See Moneychanger instructions for more details.
+Once the server is running, then try Moneychanger in a separate terminal:
+
+@java -jar JavaWrapper.jar@
+
+The Java GUI ("Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki) will only work if OT is built in Java mode. That means using @make java@, instead of @make@ (in the Open-Transactions folder when you build OT.)  See Moneychanger instructions for more details.
 
 The _data folder_ for the client (either testwallet or Moneychanger) is @Open-Transactions/testwallet/data_folder@
 If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
 
 --------------
 
-*TO RUN THE TEST CLIENT*
+*TO RUN THE COMMAND-LINE TEST CLIENT*
+
+To build: @cd Open-Transactions && make clean && make@
 
 Once the server is running, then try the testwallet in a separate terminal:
-
 @cd Open-Transactions && cd testwallet && ./testwallet.exe@
-
-Again, it will ask you to enter a password and a path. Don't worry, it gives clear instructions.
 
 To use the testwallet:  [[Test Wallet commands]]
 
