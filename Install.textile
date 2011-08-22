@@ -101,7 +101,7 @@ Here is how my files are currently set up:
 
 [logging]
 logfile_path=/Users/au/Projects/Open-Transactions/transaction/ot.log
-log_level=3
+log_level=1
 
 ```
 
@@ -111,7 +111,7 @@ log_level=3
 
 [logging]
 logfile_path=/Users/au/Projects/Open-Transactions/testwallet/ot.log
-log_level=3
+log_level=1
 
 ```
 
