@@ -50,14 +50,14 @@ Source code (FYI): [[https://github.com/FellowTraveler/Open-Transactions]]
 
 *BUILD the OT LIBRARY, SERVER and TEST CLIENT*
 
-@cd Open-Transactions && make clean && make@
+@cd Open-Transactions && make clean && make java@
 
-"make" builds the (preferred) ZEROMQ version of OT, as well as the command-line test client. 
-(Most likely you do _not_ want "make tcp", which is the SSL/TCP version.)
+"make java" builds OT for use with Moneychanger (a GUI written in Java.)
+You can also use "make" to build the command-line client.
 
 (You are done.)
 
-===> PRE-COMPILED BINARIES of Open-Transactions are posted here:
+*PRE-COMPILED BINARIES of OT:*
 "https://github.com/FellowTraveler/Open-Transactions/downloads":https://github.com/FellowTraveler/Open-Transactions/downloads
 Note: these were built in "Java" mode, so they will work by default with "Moneychanger":https://github.com/FellowTraveler/Moneychanger
 
