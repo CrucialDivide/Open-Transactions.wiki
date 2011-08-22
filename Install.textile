@@ -115,7 +115,7 @@ log_level=3
 
 ```
 
-~/Projects/Open-Transactions > cat ~/.ot_ini
+~/Projects/Open-Transactions > @cat ~/.ot_ini@
 
 ```
 
