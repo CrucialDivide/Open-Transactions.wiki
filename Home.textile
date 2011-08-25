@@ -1,7 +1,13 @@
 WHAT IS **"Open Transactions"** ?  ("Screenshots":https://github.com/FellowTraveler/Moneychanger)
 
   * Open-Transactions is a solid, [[easy-to-use|Use Cases]], **financial crypto** and **[[digital cash|Sample Cash]]** [[LIBRARY|List of Classes]].
-  * Including a **[[client API|API]]**, a working **[[SERVER|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
+  * Including a **[[client API|API]]**, a working **[[Server|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
+
+-------------------------------------
+
+**Radio Interview** 
+"Part 1, courtesy of AgoristRadio.":http://agoristradio.com/?p=234
+"Part 2, courtesy of AgoristRadio.":http://agoristradio.com/?p=246
 
 -------------------------------------
 
@@ -12,10 +18,20 @@ WHAT IS **"Open Transactions"** ?  ("Screenshots":https://github.com/FellowTrave
 
 -------------------------------------
 
+**Video Walkthru**
+"Video 1 posted by J. Orlin Grabbe.":http://vimeo.com/28141679
+"Video 2 posted by J. Orlin Grabbe.":http://vimeo.com/28142096
+
+-------------------------------------
+
   * Users can also transfer digital assets _securely and provably_, with [[receipts|Triple-Signed Receipts]] signed by all parties.
   * **Even an OT server cannot change balances, or forge transactions--since it cannot forge your signature on your receipt.**
   * Open-Transactions supports a range of **[[financial instruments|Instruments]]** such as transfers, **[[cheques|Sample Cheque]]** and vouchers (aka "cashier's cheques" or "banker's cheques"), in addition to receipts and cash.
   * These instruments are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, because we use them regularly in our normal daily lives.
+
+-------------------------------------
+
+*Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
 
 -------------------------------------
 
@@ -48,23 +64,7 @@ __Rather, the vision is of federated servers you don't have to trust.__
 
 ---------------------------
 
-**Interview? Diagrams?**
-
-**Radio Interview** 
-"Part 1, courtesy of AgoristRadio.":http://agoristradio.com/?p=234
-"Part 2, courtesy of AgoristRadio.":http://agoristradio.com/?p=246
-
-**Video Walkthru**
-"Video 1 posted by J. Orlin Grabbe.":http://vimeo.com/28141679
-"Video 2 posted by J. Orlin Grabbe.":http://vimeo.com/28142096
-
-*Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
-
 **Mailing list**: open-transactions-subscribe@rayservers.com
-
----------------------------
-
-Mailing list: open-transactions-subscribe@rayservers.com
 
 *[[FAQ]]*
 *[[Components and GNU Licensing|Components]]*
