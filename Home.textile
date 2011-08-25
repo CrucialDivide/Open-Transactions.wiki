@@ -52,6 +52,10 @@ __Rather, the vision is of federated servers you don't have to trust.__
 
 _**Radio Interview** about Open Transactions (and Bitcoin), on AgoristRadio:_ "Part 1":http://agoristradio.com/?p=234 "Part 2":http://agoristradio.com/?p=246
 
+**Video Walkthru**
+"Video 1 posted by J. Orlin Grabbe.":http://vimeo.com/28141679
+"Video 2 posted by J. Orlin Grabbe.":http://vimeo.com/28142096
+
 *Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
 
 **Mailing list**: open-transactions-subscribe@rayservers.com
