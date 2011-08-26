@@ -1,6 +1,8 @@
 **DO YOU HAVE A GUI YET?**
 
-Yes. It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki.
+Yes... a test GUI in Java. It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki.
+
+(It's your job to write the real GUIs... Android, iPhone, Chrome plugin, QT, etc.)
 
 ---------------------------------------------
 
@@ -11,6 +13,9 @@ Yes. It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/w
 Yes, Open Transactions provides a full and working implementation of Chaumian blinded tokens. Specifically, the Wagner variant as implemented by Ben Laurie in his "Lucre Project":http://anoncvs.aldigital.co.uk/lucre/
 
 Here's an intro "article on digital cash":http://www.cs.bham.ac.uk/~mdr/teaching/modules06/netsec/lectures/DigitalCash.html
+
+In the near future, I will also add Chaum's algorithm as well as Brands' -- Both are available in "credlib":http://www.cypherspace.org/credlib/
+To do this, FYI, basically I would make new subclasses of OTMint and OTToken, which call credlib functions instead of Lucre functions. Then you could specify which algorithms you prefer, in your currency contract.
 
 ==<hr />==
 
