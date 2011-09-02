@@ -26,6 +26,8 @@ WHAT IS **"Open Transactions"** ?  ("Screenshots":https://github.com/FellowTrave
 
 -------------------------------------
 
+**FINANCIAL INSTRUMENTS**
+
   * Users can also transfer digital assets _securely and provably_, with [[receipts|Triple-Signed Receipts]] signed by all parties.
   * **Even an OT server cannot change balances, or forge transactions--since it cannot forge your signature on your receipt.**
   * Open-Transactions supports a range of **[[financial instruments|Instruments]]** such as transfers, **[[cheques|Sample Cheque]]** and vouchers (aka "cashier's cheques" or "banker's cheques"), in addition to receipts and cash.
@@ -37,11 +39,15 @@ WHAT IS **"Open Transactions"** ?  ("Screenshots":https://github.com/FellowTrave
 
 -------------------------------------
 
+**MARKETS, BASKET CURRENCIES, and RECURRING PAYMENTS**
+
   * Open-Transactions also implements higher-level, **contract-based transactions** such as **payment plans** and **markets with trades**.
   * The [[markets|Markets]] on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market.
   * OT also supports **basket currencies**, as well as payment plans (recurring payments.)
 
 -------------------------------------
+
+**TRIPLE SIGNED RECEIPTS**
 
   * All of this is accomplished in such a way that all parties are able to _prove_, at all times, _which transactions have cleared and which instruments are authorized_, **without having to store their entire transaction history**, but instead by merely keeping the **last signed receipt**.
   * Without the special mechanism that makes this possible, _all parties would otherwise be forced to store all receipts forever_.
