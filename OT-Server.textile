@@ -5,7 +5,7 @@ The executable is called @transaction.exe@
 When you run it this way, it gives some instructions: @./transaction.exe@
 
 You will probably end up running it this way:
-@./transaction.exe test /users/whatever/Open-Transactions/transaction/data_folder@
+@./transaction.exe /users/whatever/Open-Transactions/transaction/data_folder@
 
 From here, *watch the output* while you are running your client, so you can see what is happening on the server side.
 
