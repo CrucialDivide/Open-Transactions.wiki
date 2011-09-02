@@ -11,6 +11,8 @@ WHAT IS **"Open Transactions"** ?  ("Screenshots":https://github.com/FellowTrave
 
 -------------------------------------
 
+**WHAT DOES IT DO?**
+
   * **Open-Transactions allows users to issue and manipulate digital assets.** 
   * Any issuer can sign and distribute new [[currency contracts|Sample Currency Contract]] in order to create new digital asset types.
   * Users may create many _pseudonyms_ (public keys), each of which may own _asset accounts_ of various types, on OT servers.
