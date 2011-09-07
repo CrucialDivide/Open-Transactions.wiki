@@ -9,7 +9,7 @@ BASIC DATA TYPES
 *OTStringXML* -- Derived from OTString. Used in conjunction with the XML library that OT currently uses for its XML contracts.
 
 USER / PSEUDONYM 
-*OTPseudonym* -- Primarily a key pair. (Public/private keys.) Also manages lists of request numbers and transaction numbers for various different OT servers. Used as an identity, and for signing and verifying signatures on various contracts. _A pseudonym may have many asset accounts. A pseudonym may be registered on multiple servers._
+*OTPseudonym* -- Primarily a key pair. (Public/private keys.) Used as an identity; also manages lists of request numbers and transaction numbers for that identity on various OT servers. Often used for signing and verifying signatures on contracts. _A pseudonym may have many asset accounts. A pseudonym may be registered on multiple servers._
 
 CONTRACTS / INSTRUMENTS
 *OTContract* -- Most other classes are derived from this one. Contains the actual XML contents, as well as various data values that were loaded from those contents, including public keys. Also contains a list of signatures.
@@ -46,17 +46,17 @@ CRYPTO UTILITY CLASSES
 *OTSignedFile* -- Uses a Nym to sign any content, and then stores it as an OT contract, including the file path information inside the contract as well.
 
 CLIENT
-OTClient
-OTServerConnection
+*OTClient* -- The primary class on the client side.
+*OTServerConnection* -- Manages the client's connection to a specific OT server.
 *OTWallet* -- Manages client-side list of Nyms, Asset Contracts, Server Contracts, and Accounts.
 
 SERVER
-OTServer
-OTClientConnection
-OTCron
-OTMarket
+*OTServer* -- The main class for the OT transaction server (transaction.exe).
+*OTClientConnection* -- Manages a single client connection to that server.
+*OTCron* -- Manages a list of Cron Items (that process their terms on a regular basis, including payment plans, market trades, and who knows, maybe someday: Ripple orders.)
+*OTMarket* -- Manages a list of active offers, and processes trades between them. There may be many markets on any given OTServer. Derived from OTContract.
 
 FOR THE PROTOCOL
 *OTMessage* -- Derived from OTContract.
-OTMessageBuffer
+*OTMessageBuffer* -- Contains a list of OTMessages.
 *OTPayload* -- Derived from OTData.
