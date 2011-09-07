@@ -42,7 +42,7 @@ CRYPTO UTILITY CLASSES
 *OTEnvelope* -- Encrypts/decrypts a piece of data (usually an OTASCIIArmor) using a Nym's private and public keys.
 *OTAsymmetricKey* -- An OTPseudonym has several of these.
 *OTSignature* -- An OTContract has a list of these.
-*OTASCIIArmor*  -- Takes string or binary data, and then packs it, compresses it, base-64 encodes it, and returns as a base64-encoded string. Derived from OTString.
+*OTASCIIArmor* -- Takes string or binary data, and then packs it, compresses it, base-64 encodes it, and returns as a base64-encoded string. Derived from OTString.
 *OTSignedFile* -- Uses a Nym to sign any content, and then stores it as an OT contract, including the file path information inside the contract as well.
 
 CLIENT
