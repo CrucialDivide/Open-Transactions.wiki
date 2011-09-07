@@ -12,7 +12,7 @@ USER / PSEUDONYM
 *OTPseudonym* -- Primarily a key pair. (Public/private keys.) Also manages lists of request numbers and transaction numbers for various different OT servers. Used as an identity, and for signing and verifying signatures on various contracts. _A pseudonym may have many asset accounts. A pseudonym may be registered on multiple servers._
 
 CONTRACTS / INSTRUMENTS
-*OTContract* -- Most other classes are derived from this one. 
+*OTContract* -- Most other classes are derived from this one. Contains the actual XML contents, as well as various data values that were loaded from those contents, including public keys. Also contains a list of signatures.
 *OTServerContract* -- A contract specific to an OT server. Derived from OTContract.
 *OTAssetContract* -- A contract specific to an ASSET TYPE. (May exist on multiple servers.) Derived from OTContract.
 *OTInstrument* -- Has a date range, a server ID, and an asset ID. Derived from OTTrackable.
