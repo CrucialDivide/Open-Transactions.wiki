@@ -463,8 +463,9 @@ const char * OT_API_WriteCheque(const char * SERVER_ID,
 
 /**
  
- WRITE A PAYMENT PLAN  --- (Returns the payment plan in string form.)
+ PROPOSE PAYMENT PLAN  --- Returns the payment plan in string form.
  
+ (Called by Merchant.)
 
  PARAMETER NOTES:
  -- Payment Plan Delay, and Payment Plan Period, both default to 30 days (if you pass 0.)
@@ -473,31 +474,15 @@ const char * OT_API_WriteCheque(const char * SERVER_ID,
     no maximum length and no maximum number of payments.
 
  -----------------------------------------------------------------
- FYI, the payment plan creation process (currently) is:
+ FYI, the payment plan creation process (finally) is:
 
- 1) Payment Plan is written by the sender (this function.)
- 2) This is necessary because the transaction number must be on
-    the sender's nym when he submits it to the server.
- 3) Also, the sender must be the one to submit it.
- 4) Recipient must sign it beforehand, so it must be sent to
-    recipient and then sent BACK to sender for submittal.
- 
- THAT SUCKS!   Here's what it should do:
- 
- 1) Payment plan is written, and signed, by the recipient. 
- 2) He sends it to the sender, who signs it and submits it.
+ 1) Payment plan is written, and signed, by the recipient. (This function: OT_API_ProposePaymentPlan)
+ 2) He sends it to the sender, who signs it and submits it. (OT_API_ConfirmPaymentPlan and OT_API_depositPaymentPlan)
  3) The server loads the recipient nym to verify the transaction
     number. The sender also had to burn a transaction number (to
     submit it) so now, both have verified trns#s in this way.
 
- ==> Unfortunately, the current OT behavior is described by the first
- process above, not the second one. However, I think the API will be
- the same either way -- just need to change the server to support
- EITHER sender OR recipient being able to submit (it should simply
- check BOTH of them for the transaction number instead of sender only.) 
- We'll get there eventually...
-
- ----------------------------------
+ ----------------------------------------------------------------------------------------
 
  FYI, here are all the OT library calls that are performed by this single API call:
 
@@ -506,24 +491,29 @@ OTPaymentPlan * pPlan = new OTPaymentPlan(pAccount->GetRealServerID(),
 										  pAccount->GetRealAccountID(),	pAccount->GetUserID(),
 										  RECIPIENT_ACCT_ID, RECIPIENT_USER_ID);
 
+ ----------------------------------------------------------------------------------------
  From OTAgreement:  (This must be called first, before the other two methods below can be called.)	
 
-	bool		OTAgreement::SetAgreement(	const long & lTransactionNum,	const OTString & strConsideration,
-											const time_t & VALID_FROM=0,	const time_t & VALID_TO=0);
+	bool		OTAgreement::SetProposal(	const OTPseudonym & MERCHANT_NYM,	const OTString & strConsideration,
+											const time_t & VALID_FROM=0,        const time_t & VALID_TO=0);
 
+ ----------------------------------------------------------------------------------------
  (Optional initial payment):
 bool		OTPaymentPlan::SetInitialPayment(const long & lAmount, time_t tTimeUntilInitialPayment=0); // default: now.
+ ----------------------------------------------------------------------------------------
 
 		These two (above and below) can be called independent of each other. You can 
 		have an initial payment, AND/OR a payment plan.
 
+ ----------------------------------------------------------------------------------------
  (Optional regular payments):
 bool		OTPaymentPlan::SetPaymentPlan(const long & lPaymentAmount, 
 						   time_t tTimeUntilPlanStart=LENGTH_OF_MONTH_IN_SECONDS, // Default: 1st payment in 30 days
 						   time_t tBetweenPayments=LENGTH_OF_MONTH_IN_SECONDS, // Default: 30 days.
 						   time_t tPlanLength=0, int nMaxPayments=0);
+ ----------------------------------------------------------------------------------------
 */
-const char * OT_API_WritePaymentPlan(const char * SERVER_ID,
+const char * OT_API_ProposePaymentPlan(const char * SERVER_ID,
 									 // ----------------------------------------
 									 const char * VALID_FROM,	// Default (0 or NULL) == NOW
 									 const char * VALID_TO,		// Default (0 or NULL) == no expiry / cancel anytime
@@ -547,8 +537,13 @@ const char * OT_API_WritePaymentPlan(const char * SERVER_ID,
 									 const char * PAYMENT_PLAN_MAX_PAYMENTS	// Integer. Defaults to 0 or NULL (no maximum payments.)
 									 );									
 
-
-
+// Called by Customer. Pass in the plan obtained in the above call.
+//
+const char * OT_API_ConfirmPaymentPlan(const char * SERVER_ID,
+                                       const char * SENDER_USER_ID,
+                                       const char * SENDER_ACCT_ID,
+                                       const char * RECIPIENT_USER_ID,
+                                       const char * PAYMENT_PLAN);
 
 
 // -----------------------------------------------------------------
@@ -852,6 +847,14 @@ int OT_API_Transaction_GetSuccess(const char * SERVER_ID,
 								  const char * USER_ID,
 								  const char * ACCOUNT_ID,
 								  const char * THE_TRANSACTION); 
+
+/// Gets the balance agreement success (from a transaction.)
+/// returns OT_BOOL.
+//
+int OT_API_Transaction_GetBalanceAgreementSuccess(const char * SERVER_ID,
+                                                  const char * USER_ID,
+                                                  const char * ACCOUNT_ID,
+                                                  const char * THE_TRANSACTION); 
 
 
 /// --------------------------------------------------
@@ -1712,9 +1715,19 @@ void OT_API_getMarketRecentTrades(const char * SERVER_ID, const char * USER_ID,
 void OT_API_getNym_MarketOffers(const char * SERVER_ID, const char * USER_ID); // Offers this Nym has out on market.
 // These may just be the Cron Receipts...
 
-void OT_API_cancelNymMarketOffer(const char * SERVER_ID, const char * USER_ID, const char * MARKET_ID, const char * TRANSACTION_NUMBER);
 
 
+
+
+void OT_API_cancelMarketOffer(const char * SERVER_ID, 
+                              const char * USER_ID, 
+                              const char * ASSET_ACCT_ID, 
+                              const char * TRANSACTION_NUMBER);
+
+void OT_API_cancelPaymentPlan(const char * SERVER_ID, 
+                              const char * USER_ID, 
+                              const char * FROM_ACCT_ID, 
+                              const char * TRANSACTION_NUMBER);
 
 
 
@@ -1795,6 +1808,17 @@ int OT_API_Message_GetTransactionSuccess(const char * SERVER_ID,
 										 const char * THE_MESSAGE);
 
 
+
+// -----------------------------------------------------------
+/// GET BALANCE AGREEMENT SUCCESS (From a MESSAGE.)
+/// 
+/// Returns OT_TRUE (1) for Success and OT_FALSE (0) for Failure.
+/// Also returns OT_FALSE for error. (Sorry.)
+///
+int OT_API_Message_GetBalanceAgreementSuccess(const char * SERVER_ID,
+                                              const char * USER_ID,
+                                              const char * ACCOUNT_ID,
+                                              const char * THE_MESSAGE);
 
 // -----------------------------------------------------------
 /// GET MESSAGE LEDGER 
@@ -1880,9 +1904,6 @@ int OT_API_ProcessSockets(void);	// Not necessary in ZMQ mode.
 // I am actively supporting developers on the API and will be responsive...
 // So feel free to ask for what you need on the API, and I'll add it for you.
 //
-
-
-
 
 
 
