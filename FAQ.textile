@@ -140,46 +140,35 @@ Bitcoin is a distributed, p2p-based cryptocurrency, and its properties are quite
 
 **Bitcoin gives OT:**  a universal "glue" between servers, a network of existing exchangers, and a publicly-auditable, reserve currency that cannot be confiscated or shut down.
 
-**OT gives Bitcoin:** Untraceable cash, instant finality of settlement, and convertibility to other currencies on OT Markets.
+**OT gives Bitcoin:** Untraceable cash, instant finality of settlement, and convertibility to other currencies on OT Markets. (Coming soon: voting pools for safe Bitcoin storage on low-trust OT servers.)
 
 In more detail:
 
 Bitcoin Pros:
 Bitcoin cannot be confiscated since there are no real-world assets backing it.
 Bitcoin cannot be shut down since there is no central server. (Unlike Napster...)
-Bitcoin is publicly auditable, meaning reserves of Bitcoin can be verified. (This is a benefit of Bitcoin, for using it as a backing reserve, but it means that anonymizing layers are still necessary.)
-Bitcoin cannot be counterfeited. Bitcoin is curiously similar to gold -- perfectly fungible, stores value in some esoteric way (so far), can't be printed en masse by national governments...
+Bitcoin is publicly auditable, meaning reserves of Bitcoin can be verified. (This is a benefit of Bitcoin, for using it as a backing reserve, _but it means that anonymizing layers are still necessary_.)
+Bitcoin cannot be counterfeited. Bitcoin is curiously similar to gold: it's perfectly fungible, recognizable, limited, evenly divisible, liquid, costly to obtain, valued, useful for trade, useful as a store of value, and possession is control. That is impressive!
 
 Bitcoin Cons:
-Bitcoin cannot be used for issuing currencies based on different asset types. (It's better to think of the Bitcoins themselves as a commodity, which is available p2p in a public way, but which could also be traded untraceably on an OT server the same as any other commodity or asset type.)
+Bitcoin cannot be used for issuing currencies based on different asset types. (It's better to think of the Bitcoins themselves as a commodity, which is available p2p in a public way, but which could also be exchanged untraceably on an OT server the same as any other commodity or asset type.)
 Bitcoin is not untraceable by itself. (Due to being publicly auditable.)
-Bitcoin does not feature immediate settlement. (It takes time for several blocks before your transaction is secure.)
+Bitcoin does not feature immediate settlement. (It takes _time_ for several blocks before your transaction is secure. Ten minutes to an hour.)
 
 Opportunities:
-Since Bitcoin is publicly auditable, use it as the backing reserves for a currency issued on OT. (These reserves can also be backed up on a distributed hash table.) 
-Now those Bitcoins can be used untraceably (as OT cash), and they can have instant finality of settlement (with receipts, if you prefer.) The BTC is also now easily convertible in-or-out of any of the other asset types traded on the same OT server, AND you can now use the BTC with all the standard OT instruments (cheques, cash, invoices, payment plans, vouchers, etc.)
+Since Bitcoin is publicly auditable, use it as the backing reserves for a currency issued on OT.
+
+Now those Bitcoins can be used untraceably as OT cash. Plus, all of the other instruments become available, and they can have instant finality of settlement (with receipts, if you prefer.) There are cheques, transfers, invoices, payment plans, vouchers, etc. The BTC is also now easily convertible in-or-out of any of the other asset types traded on OT markets.
 
 *I would also like to point out that Bitcoin will probably serve as a "glue" between OT Servers and between various currencies, since it can be issued on any OT Server, and traded against all the other asset types on any server. This makes Bitcoin a universal medium as a result of its unique properties.*
+
+To prevent Bitcoins from being stolen from any single OT server, my proposal is to bail them into _voting pools in the blockchain itself_, so that 40 out of 50 other servers in the pool must verify signatures and vote before voting to release bitcoins and bail them out of the pool. (These servers must share audit data to make this possible. [[The concept is discussed in more depth here|CENTRALIZED]].)
 
 --
 
 OT clients will end up as p2p software, since they derive benefits from comparing notes on the servers. An OT client could be written that is simultaneously a Bitcoin node, and even also a Ripple node as well.  In fact, over the long time I think it will also merge with anonymous networks. I think there is a lot of potential for development on the client/wallet/anonymous-node side where all these sorts of technologies will start to be tied together.
 
 I would like to see the server side of OT become completely distributed as well. However, I expect that in the near future this picture will more closely resemble a federated system such as that proposed by Diaspora. Remember that even Tor has directory servers, as well as special bridge nodes and relay nodes. An Open Transactions server would be a similar service, and could run hidden on an anonymous network, and could even profit while doing so, since OT makes anonymous profits possible. More importantly, this means that digital cash software like OT can help solve problems of resource allocation on anonymous networks.
-
-
-*One user from the Bitcoin forum had this idea:*
-Blinded cash issuers (using for example this system) and the bitcoin system could make a pretty good combination.  It could be similar to how private banks kept gold reserves and issued bank notes:
-
-* Use bitcoin or a modified bitcoin/RPOW/bitgold like system to create a securely auditable, unforgeable, public, non-anonymous "high power money" analogous to gold.
-
-* Issuers (or "banks") of securely anonymous (blinded) bank notes keep bitcoins as reserves.  *By analyzing their public bitcoin chains, any customer can audit the reserves of any of these issuers.*
-
-Those who don't care about their privacy or who want to be issuers with trustworthy reserves can use bitcoins directly, while cash customers who like their privacy can use the securely anonymous blinded cash. *That forms a two-tier system, analogous to the old privately issued money system that involved mining and storing gold (bitcoins) and issuing bank notes backed by gold (anonymous cash backed by bitcoin reserves).*
-
-The whole system could be far more secure than the old gold-reserve + banknote system, because the "gold" is more difficult to steal but far easier to securely audit, and the "bank notes" far harder to counterfeit and (especially against modern investigation techniques) more difficult to trace/identify users.   The "gold window" for these banks could be far more secure from various threats than in the old private bank note issuers.  And it's all conveniently online.
-
-So my take is to take advantage of the public and basically non-anonymous nature of bitcoin/RPOW type systems to securely audit people who claim to own X of them (such as currency issuers), while using blinded digital cash for transactions where privacy is more important than public audit.
 
 ==<hr />==
 
