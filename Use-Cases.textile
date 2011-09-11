@@ -181,11 +181,11 @@ If a Message FAILS, it's possible that your Request Number got out of sync. Just
 FOR TRANSACTIONS:
 If the Message SUCCEEDS, next check to see if the BALANCE AGREEMENT was also successful. (All Transactions must include a balance agreement, which the server will verify before signing, and which will form part of your receipt.)
 
-To verify the balance agreement, @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Transaction_GetBalanceAgreementSuccess()@ will prove useful to you. (Even a perfectly valid transaction will be automatically rejected by the server if the balance agreement is wrong. So you need to check the server's reply and see if your balance agreement was a success.)
+To verify the balance agreement, @OT_API_Message_GetBalanceAgreementSuccess()@ will prove useful to you. (Even a perfectly valid transaction will be automatically rejected by the server if the balance agreement is wrong. So you need to check the server's reply and see if your balance agreement was a success.)
 
 If your balance agreement is failing, it could be because a cron item has expired (payment plan, market offer, etc) and the transaction number has come off of your list (you just don't know it yet.) To fix this, call @OT_API_getNymbox()@ to download any notices of this nature, wait a few MS, *and then try again.*
 
-If your balance agreement is a SUCCESS, then verify the transaction itself to see if it succeeded. To verify the transaction, use @OT_API_Message_GetTransactionSuccess()@ or @OT_API_Transaction_GetSuccess()@. This means your withdrawal, or deposit, or whatever actually went through and you have a receipt.
+If your balance agreement is a SUCCESS, then verify the transaction itself to see if it succeeded. To verify a transaction, use @OT_API_Message_GetTransactionSuccess()@ or @OT_API_Transaction_GetSuccess()@. When this verifies, it means your withdrawal, or deposit, or whatever, actually went through, and you now have a receipt.
 
 The receipt will be saved automatically into your receipts folder, whether success or fail.
 The next time you download your inbox, you'll want to call @OT_API_VerifyAccountReceipt()@, which uses that last receipt to make sure the server isn't screwing you.
