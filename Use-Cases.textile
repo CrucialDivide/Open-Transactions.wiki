@@ -277,14 +277,11 @@ Finally, call @OT_API_processInbox()@ to send your message to the server and pro
 *MARKETS and PAYMENT PLANS*
 
 *Setup a Payment Plan*
-First call @OT_API_WritePaymentPlan()@ to create the payment plan itself. The payer MUST do this, since one of HIS transaction numbers must be inside the payment plan. His wallet can create this automatically based on an approved request from the payee.
-Next, the resulting payment plan (an instrument, similar to a cheque) is sent to the payee's wallet and signed by the payee. (Both parties must sign the contract.)
-If you wish to experiment with your own contracts, there is a signcontract utility that comes with Open Transactions, and the test wallet also has a signing feature. There will soon be an API call for this.
-Next, the payment plan contract, now signed by both parties, is sent back to the payer's wallet.
-The payer's wallet activates the payment plan, sending it to the server with this function: @OT_API_depositPaymentPlan()@
+The Merchant draws up the Payment Plan using @OT_API_ProposePaymentPlan@
+Then he sends it to the Customer, who calls @OT_API_ConfirmPaymentPlan@
+The Customer's wallet activates the payment plan by sending it to the server using this function: @OT_API_depositPaymentPlan()@
 (Receipts will process into the respective parties' inboxes.)
-(An API function is coming soon for checking status of plans and also for canceling them.)
-
+Use OT_API_cancelCronItem() to cancel any payment plan (or market offer.)
 
 *Issue a [[Market|Markets]] Offer*
 
@@ -303,7 +300,7 @@ Use @OT_API_cancelNymMarketOffer@ to remove an offer from a market. Use Flush / 
 
 *Retrieving Market Data from OT Server:*
 @OT_API_getMarketList@ retrieves a list of all the markets available on a specific server, and details for each market. If the server call is a success, the data will be retrieved from the OT server, and written to local storage using the OT Storage API, at this path or key (inside your data_folder location): @markets/SERVER_ID/market_data.bin@
-If you wanted to see if the data is newly available in storage, after a successful call to getMarketList, your code would look like this: 
+If you want to verify whether the data is now available in local storage (after a successful call to getMarketList), your code would look like this: 
 @if (otapi.Exists("markets", serverID, "market_data.bin")) bFoundFile = true;@
 
 Here is some Java code that reads the market list object from local storage, assuming bFoundFile is true:
