@@ -140,7 +140,7 @@ Bitcoin is a distributed, p2p-based cryptocurrency, and its properties are quite
 
 **Bitcoin gives OT:**  a universal "glue" between servers, a network of existing exchangers, and a publicly-auditable, reserve currency that cannot be confiscated or shut down.
 
-**OT gives Bitcoin:** Untraceable cash, instant finality of settlement, and convertibility to other currencies on OT Markets. (Coming soon: voting pools for safe Bitcoin storage on low-trust OT servers.)
+**OT gives Bitcoin:** Untraceable cash, instant finality of settlement, a wide range of financial instruments, and convertibility to other currencies on OT Markets. (Coming soon: voting pools for _safe Bitcoin storage_ on _low-trust OT servers_.)
 
 In more detail:
 
@@ -194,7 +194,7 @@ This, btw, does NOT mean that the cash tokens from one server would be redeemabl
 
 *I would also like to point out that Bitcoin will probably serve as a "glue" between OT Servers and between various currencies, since it can be issued on any OT Server, and traded against all the other asset types on any server. This makes Bitcoin a universal medium as a result of its unique properties.*
 
-ON THE CLIENT SIDE, the wallets ALSO NEED TO BE P2P!!!! This is because the wallets need to COMPARE NOTES with each other on the various servers, TO KEEP THE SERVERS HONEST.
+ON THE CLIENT SIDE, the wallets ALSO NEED TO BE P2P! This is because the wallets need to COMPARE NOTES with each other on the various servers, TO KEEP THE SERVERS HONEST.
 
 *For example, if a server gave you a different public mint file than it gave to the other users, then your cash -- which you thought was untraceable -- suddenly becomes fully traceable*. Therefore your wallet has a strong incentive to compare its copy of the public mint file (or a hash of that file) with the same data of other wallets on the p2p network.
 
@@ -206,7 +206,7 @@ Since the cash is untraceable, it becomes possible for transaction servers to ru
 
 Just as the issuer on Loom does not actually operate the Loom server, so will the issuers who use various OT servers be able to operate independently of the server operation itself. Even unauthorized 3rd parties could issue their own "pecunix-backed" currency on an OT server(s) somewhere, if they wanted to--and it is up to the market to DECIDE WHO THEY TRUST.
 
-*A single currency can also be distributed across multiple issuers (using basket currencies.)* A user might feel unsafe putting his currency in 100% pecunix. Perhaps he prefers 33% pecunix, 33% goldmoney, and 33% c-gold. That's fine! Users can define baskets and trade them on markets, etc, and distribute a single currency across multiple issuers. Even a hundred or a thousand issuers!  And the basket currencies do not take any additional system resources, they are just another asset type ID the same as any normal asset type.
+*A single currency can also be distributed across multiple issuers (using basket currencies.)* A user might feel unsafe putting his currency in 100% pecunix. Perhaps he prefers 33% pecunix, 33% goldmoney, and 33% c-gold. That's fine! Users can define baskets and trade them on markets, etc, and distribute a single currency across multiple issuers. Even a hundred issuers!  The basket currencies do not take any additional system resources, they are just another asset type ID the same as any normal asset type.
 
 Another example of risk distribution: *A nice wallet software can be designed to automatically distribute funds across MULTIPLE SERVERS. The little "pile of gold" that I see on the screen might actually be distributed across 10 accounts on 10 different servers.* But this is seamless for me (LIKE DIASPORA) since transfers are possible between the servers, since the same issuers are available on multiple servers.
 
@@ -248,7 +248,7 @@ With users incorporating such software, it will no longer even be necessary to a
 
 *HOW DOES _OPEN TRANSACTIONS_ COMPARE TO TRULEDGER (formerly _TRUBANC_)?*
 
-The Open Transactions protocol for account-to-account transfers is like the one in Truledger. Bill St. Clair made a big contribution with his work on "Truledger":http://truledger.com/
+The Open Transactions protocol for account-to-account transfers is similar to the one in Truledger. Bill St. Clair made a big contribution with his work on "Truledger":http://truledger.com/
 
 When using the ACCOUNT TRANSFER instrument (instead of cheques, or cash) these are the signatures that are received by all parties:
 
@@ -340,10 +340,11 @@ Negative transfers do not occur with any other instrument, such as payment plans
 
 -- *The Open Transactions library itself is entirely agnostic to transport!* All messages serialize to a string and you can transport them however you wish. 
 
--- The Server, API, and Test Client currently support *two different modes of transport*: 
-   (*OTMessage->Xml-Rpc->HTTP*), the preferred mode, and (*OTMessage->TCP->SSL*) which is the default mode.
+-- The Server, API, and Test Client currently use the ZeroMQ library for all transport.
 
--- So yes, Open Transactions is available as a Web Service, and the library does all the heavy lifting of generating and [[processing the OTMessages|Messaging]].
+-- This code is easy to swap out, due to its localization to a single callback.
+
+-- The library does all the heavy lifting of generating and [[processing the OTMessages|Messaging]].
 
 -- In most cases, the developers will make easy calls to the [[API]], which abstracts away the lower-level HTTP calls (that are being made behind the scenes to transfer the messages.) Instead the developer uses higher-level functions like "Withdraw Cash" or "Write Cheque."
 
@@ -351,25 +352,21 @@ Negative transfers do not occur with any other instrument, such as payment plans
 
 *WHAT DATABASE DOES OPEN TRANSACTIONS USE?*
 
-- Internally, the software uses signed XML contracts for all messages and all files, 
-  so *these contracts could be stored anywhere… distributed database, regular database, 
-  filesystem… the server is agnostic to storage.*
+- Internally, the software uses signed XML contracts nearly exclusively, and is agnostic to where and how they are stored.
 
-- *All of the classes serialize to a STRING, which is currently stored to a FILE.*
+- *All of the classes serialize to a STRING*
 
-- There are folders for purse, nyms, certs, mints, accounts, etc. The filename is the ID (hash of the contract). 
+- *There is also an OTStorage abstraction used throughout the library*, which is capable of storing and retrieving plain strings, binary data, and data objects from "OT local storage".
 
-- *This same folder/ID combination could also be used as the database key, with the same, signed-XML contents as the value.*
-  *(So "nyms/a6b123874ef2v1cc3.nym" could be the key in a table instead of a name on a filesystem.)*
-  The current implementation of Open Transactions uses the file system.
+- Binary data is compressed and packed to architecture-neutral formats. *Msgpack and Protobuf are both supported packers* (based on compile-time and run-time options.)
 
-- I assume this will eventually move towards some distributed db / data haven in the cloud. 
-   (I would like to integrate with such a project. This is another great opportunity IMO -- 
-    integrating digital cash with distributed data stores and anonymous networks.)
+- OT comes with a default subclass of OTStorage (OTStorageFS) that reads/writes to the filesystem. *But by providing your own subclass, you can change OT to use any storage location you want.*
 
-- CouchDB seems like a great fit (field / value pairs). But I want this decision to be made
-   based on security considerations. Though it should be safe since everything is signed
-   and/or encrypted.
+- OT Storage paths are usable as keys or as filenames. So "nyms/a6b123874ef2v1cc3.nym" could be the key in a table instead of a filename on a filesystem.
+
+- I assume this will eventually move towards some distributed db or "data haven". I would like to integrate with such a project. (This is another great opportunity IMO -- integrating digital cash with distributed data stores and anonymous networks.)
+
+Feedback? Anyone?
 
 ==<hr />==
 
@@ -378,17 +375,21 @@ Negative transfers do not occur with any other instrument, such as payment plans
 > FellowTraveler, does your blinded digital money work like Chaum's, in that a double-spend 
 > reveals the identity of the double-spender (in as much as a public key is an identity...)
 
-The answer is *NO*. Let's examine both the depositor, and the perpetrator.
+The answer is *NO*.
 
-Right now, Open Transactions does not store the User ID of the depositor. (Even if it did, this couldn't prove who or where he got it from. Maybe he is just exchanging an old token before it expires. Maybe he is exchanging the same token over and over again for fun. Maybe he is exchanging a token for a friend. Etc.) If the token is good, the exchange will be successful and the user will be issued a new token, which only he knows the token ID of. At this point no one else can spend it but him.
+When digital cash is issued, a blind signature is employed, meaning that at redemption, the server can see that the cash is good, but it has no way of knowing which withdrawal it actually came from. _(If you continually exchange the same cash token over and over again, the server simply cannot tell whether it is the same token every single time, or whether it is a completely different token each time. It simply cannot see where the token originally came from.)_
 
-But...if the user receives a token from someone, and tries to exchange it, and the server _refuses_ it (because it was found in the spent token database -- it had already been spent...) in THIS case, you clearly see the victim (at least, the PGP key that he uses to connect, if he's not using the cash-only HTTPS interface, and maybe you can see his IP address, if he's not using Tor.) _*But you cannot see the perpetrator who originally withdrew it. This is untraceable.*_
+Once a token is spent, then the server CAN see its actual Token ID, which it records into a spent token database. If someone tries to double-spend that token, the server will refuse to accept it because it is already recorded as spent. While the server cannot see the perpetrator, it _does_ have the potential to access the ID of the other victim who deposited it before you tried to (assuming, that is, that such info is stored in the spent token record, and assuming that an anonymous cash-only interface wasn't used) which may help in tracking down the perpetrator in real life.
+
+Right now, Open Transactions does not store the User ID of the depositor. (Even if it did, this couldn't prove who or where he got it from.) If the token is still good, then the deposit or exchange will be successful, and in the case of an exchange, the user will be issued a replacement token, _which is again, untraceable, and now only he knows the token ID of it, since it is new and blind-signed_. At this point no one else can possibly spend it but him.
+
+If a merchant receives a token from someone, and tries to exchange it, and the server _refuses_ it (because it was found in the spent token database) then in this case, while you may see the victim (the merchant) you cannot see the perpetrator who originally withdrew it. This is untraceable.
 
 So what could be done?
 
-What the server _could_ do is leave a message in the inbox of the victims, warning them that a certain piece of cash they ALL tried to process was double-spent and fraudulent, and via this, try to find out the common source of the cash in real life, (if that was the server policy to do such a thing.)
+What the server _could_ do is leave a notice in the inbox of the victims, warning them that a certain piece of cash they ALL tried to process was double-spent and fraudulent, and via this, try to find out the common source of the cash in real life, (if that was the server policy to do such a thing.)
 
-Although this would likely lead to the perpetrator in real life, it will probably not ever be necessary. 
+Although this could possibly lead to the perpetrator in real life, it will probably not ever be necessary. 
 In practice, this will not be a problem:
 *No one will ever accept cash in the first place without exchanging the tokens first to validate and secure them.* In other words, if you are standing in front of me, or if I am selling to you online, I will obviously not accept your cash (or your purchase) if the cash doesn't validate with the server. Instead, I'll simply refuse the transaction.
 
@@ -402,7 +403,6 @@ Open Transactions now supports a high-level interface. Here's the breakdown of e
 
 *OTLib (Low-level, class library)*
 The OTLib folder contains the core library, libOTLib.a, which includes most of the classes and the bulk of the code. (There is no transport code within the core library itself.) You can link to this static library, but most will not, since it is the "lowest level interface" to OT. 
-
 If you do want to directly use the OT classes, just include whatever headers you need from the OTLib folder, and link to libOTLib.a.
 
 *C and C++ API (High level functions)*
@@ -420,17 +420,9 @@ cd Open-Transactions && make clean && make *python*
 cd Open-Transactions && make clean && make *ruby*
 cd Open-Transactions && make clean && make *c*
 
-If you prefer to do it directly within the testwallet folder, do one of these:
-make -f Makefile.API LANGUAGE=*perl5* TRANSPORT=XmlRpc
-make -f Makefile.API LANGUAGE=*php5* TRANSPORT=XmlRpc
-make -f Makefile.API LANGUAGE=*java* TRANSPORT=XmlRpc
-make -f Makefile.API LANGUAGE=*lisp* TRANSPORT=XmlRpc
-Etc.
-
 The appropriate dynamic library will be built into the testwallet folder. There are usually helper classes. For example, to use the libotapi.so in java, you will probably use the testwallet/otapiJNI.java file.
 
-For all the languages, see the API instructions available here:
-https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt
+For all the languages, see the API instructions [[available here|API]].
 
 I will be very responsive to developer needs on this high-level interface.
 
@@ -483,6 +475,8 @@ It also comes with Native APIs for many languages (see above.)
 
 See the API instructions available here:
 https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt
+
+More instructions are [[available here|Use Cases]].
 
 NOTE: I will be very responsive to developer requests regarding the [[API]].
 
@@ -544,7 +538,7 @@ about that "here.":http://wiki.github.com/FellowTraveler/Open-Transactions/lucre
 Basically, Open Transactions does not need cut-and-choose in order to still
 have effective blinding and thus, still be untraceable. However, the library DOES
 support cut-and-choose, since it was originally designed under the assumption
-that it would be necessary.
+that it would be necessary. Pretty cool, huh?
 
 ==<hr />==
 
@@ -554,7 +548,10 @@ I would like to incorporate as many different digital cash protocols as possible
 into this software.  If you have some good code in C or C++, I would love to
 check it out.  I would like to see the community eventually add whatever new
 protocols they wish to the software over time, so that it supports all the top
-algorithms and protocols.
+algorithms and protocols.  (JUST LIKE PGP -- THAT'S THE IDEA.)
+
+In the near future, I will also add Chaum's algorithm as well as Brands' -- Both are available in "credlib":http://www.cypherspace.org/credlib/
+To do this, FYI, basically I would make new subclasses of OTMint and OTToken, which call credlib functions instead of Lucre functions. Then you could specify which algorithms you prefer, in your currency contract.
  
 ==<hr />==
 
@@ -569,6 +566,36 @@ But if the data is encrypted, it will probably start with 3 A's ("AAA").
 Type "decrypt" on the command-line (testwallet).
 Now paste the data and hit enter. The decrypted data will be displayed on your screen.
 This will only work if the nym is loaded (as long as you have typed "load" you'll be fine.)
+
+==<hr />==
+
+*WHY IS CASH WITHDRAWAL FAILING?*
+
+The mint must be generated separately from the server process. (Otherwise the server would freeze up for 10 minutes while the keys are being generated.)
+
+Thus, there is a separate utility called "createmint.exe" located in the transaction/data_folder directory. Run it for instructions. It may ask for specific IDs, which can all be found inside this file: transaction/data_folder/notaryServer.xml
+
+Eventually the server will automatically spawn createmint as a separate process whenever it needs to, but for now, you have to run it by hand if your mint has expired.
+
+The Moneychanger GUI is smart enough to check the expiration date on any Mint, and download the latest version if it's expired.
+
+(Why do Mints expire, you ask? Because otherwise the spent-token database would become a maintenance nightmare, where server operators are forced to store an ever-growing database--forever!)
+
+==<hr />==
+
+*WHAT IF I WANT TO CREATE MY OWN CONTRACTS?*
+
+Look in the Open-Transactions/sample-contracts folder:
+The .otc files ARE SIGNED.
+The .xml files are NOT signed.
+
+(Otherwise they are identical.)
+
+The public key of the issuer must be INSIDE the contract. (In the sample contracts, it's the first key that appears.)
+
+The contract must be SIGNED with THAT SAME KEY.
+
+Go to Open-Transactions/testwallet/data_folder and you'll find a file called signcontract.exe, which you can use for signing contracts. You can also use the testwallet.exe (command line utility) to sign contracts. Soon a "contract signing page" will be added to Moneychanger, but I haven't gotten around to it yet.
 
 ==<hr />==
 
