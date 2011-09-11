@@ -1,6 +1,6 @@
 **DO YOU HAVE A GUI YET?**
 
-Yes... a test GUI in Java. It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki.
+Yes... a test GUI in Java. It's called "Moneychanger":https://github.com/FellowTraveler/Moneychanger
 
 (It's your job to write the real GUIs... Android, iPhone, Chrome plugin, QT, etc.)
 
