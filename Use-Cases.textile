@@ -169,13 +169,14 @@ Server replies with untraceable cash, which is stored in the purse folder in loc
 Alice calls @OT_API_FlushMessageBuffer@.
 Alice sends message to server requesting deposit: @OT_API_notarizeDeposit()@
 Server replies success or failure.
-Call @OT_API_PopMessageBuffer()@ to get the server reply out of the buffer. Since you just flushed the buffer (above), we already know what kind of message we're expecting to find. But just in case, we check the Command on it, to see if it really is a "@notarizeDeposit" or whatever server reply we were expecting, in this case a deposit.
-Call @OT_API_Message_GetCommand@ (and pass it the server reply) to find out the exact command, just to make sure you're looking at the right message (See "OTMessage.cpp":https://github.com/FellowTraveler/Open-Transactions/blob/master/OTLib/OTMessage.cpp for all the different commands, if you're curious to see them all + their data!)
+Call @OT_API_PopMessageBuffer()@ to get the server reply out of the buffer. Since you just flushed the buffer (above), we already know what kind of message we're expecting to find (it's a "@notarizeTransactions" message containing an "atDeposit" transaction.)
+Call @OT_API_Message_GetCommand@ if you want to see the exact command you're holding, just to make sure you're looking at the right message (See "OTMessage.cpp":https://github.com/FellowTraveler/Open-Transactions/blob/master/OTLib/OTMessage.cpp for all the different commands, if you're curious to see them all + their data!)
 Call @OT_API_Message_GetSuccess@ (and pass it the server reply) to find out if the message was a SUCCESS or FAILURE.
+*WARNING: Just because a MESSAGE was successful, does NOT mean that the TRANSACTION INSIDE THAT MESSAGE was also successful!* The message may have processed normally, yet the server may have still refused the _transaction inside that message_ for whatever reason (expired, etc.) You might have a perfectly valid message informing you that your cheque deposit _failed_ due to a bounced cheque. 
 
-WARNING: Just because a MESSAGE was successful, does NOT mean that the TRANSACTION INSIDE THAT MESSAGE was also successful! The message may have processed normally, and still refused the transaction inside for whatever reason (expired, etc.) Not all messages contain transactions, but deposit cash DOES.
-
+FYI, not all messages contain transactions, but deposit cash DOES. 
 You will find this useful:
+
 If a Message FAILS, it's possible that your Request Number got out of sync. Just call OT_API_getRequest() and then try the message again.
 
 FOR TRANSACTIONS:
