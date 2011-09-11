@@ -177,7 +177,7 @@ Call @OT_API_Message_GetSuccess@ (and pass it the server reply) to find out if t
 FYI, not all messages contain transactions, but deposit cash DOES. 
 You will find this useful:
 
-If a Message FAILS, it's possible that your Request Number got out of sync. Just call OT_API_getRequest() and then try the message again.
+If any Message FAILS, it's possible that your Request Number got out of sync. Just call OT_API_getRequest() and then try the message again.
 
 FOR TRANSACTIONS:
 If the Message SUCCEEDS, next check to see if the BALANCE AGREEMENT was also successful. (All Transactions must include a balance agreement, which the server will verify before signing, and which will form part of your receipt.)
