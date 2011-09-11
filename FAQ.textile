@@ -597,6 +597,10 @@ The contract must be SIGNED with THAT SAME KEY.
 
 Go to Open-Transactions/testwallet/data_folder and you'll find a file called signcontract.exe, which you can use for signing contracts. You can also use the testwallet.exe (command line utility) to sign contracts. Soon a "contract signing page" will be added to Moneychanger, but I haven't gotten around to it yet.
 
+Warning: Since the contract's ID is usually a hash of the contract, then you will obtain an entirely different ID if the contents are changed _by even one bit_. As a result of this, contracts are VERY FICKLE ABOUT WHITESPACE! There should be no whitespace before the contract, in the contract file, and neither should there be any whitespace after it, except for a single newline at the end of the dashline (the bottom line of the signature.)
+
+The GUI will make this easier in the future by stripping whitespace as appropriate before generating the ID.
+
 ==<hr />==
 
 *HOW CAN THE SERVER OPERATOR MAKE MONEY?*
