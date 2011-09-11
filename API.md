@@ -326,13 +326,9 @@ int		OT_API_Wallet_RemoveNym(const char * NYM_ID);
 int		OT_API_Wallet_CanRemoveAccount(const char * ACCOUNT_ID);
 
 
-/// Remove this Account from my wallet!
-///
-/// Try to remove the Account from the wallet.
-/// This will not work if there are any transactions open for this account.
-/// returns OT_BOOL
-///
-int		OT_API_Wallet_RemoveAccount(const char * ACCOUNT_ID);
+// See OT_API_deleteAssetAccount(), a server message, for deleting asset accounts.
+// (You can't just delete them out of the wallet without first deleting them off of the server.)
+//
 
 
 
@@ -608,7 +604,12 @@ const char * OT_API_LoadServerContract(const char * SERVER_ID); // returns NULL,
 
 
 
-
+/// Returns OT_TRUE if the mint is still usable.
+/// Returns OT_FALSE if expired or other error.
+//
+int OT_API_Mint_IsStillGood(const char * SERVER_ID,
+                            const char * USER_ID,
+                            const char * ASSET_TYPE_ID);
 
 
 
@@ -1152,6 +1153,23 @@ void OT_API_checkServerID(const char * SERVER_ID, const char * USER_ID);
  */
 void OT_API_createUserAccount(const char * SERVER_ID,
 							  const char * USER_ID);
+
+/// This allows you to delete a Nym from any server it is
+/// registered at. NOTE: This will FAIL if the Nym has any
+/// transactions open at the server ("used but not closed"),
+/// as well as if there are any accounts or cron items still
+/// open at that server, or any receipts in the Nymbox.
+///
+void OT_API_deleteUserAccount(const char * SERVER_ID,
+							  const char * USER_ID);
+
+/// This allows you to delete an asset account from a server,
+/// provided that the balance is 0 and the inbox and outbox are
+/// both empty.
+///
+void OT_API_deleteAssetAccount(const char * SERVER_ID,
+                               const char * USER_ID,
+                               const char * ACCOUNT_ID);
 
 // --------------------------------------------------------------------
 /**
