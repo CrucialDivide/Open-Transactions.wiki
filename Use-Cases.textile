@@ -141,7 +141,7 @@ In order to do any transaction, the wallet's _balance agreement_ process require
 @OT_API_getInbox()@
 
 *You might ask: _"But what if I download my account, or my outbox, and the server has maliciously inserted data into them?"_*
-_No problem_ -- Open Transactions stores the last signed receipt from the server, and is able to verify the new intermediary files against that last receipt. You can see this happening when you run the command-line test client, and soon there will also be an API function as well.  
+_No problem_ -- Open Transactions stores the last signed receipt from the server, and is able to verify the new intermediary files against that last receipt. You can see this happening when you run the command-line test client, and receipts can be verified programmatically using @OT_API_VerifyAccountReceipt()@.  
 
 The [[Triple Signed Receipts]] on Open Transactions ensure that this sort of protection is available to all parties, *while simultaneously not having to store any transaction history!*
 
