@@ -50,10 +50,16 @@ Source code (FYI): [[https://github.com/FellowTraveler/Open-Transactions]]
 
 *BUILD the OT LIBRARY, SERVER and TEST CLIENT*
 
-@cd Open-Transactions && make clean && make java@
+@cd Open-Transactions@
 
-"make java" builds OT for use with Moneychanger (a GUI written in Java.)
-You can also use "make" to build the command-line client.
+To build and install the OT server and the OT command-line utility:
+@make clean && make@
+@sudo make install@
+
+To build the OT Java API:
+@make clean && make java@
+
+("make java" builds OT for use with Moneychanger, a GUI written in Java.)
 
 (You are done.)
 
@@ -93,48 +99,22 @@ Contact me or the list if you have any questions or issues.
 
 *TO SET UP THE CONFIG AND INI FILES*
 
-Here is how my files are currently set up:
+As of version 0.70b, Open-Transactions has a "make install" that creates the folder @~/.ot@
 
-~/Projects/Open-Transactions > @cat transaction/ot_server.cfg@
-
-```
-
-[logging]
-logfile_path=/Users/au/Projects/Open-Transactions/transaction/ot.log
-log_level=1
-
-```
-
-~/Projects/Open-Transactions > @cat testwallet/ot_client.cfg@
-
-```
-
-[logging]
-logfile_path=/Users/au/Projects/Open-Transactions/testwallet/ot.log
-log_level=1
-
-```
-
-~/Projects/Open-Transactions > @cat ~/.ot_ini@
-
-```
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Open-Transactions ini file
-
-[paths]
-client_path=/Users/au/Projects/Open-Transactions/testwallet/data_folder
-server_path=/Users/au/Projects/Open-Transactions/transaction/data_folder
-
-```
+All of the data and config files are now stored there, and that is where OT expects to find them.
+(I recommend you browse those files.)
 
 ------------
 
 *TO START THE SERVER*
 
+If you did NOT install OT, run the server like this:
 @cd transaction && ./transaction.exe@
 
-FYI, the data folder for the server is: @Open-Transactions/transaction/data_folder@
+But if you DID install OT, then the server is located as: @/usr/local/bin/ot_server@
+Run it like this (from any folder):  @ot_server@
+
+FYI, the data folder for the server is: @~/.ot/server_data@
 If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
 
 --------------
@@ -149,25 +129,32 @@ Once the server is running, then try Moneychanger in a separate terminal:
 
 @java -jar JavaWrapper.jar@
 
+NOTE: It's best if you put JavaWrapper.jar into the testwallet folder, since that's where the OT API shared library appears after it is built. (The jarfile will not work without the API shared lib.) You should also make sure that Moneychanger's lib folder is unzipped there, since it needs that, too.
+
 The Java GUI ("Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki) will only work if OT is built in Java mode. That means using @make java@, instead of @make@ (in the Open-Transactions folder when you build OT.)  See Moneychanger instructions for more details.
 
-The _data folder_ for the client (either testwallet or Moneychanger) is @Open-Transactions/testwallet/data_folder@
-If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
+The _data folder_ for the client (either testwallet or Moneychanger) is: @~/.ot/client_data@
+A fresh copy of this folder is located here: @Open-Transactions/ot-sample-data@
 
 --------------
 
 *TO RUN THE COMMAND-LINE TEST CLIENT*
 
-To build: @cd Open-Transactions && make clean && make@
+If you DID "sudo make install" OT, then you can run the command-line from ANY folder.
+Just type this: @ot -?@
 
-Once the server is running, then try the testwallet in a separate terminal:
-@cd Open-Transactions && cd testwallet && ./testwallet.exe@
+If you did NOT install OT, then run the command-line utility like this:
+@cd Open-Transactions/testwallet && ./testwallet.exe@
 
 To use the testwallet:  [[Test Wallet commands]]
 
 Note: the test wallet and the API are really just different build options for the same client-side code,
 which is located in the @Open-Transactions/testwallet@ folder.
 
-The _data folder_ for the client is @Open-Transactions/testwallet/data_folder@
-If you want to back up a copy of it, then you can feel free to play around with the data files, knowing you can refresh them at any time.
+The _data folder_ for the client is @~/.ot/client_data@
+
+WARNING: Do not run two clients at the same time, against the same client_data folder!!
+WARNING: Do not run two servers at the same time, against the same server_data folder!!
+
+I will add some locking soon, but in the meantime, OT will allow you to do this mistake, so don't do it!
 
