@@ -34,13 +34,16 @@ From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowT
 	* To upgrade on Mac:    sudo port install openssl
 	  If that doesn't work: sudo port install openssl-devel
 
-	* On Linux: 
+	* OpenSSL on Linux: 
+NOTE for 64-bit Linux: MAKE SURE you configure OpenSSL explicitly for 64-bit and for shared binaries, THEN re-build it. (OpenSSL does not come built with those options by default, on 64bit Linux.)
+Again: For 64-bit Linux, run: "./configure -m64 shared" in the openssl folder BEFORE building OpenSSL 1.0.0, and then it should work when you build and run Open-Transactions.)
 		wget http://www.openssl.org/source/openssl-1.0.0d.tar.gz
 		tar -xf openssl-1.0.0d.tar.gz
 		cd openssl-1.0.0d
-		./config
+		./config   (SEE NOTE ABOVE: for you, this might be: ./configure -m64 shared)
 		make
 		sudo make install
+
 
 	* On FreeBSD (as root):  cd /usr/ports/security/openssl/ && make install clean
 
