@@ -103,6 +103,8 @@ As of version 0.70b, Open-Transactions has a "make install" that creates the fol
 
 All of the data and config files are now stored there, and that is where OT expects to find them.
 (I recommend you browse those files.)
+A fresh copy of that folder is located here: @Open-Transactions/ot-sample-data@
+FYI, "make install" copies @Open-Transactions/ot-sample-data@ to @~/.ot@ and copies transaction.exe to /usr/local/bin/ot_server and copies testwallet.exe to /usr/local/bin/ot
 
 ------------
 
