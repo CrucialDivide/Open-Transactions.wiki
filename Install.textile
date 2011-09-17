@@ -140,8 +140,8 @@ A fresh copy of this folder is located here: @Open-Transactions/ot-sample-data@
 
 *TO RUN THE COMMAND-LINE TEST CLIENT*
 
-If you DID "sudo make install" OT, then you can run the command-line from ANY folder.
-Just type this: @ot -?@
+If you DID "sudo make install" OT, then you can run the command-line utility from ANY folder. The utility, FYI is located at: @/usr/local/bin/ot@
+Try this to get started: @ot -?@
 
 If you did NOT install OT, then run the command-line utility like this:
 @cd Open-Transactions/testwallet && ./testwallet.exe@
