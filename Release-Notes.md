@@ -2,6 +2,13 @@ Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Case
 
 NOTES on the Version:
 
+   0.71 --- Massive upgrades to the command-line utility for OT, as well
+            as the addition of "make install". Lots of debugging.
+            Default data folders are now ~/.ot/server_data and ~/.ot/client_data
+
+   0.70 --- Added finalReceipt, basketReceipt, plus related internal changes.
+            Also added messages for DELETING accounts and nyms. 
+
    0.69 --- Bug fixes in preparation for the new MARKETS screen...
 
    0.68 --- Minor bug fixes at the request of client developers.
