@@ -67,7 +67,7 @@ But on OPEN-TRANSACTIONS, hacking a user would entail gaining access to his priv
 
 -------------------------------------
 
-6) — A __typical centralized system__ is vulnerable to hackers obtaining a copy of their database, and subsequently distributing the users’ email addresses, salted passwords, account balances, and usernames all over the Internet. 
+6) — A __typical centralized system__ is vulnerable to hackers obtaining a copy of their database, and subsequently distributing the users’ email addresses, hashed passwords, account balances, and usernames all over the Internet. 
 
 These same users are then subjected to an aftermath consisting of hacks on their Tradehill, Facebook, etc accounts, as well as the imposition of frustrating account-validation and password-changing procedures at all of those sites.
 
