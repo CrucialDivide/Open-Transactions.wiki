@@ -87,6 +87,8 @@ But OPEN-TRANSACTIONS uses Triple-Signed-Receipts: **Parties can prove __which t
 
 The issuer is similarly safe, due to OT’s philosophy of “separation of powers.” Since he has outsourced the transaction processing to the transaction server, the issuer cannot be forced to produce any transaction data--he doesn’t have any!
 
+Note: the more often the issuer performs an audit, the more transaction data he has access to. Clearly in a real-time audit he DOES have access to all transaction data. Therefore the length of the auditing period will be shaped partially by legal considerations. In the case of Bitcoin, on the other hand, real-time auditing will usually be preferable.
+
 -------------------------------------
 
 9) — A _typical centralized server_ requires a bailment process to exchange funds onto the server, and back off again.
