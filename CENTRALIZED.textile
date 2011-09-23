@@ -51,7 +51,7 @@ This is true, but it would not escape the upcoming __OT Audit Protocol__!
 
 Why not? Because counterfeit funds cannot be spent without flowing from an illicit account into the other accounts of the general population, where the total amount will show up on an audit and be compared against the amount on the issuer’s last receipt. 
 
-As long as receipts are stored between audits (which could be daily) then **the users, as above, can simply dump the untrusted server** and redeem their receipts at the issuer. (This can all be automated.) Transaction servers, of course, would have a huge incentive not to pull this, since they already can’t get away with it, and since they would instantly lose their daily revenues from transaction fees.
+As long as there is real-time auditing, OR as long as receipts are stored between audits (which could be daily) then **the users, as above, can simply dump the untrusted server** and redeem their receipts at the issuer. (This can all be automated.) Transaction servers, of course, would have a huge incentive not to pull this, since they already can’t get away with it, and since they would instantly lose their daily revenues from transaction fees.
 
 A similar solution is planned for Bitcoin-based accounts on OT, using the same new mechanism described in answer (3). (It also doesn’t hurt that Bitcoins are publicly-auditable, but our plans go beyond that.)
 
