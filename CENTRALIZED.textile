@@ -30,7 +30,7 @@ Therefore the OT server can never sign any balance, or transaction, that you hav
 
 **But an OPEN-TRANSACTIONS server cannot disappear with the reserves!**
 
-Why not? Because it doesn’t have any. 
+Why not? Because it doesn’t have any. (For Bitcoin, this will be done using voting pools on the blockchain, a feature which has not yet been coded. Scroll to the bottom of this page for a description of how it will work.)
 
 OT follows a philosophy of “separation of powers”. Meaning, the issuer and the transaction server are separate entities. If, for example, your currency is backed in gold, then it is the gold issuer you must trust, not the OT transaction server. __Even if an OT transaction server disappears into the night, you still have your account (i.e. the last receipt) and you can still redeem it at your issuer or have it re-issued onto a new transaction server.__
 
@@ -181,8 +181,6 @@ I think I can swing this with the existing Bitcoin codebase (no changes to Bitco
 ----------------------
 
 A NOTE ON ROLLBACKS!
-
-This is dependent on HOW OFTEN you do the audits!
 
 For example, if there is real-time auditing between the server and the issuer (or the server and the voting pool, in the case of Bitcoin) then it becomes impossible for the transaction server to counterfeit, though you must trust the issuer (or server pool) with a copy of all receipts, (as you would normally trust only a single OT server with those sample receipts.) In this example of real-time auditing, rollbacks are never necessary.
 
