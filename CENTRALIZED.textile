@@ -148,7 +148,7 @@ Benefits (to Bitcoin) of using an OT layer:
 6) No worries about running out of space on the block chain.
 
 
-===> YOU MIGHT ASK: But what if I don't want to TRUST the OT server with my Bitcoins? What if it steals them, or disappears, or gets hacked?
+===> **YOU MIGHT ASK: But what if I don't want to TRUST the OT server with my Bitcoins? What if it steals them, or disappears, or gets hacked?**
 
 ===> Based on conversations with Bitcoin developers, I believe I have found the solution to this. I've got the protocol figured out, but I haven't coded everything yet...
 
