@@ -2,6 +2,14 @@ Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Case
 
 NOTES on the Version:
 
+   0.72b--- Basket Exchange is now working in the GUI!
+
+   0.72a--- More bug fixes. Plus: added more options to the ini files.
+
+   0.72 --- This release was all debugging. It's downright embarrassing,
+            all the bugs I still had to fix. A new version of the GUI is
+            coming soon, with matching fixes.
+
    0.71 --- Massive upgrades to the command-line utility for OT, as well
             as the addition of "make install". Lots of debugging.
             Default data folders are now ~/.ot/server_data and ~/.ot/client_data
