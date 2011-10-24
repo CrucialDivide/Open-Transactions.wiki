@@ -30,10 +30,7 @@ Current drawbacks: (1) OT is very new and has not been tested with users in the 
 is v0.44 as I write this. I'm very proud of it, but it is brand spanking new, so you have to take that
 into account.  (2), the keysize is still restricted to 1024. Since the software is still experimental, I
 haven't added any other keysizes yet, but that will be necessary if you are using it for real trades,
-FYI. and (3) the markets are the newest instrument, and so the API basically only lets you add an offer
-to a market. There's like one function in the API for markets. I will have to add a couple more functions
-I think, for the markets to be used for real. But it won't be hard, and I am very supportive of any
-developers using the OT [[API]].
+FYI. I am very supportive of any developers using the OT [[API]].
 
 Here's the issue market offer API call:
 
