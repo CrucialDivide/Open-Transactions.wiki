@@ -190,7 +190,7 @@ where smart contracts will figure big, in the future.)
 ===> Alice's "last signed receipt" shows her inbox contents, and the
 same receipt no longer shows #9 signed out -- she's not responsible for
 number 9 anymore. Thus any marketReceipt appearing AFTER would automatically
-be INVALID. (No NEW balances changes are permitted, related to #9.)
+be INVALID. (No NEW balance changes are permitted, related to #9.)
 
 ===> This means that new marketReceipts can never be dumped onto Alice
 AFTER she has closed a market offer (or payment plan.)
