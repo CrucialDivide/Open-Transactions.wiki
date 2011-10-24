@@ -97,7 +97,7 @@ You see, since your balance is CHANGED whenever a cheque you wrote
 CLEARS, the server is thus forced to keep a copy of that chequeReceipt
 in your inbox, in order to prove the current balance, since that cheque
 has your signature on it.  (The current balance, FYI, is your last
-signed balance, which the server already has on the most receipt
+signed balance, which the server already has on the most recent
 receipt, minus the amount of the cheque, which also features #47 -- a
 valid number -- and YOUR SIGNATURE.)
 
