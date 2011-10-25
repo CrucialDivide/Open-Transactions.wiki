@@ -30,7 +30,7 @@ Therefore the OT server can never sign any balance, or transaction, that you hav
 
 **But an OPEN-TRANSACTIONS server cannot disappear with the reserves!**
 
-Why not? Because it doesn’t have any. (For Bitcoin, this will be done using voting pools on the blockchain, a feature which has not yet been coded. Scroll to the bottom of this page for a description of how it will work.)
+Why not? Because it doesn’t have any. (For Bitcoin, this will be done using "voting pools":https://gist.github.com/39158239e36f6af69d6f on the blockchain, a feature which has not yet been coded. Scroll to the bottom of this page for a description of how it will work.)
 
 OT follows a philosophy of “separation of powers”. Meaning, the issuer and the transaction server are separate entities. If, for example, your currency is backed in gold, then it is the gold issuer you must trust, not the OT transaction server. __Even if an OT transaction server disappears into the night, you still have your account (i.e. the last receipt) and you can still redeem it at your issuer or have it re-issued onto a new transaction server.__
 
@@ -134,7 +134,7 @@ The Bitcoin economy, as well as the DGCs (digital gold currencies) will need mor
 
 ----------------------------------------
 
-VOTING POOLS:
+"VOTING POOLS":https://gist.github.com/39158239e36f6af69d6f:
 (FOR SAFE, DECENTRALIZED BAILMENT OF BITCOINS ONTO OPEN-TRANSACTIONS SERVERS)
 
 This post originally posted here:  http://forum.bitcoin.org/index.php?topic=28565.msg363945#msg363945
@@ -157,7 +157,7 @@ Benefits (to Bitcoin) of using an OT layer:
 
 THE GIST:   LOW-TRUST SERVERS (For Bitcoin on OT. The protocol is different with non-crypto-currencies.)
 
-1) Basically, instead of bailing the BTC into a single server, you bail it into a VOTING POOL of maybe 50 different servers (or however many.) These will operate like a secure escrow in the blockchain. Many of you already have discussed this concept.
+1) Basically, instead of bailing the BTC into a single server, you bail it into a "VOTING POOL":https://gist.github.com/39158239e36f6af69d6f of maybe 50 different servers (or however many.) These will operate like a secure escrow in the blockchain. Many of you already have discussed this concept.
 
 2) In my own protocol, the wallet signs the bail-in request, including the amount, the relevant IDs, etc, then the server countersigns it and sends you the receipt. (All the server is doing here is verifying everything in your request, and then signing it, too.)
 
