@@ -2,7 +2,7 @@ WHAT IS **"Open Transactions"** ?  ("Screenshots":https://github.com/FellowTrave
 
   * Open-Transactions is a solid, [[easy-to-use|Use Cases]], **financial crypto** and **[[digital cash|Sample Cash]]** [[LIBRARY|List of Classes]].
   * Including a **[[client API|API]]**, a working **[[Server|OT-Server]]**, a **[[GUI Test Wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
-  * Featuring: Untraceable digital cash, destruction of account history, Ricardian Contracts, a large variety of financial instruments, Smart Contracts (scriptable clauses), Markets, Basket currencies, unforgeable account balances, and more...
+  * *Featuring*: Untraceable digital cash, destruction of account history, Ricardian Contracts, a large variety of financial instruments, Smart Contracts (scriptable clauses), Markets, Basket currencies, unforgeable account balances, and more...
 
 -------------------------------------
 
