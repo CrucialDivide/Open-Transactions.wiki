@@ -20,7 +20,7 @@ But on OPEN-TRANSACTIONS, blind signatures are employed, providing **untraceable
 
 **But an OPEN-TRANSACTIONS server cannot forge any transaction, nor can it change your balance without your signature.** Even a malicious server cannot do these things!
 
-How is this possible? Because your “account balance” on OT is whatever appears on your last receipt. And the OT server cannot sign any receipt unless you have first signed the initial request, since a full copy of that request must appear inside the receipt. Thus the server cannot falsify any receipt because the server cannot forge your signature on the request.
+How is this possible? Because your “account balance” on OT is whatever appears on your last receipt. And an OT server cannot sign any receipt unless you have first signed the initial request, since a full copy of that request must appear inside the receipt. Thus the server cannot falsify any receipt because the server cannot forge your signature on the request.
 
 Therefore the OT server can never sign any balance, or transaction, that you have not signed first!
 
