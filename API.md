@@ -49,6 +49,9 @@ If you prefer to see the wrapper in your language, [Java](https://github.com/Fel
 
 
 // --------------------------------------------------------------------
+
+
+// --------------------------------------------------------------------
 /**
  INITIALIZE the OTAPI
  
@@ -57,7 +60,7 @@ If you prefer to see the wrapper in your language, [Java](https://github.com/Fel
  
  Something like this:
  
- OT_BOOL bInit = OT_API_Init("/absolute-path-goes-here/Open-Transactions/testwallet/data_folder");
+ OT_BOOL bInit = OT_API_Init("/absolute-path-goes-here/.ot/client_data");
  
  */
 int OT_API_Init(const char * szClientPath); // actually returns BOOL
@@ -89,7 +92,7 @@ int OT_API_LoadWallet(const char * szWalletFilename); // actually returns BOOL
  If you want to switch to a completely different wallet, at a completely
  different path, then call this function.
   
- OT_API_SwitchWallet("/absolute-path-goes-here/Open-Transactions/testwallet/data_folder",
+ OT_API_SwitchWallet("/absolute-path-goes-here/.ot/client_data",
                      "wallet.xml");
  
  */
@@ -540,6 +543,198 @@ const char * OT_API_ConfirmPaymentPlan(const char * SERVER_ID,
                                        const char * SENDER_ACCT_ID,
                                        const char * RECIPIENT_USER_ID,
                                        const char * PAYMENT_PLAN);
+// -----------------------------------------------------------------
+
+
+
+
+
+// SMART CONTRACTS
+
+
+// RETURNS:  the Smart Contract itself. (Or NULL.)
+//
+const char * OT_API_Create_SmartContract(const char * SERVER_ID,
+										 const char * SIGNER_NYM_ID,// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+										 // ----------------------------------------
+										 const char * VALID_FROM,	// Default (0 or NULL) == NOW
+										 const char * VALID_TO);	// Default (0 or NULL) == no expiry / cancel anytime
+										 // ----------------------------------------
+
+// ------------------
+
+//
+// todo: Someday add a parameter here BYLAW_LANGUAGE so that people can use
+// custom languages in their scripts.  For now I have a default language, so 
+// I'll just make that the default. (There's only one language right now anyway.)
+//
+// returns: the updated smart contract (or NULL)
+const char * OT_API_SmartContract_AddBylaw(const char * THE_CONTRACT,	// The contract, about to have the bylaw added to it.
+										   const char * SIGNER_NYM_ID,	// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+										   // ----------------------------------------
+										   const char * BYLAW_NAME);	// The Bylaw's NAME as referenced in the smart contract. (And the scripts...)
+
+// returns: the updated smart contract (or NULL)
+const char * OT_API_SmartContract_AddClause(const char * THE_CONTRACT,	// The contract, about to have the clause added to it.
+											const char * SIGNER_NYM_ID,	// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+											// ----------------------------------------
+											const char * BYLAW_NAME,	// Should already be on the contract. (This way we can find it.)
+											// ----------------------------------------
+											const char * CLAUSE_NAME,	// The Clause's name as referenced in the smart contract. (And the scripts...)
+											const char * SOURCE_CODE);	// The actual source code for the clause.
+
+// returns: the updated smart contract (or NULL)
+const char * OT_API_SmartContract_AddVariable(const char * THE_CONTRACT,	// The contract, about to have the variabnle added to it.
+											  const char * SIGNER_NYM_ID,	// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+											  // ----------------------------------------
+											  const char * BYLAW_NAME,	// Should already be on the contract. (This way we can find it.)
+											  // ----------------------------------------
+											  const char * VAR_NAME,	// The Variable's name as referenced in the smart contract. (And the scripts...)
+											  const char * VAR_ACCESS,	// "constant", "persistent", or "important".
+											  const char * VAR_TYPE,	// "string", "long", or "bool"
+											  const char * VAR_VALUE);	// Contains a string. If type is long, atol() will be used to convert value to a long. If type is bool, the strings "true" or "false" are expected here in order to convert to a bool.
+
+// returns: the updated smart contract (or NULL)
+const char * OT_API_SmartContract_AddCallback(const char * THE_CONTRACT,	// The contract, about to have the callback added to it.
+											  const char * SIGNER_NYM_ID,	// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+											  // ----------------------------------------
+											  const char * BYLAW_NAME,	// Should already be on the contract. (This way we can find it.)
+											  // ----------------------------------------
+											  const char * CALLBACK_NAME,	// The Callback's name as referenced in the smart contract. (And the scripts...)
+											  const char * CLAUSE_NAME);	// The actual clause that will be triggered by the callback. (Must exist.)
+
+// returns: the updated smart contract (or NULL)
+const char * OT_API_SmartContract_AddHook(const char * THE_CONTRACT,	// The contract, about to have the hook added to it.
+										  const char * SIGNER_NYM_ID,	// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+										  // ----------------------------------------
+										  const char * BYLAW_NAME,		// Should already be on the contract. (This way we can find it.)
+										  // ----------------------------------------
+										  const char * HOOK_NAME,		// The Hook's name as referenced in the smart contract. (And the scripts...)
+										  const char * CLAUSE_NAME);	// The actual clause that will be triggered by the hook. (You can call this multiple times, and have multiple clauses trigger on the same hook.)
+
+// --------------------------------------------------------------
+
+// RETURNS: Updated version of THE_CONTRACT. (Or NULL.)
+const char * OT_API_SmartContract_AddParty(const char * THE_CONTRACT,	// The contract, about to have the party added to it.
+										   const char * SIGNER_NYM_ID,	// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+										   // ----------------------------------------
+										   const char * PARTY_NAME,		// The Party's NAME as referenced in the smart contract. (And the scripts...)
+										   // ----------------------------------------
+										   const char * AGENT_NAME);	// An AGENT will be added by default for this party. Need Agent NAME.
+										   // (FYI, that is basically the only option, until I code Entities and Roles. Until then, a party can ONLY be
+										   // a Nym, with himself as the agent representing that same party. Nym ID is supplied on ConfirmParty() below.)
+
+// ----------------------------------------
+
+// Used when creating a theoretical smart contract (that could be used over and over again with different parties.)
+//
+// returns: the updated smart contract (or NULL)
+const char * OT_API_SmartContract_AddAccount(const char * THE_CONTRACT,	// The contract, about to have the account added to it.
+											 const char * SIGNER_NYM_ID,	// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+											 // ----------------------------------------
+											 const char * PARTY_NAME,		// The Party's NAME as referenced in the smart contract. (And the scripts...)
+											 // ----------------------------------------
+											 const char * ACCT_NAME,		// The Account's name as referenced in the smart contract
+											 const char * ASSET_TYPE_ID);	// Asset Type ID for the Account.
+
+// ----------------------------------------
+
+// Used when taking a theoretical smart contract, and setting it up to use specific Nyms and accounts. This function sets the ACCT ID for the acct specified by party name and acct name.
+// Returns the updated smart contract (or NULL.)
+const char * OT_API_SmartContract_ConfirmAccount(const char * THE_CONTRACT,	// The smart contract, about to be changed by this function.
+												 const char * SIGNER_NYM_ID,	// Use any Nym you wish here. (The signing at this point is only to cause a save.)
+												 // ----------------------------------------
+												 const char * PARTY_NAME,	// Should already be on the contract. (This way we can find it.)
+												 // ----------------------------------------
+												 const char * ACCT_NAME,	// Should already be on the contract. (This way we can find it.)
+												 const char * AGENT_NAME,	// The agent name for this asset account.
+												 const char * ACCT_ID);		// AcctID for the asset account. (For acct_name).
+
+
+// Called by each Party. Pass in the smart contract obtained in the above call.
+// Call OT_API_SmartContract_ConfirmAccount() first, as much as you need to.
+// Returns the updated smart contract (or NULL.)
+const char * OT_API_SmartContract_ConfirmParty(const char * THE_CONTRACT,	// The smart contract, about to be changed by this function.
+											   const char * PARTY_NAME,		// Should already be on the contract. This way we can find it.
+											   // ----------------------------------------
+											   const char * NYM_ID);		// Nym ID for the party, the actual owner, 
+																			// ===> AS WELL AS for the default AGENT of that party.
+
+// --------------------------------------------------
+/// ACTIVATE SMART CONTRACT
+/// Take an existing smart contract, which has already been set up, confirmed, etc,
+/// and then activate it on the server so it can start processing.
+///
+/// See OT_API_Create_SmartContract (etc.)
+///
+void OT_API_activateSmartContract(const char * SERVER_ID,
+								  const char * USER_ID,
+								  const char * THE_SMART_CONTRACT);
+// --------------------------------------------------
+
+// If a smart contract is already running on the server, this allows a party
+// to trigger clauses on that smart contract, by name. This is NOT a transaction,
+// but it DOES message the server.
+//
+void OT_API_triggerClause(const char * SERVER_ID,
+						  const char * USER_ID,
+						  const char * TRANSACTION_NUMBER,
+						  const char * CLAUSE_NAME);
+
+
+
+/*
+ OT_API_HarvestClosingNumbers
+ 
+ This function will load up the cron item (which is either a market offer, a payment plan,
+ or a SMART CONTRACT.)
+ 
+ Then it will try to harvest all of the closing transaction numbers for NYM_ID that are
+ available to be harvested from THE_CRON_ITEM. (There might be zero #s available for that
+ Nym, which is still a success and will return true. False means error.)
+ 
+ YOU MIGHT ASK:
+ 
+ WHY WOULD I WANT to harvest ONLY the closing numbers for the Nym, and not the OPENING
+ numbers as well? The answer is because for this Nym, the opening number might already
+ be burned. For example, if Nym just tried to activate a smart contract, and the activation
+ FAILED, then maybe the opening number is already gone, even though his closing numbers, on the
+ other hand, are still valid for retrieval. (I have to double check this.)
+ 
+ HOWEVER, what if the MESSAGE failed, before it even TRIED the transaction? In which case,
+ the opening number is still good also, and should be retrieved.  
+ 
+ Remember, I have to keep signing for my transaction numbers until they are finally closed out.
+ They will appear on EVERY balance agreement and transaction statement from here until the end
+ of time, whenever I finally close out those numbers. If some of them are still good on a failed
+ transaction, then I want to retrieve them so I can use them, and eventually close them out.
+ 
+ ==> Whereas, what if I am the PARTY to a smart contract, but I am not the actual ACTIVATOR / ORIGINATOR
+ (who activated the smart contract on the server).  Therefore I never sent any transaction to the
+ server, and I never burned my opening number. It's probably still a good #. If my wallet is not a piece
+ of shit, then I should have a stored copy of any contract that I signed. If it turns out in the future
+ that that contract wasn't activated, then I can retrieve not only my closing numbers, but my OPENING
+ number as well! IN THAT CASE, I would call OT_API_HarvestAllNumbers() instead of OT_API_HarvestClosingNumbers().
+*/
+//Returns OT_BOOL
+int OT_API_HarvestClosingNumbers(const char * SERVER_ID,
+								 const char * NYM_ID,
+								 const char * THE_CRON_ITEM);
+
+
+
+//Returns OT_BOOL
+int OT_API_HarvestAllNumbers(const char * SERVER_ID,
+							 const char * NYM_ID,
+							 const char * THE_CRON_ITEM);
+
+
+
+
+
+
+
+
 
 
 // -----------------------------------------------------------------
@@ -1659,7 +1854,7 @@ void OT_API_depositCheque(const char * SERVER_ID,
 // --------------------------------------------------
 /// DEPOSIT (ACTIVATE) PAYMENT PLAN
 ///
-/// See OT_API_WritePaymentPlan as well.
+/// See OT_API_ProposePaymentPlan / OT_API_ConfirmPaymentPlan as well.
 ///
 void OT_API_depositPaymentPlan(const char * SERVER_ID,
 							   const char * USER_ID,
@@ -1903,25 +2098,6 @@ int OT_API_ConnectServer(const char * SERVER_ID, const char * USER_ID,
 						 const char * szKEY_PASSWORD);
 int OT_API_ProcessSockets(void);	// Not necessary in ZMQ mode.
 // --------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// =======>
-
-// I am actively supporting developers on the API and will be responsive...
-// So feel free to ask for what you need on the API, and I'll add it for you.
-//
 
 
 
