@@ -1,4 +1,4 @@
-Lucre does not use a "Cut and Choose" protocol like I was expecting from my classical understanding of Chaum's work.
+[Lucre](http://anoncvs.aldigital.co.uk/lucre/) does not use a "Cut and Choose" protocol like I was expecting from my classical understanding of Chaum's work.
 
 My original understanding was that the client sent N prototokens to the server, all with a different serial number, but the same face value. These tokens were blinded, so the server was forced to ask the client for the unblinding factors, one-by-one. The server thus opened and verified all of the tokens--except for one, which was signed and returned.  Upon return, the client unblinds the last token.  Now it is ready for spending, but the server has no idea what the serial number is.
 
