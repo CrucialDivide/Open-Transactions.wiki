@@ -49,6 +49,12 @@ If you prefer to see the wrapper in your language, [Java](https://github.com/Fel
 
 
 // --------------------------------------------------------------------
+/** Output to the screen (stderr.)
+    (This is so stdout can be left clean for the ACTUAL output.)
+    Log level is 0 (least verbose) to 5 (most verbose.)
+ */
+void OT_API_Output(int nLogLevel, const char * szOutput);
+
 
 
 // --------------------------------------------------------------------
@@ -455,6 +461,33 @@ const char * OT_API_WriteCheque(const char * SERVER_ID,
 								const char * CHEQUE_MEMO, 
 								const char * RECIPIENT_USER_ID);
 
+// ----------------------------------------------------------------------
+/**
+ DISCARD A CHEQUE  -- returns OT_TRUE or OT_FALSE
+ 
+ When you write a cheque, your wallet software must use one of your transaction
+ numbers on the cheque. Even when you give the cheque to someone, a good wallet
+ should still store a copy of the cheque, until it is cashed.
+ This way, if you decide to "tear it up" (perhaps the recipient left the country!)
+ then you will still have a copy of the cheque, and you can get your transaction
+ number back before discarding it.
+ 
+ Why does it matter to get the transaction number back?  Because once you sign
+ that number out, you will have to CONTINUE signing it out on EVERY RECEIPT until
+ that transaction is finally closed out. You are still responsible for that 
+ transaction number, until then.
+ 
+ So most likely, if the cheque is going nowhere, then you will want to RETRIEVE
+ the transaction number back from the cheque so you can use it on another transaction
+ instead.  *THIS* IS THE FUNCTION YOU SHOULD USE TO DO THAT!!!!
+
+ //Returns OT_BOOL
+ */
+int OT_API_DiscardCheque(const char * SERVER_ID,
+						 const char * USER_ID,
+						 const char * ACCT_ID,
+						 const char * THE_CHEQUE);
+
 
 
 
@@ -639,6 +672,15 @@ const char * OT_API_SmartContract_AddAccount(const char * THE_CONTRACT,	// The c
 
 // ----------------------------------------
 
+// This function returns the count of how many trans#s a Nym needs in order to confirm as 
+// a specific agent for a contract. (An opening number is needed for every party of which
+// agent is the authorizing agent, plus a closing number for every acct of which agent is the
+// authorized agent.)
+//
+int OT_API_SmartContract_CountNumsNeeded(const char * THE_CONTRACT,	// The smart contract, about to be queried by this function.
+										 const char * AGENT_NAME);
+
+// ----------------------------------------
 // Used when taking a theoretical smart contract, and setting it up to use specific Nyms and accounts. This function sets the ACCT ID for the acct specified by party name and acct name.
 // Returns the updated smart contract (or NULL.)
 const char * OT_API_SmartContract_ConfirmAccount(const char * THE_CONTRACT,	// The smart contract, about to be changed by this function.
@@ -1368,6 +1410,53 @@ void OT_API_deleteAssetAccount(const char * SERVER_ID,
 
 // --------------------------------------------------------------------
 /**
+ USAGE CREDITS  --- (Based on a UserID, retrieve or adjust the Usage Credits for that Nym.)
+ 
+ ServerID -- Must be included with every message.
+ USER_ID  -- You must include your own userID so the server can reply.
+ USER_CHECK_ID -- This is a SECOND user's ID. (Whose usage credits we are checking)
+ ADJUSTMENT -- This can be NULL (resolves as "0"). Otherwise, positive or negative, and passed
+               as a string. This gives the option to adjust the usage credits balance, up or down.
+ 
+ In this message, you are requesting the server to send you the current balance of
+ the usage credits for the second user_id. You may also adjust this balance up or
+ down (+ or - any long int value in string format). If you do, the server reply will
+ contain the updated usage credits, AFTER the adjustment.
+
+ You might ask: Doesn't this mean that ANY user can get/set the usage credits for any other??
+ // ---------------
+ ANSWER: Most OT server operators will set cmd_usage_credits=false in the ~/.ot/server.cfg
+ file. (BECAUSE ONLY AN ADMINISTRATOR SHOULD BE ABLE TO ADJUST ANYONE'S USAGE CREDITS.)
+ In this case, users will still be able to use this message to VIEW their own personal
+ usage credits, but they will be unable to see others' balances, and they will be unable
+ to do any adjustments to any balances, including their own.
+ 
+ If you wish to give full rights to this function to a specific admin Nym, use the
+ override_nym_id found in ~/.ot/server.cfg
+ // ---------------------------
+ After you call OT_API_usageCredits(), you will receive a server reply. Pass that into
+ the next function: OT_API_Message_GetUsageCredits()
+ */
+void OT_API_usageCredits(const char * SERVER_ID,
+						 const char * USER_ID,
+						 const char * USER_ID_CHECK,
+						 const char * ADJUSTMENT);
+
+
+
+// IF THE_MESSAGE is of command type @usageCredits, and IF it was a SUCCESS,
+// then this function returns the usage credits BALANCE (it's a long int, but
+// passed as a string). If you adjusted the balance using the usageCredits
+// command (THE_MESSAGE being the server's reply to that) then you will see
+// the balance AFTER the adjustment. (The current "Usage Credits" balance.)
+// 
+const char * OT_API_Message_GetUsageCredits(const char * THE_MESSAGE);
+
+
+
+
+// --------------------------------------------------------------------
+/**
  CHECK USER  --- (Grab his public key based on his User ID.)
  
  ServerID -- Must be included with every message.
@@ -1382,7 +1471,7 @@ void OT_API_deleteAssetAccount(const char * SERVER_ID,
  verify that the key is the right one, by hashing it and comparing
  the result to the other user's ID. Since the User ID is a hash of
  the key, they should always match.
-
+ 
  */
 void OT_API_checkUser(const char * SERVER_ID,
 					  const char * USER_ID,
@@ -2008,7 +2097,6 @@ int OT_API_Message_GetDepth(const char * THE_MESSAGE);
 
 
 
-
 // -----------------------------------------------------------
 /// GET MESSAGE TRANSACTION SUCCESS (True or False)
 /// 
@@ -2098,7 +2186,6 @@ int OT_API_ConnectServer(const char * SERVER_ID, const char * USER_ID,
 						 const char * szKEY_PASSWORD);
 int OT_API_ProcessSockets(void);	// Not necessary in ZMQ mode.
 // --------------------------------------------------------------------
-
 
 
 
