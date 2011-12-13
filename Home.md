@@ -12,6 +12,8 @@ WHAT IS **"Open Transactions"** ?  ("Screenshots":https://github.com/FellowTrave
 
 Bitcoin donation address:  @1NtTPVVjDsUfDWybS4BwvHpG2pdS9RnYyQ@
 
+IRC: #opentransactions at irc.freenode.net
+
 -------------------------------------
 
 **WHAT DOES IT DO?**
@@ -47,6 +49,7 @@ Bitcoin donation address:  @1NtTPVVjDsUfDWybS4BwvHpG2pdS9RnYyQ@
   * Open-Transactions also implements higher-level, **contract-based transactions** such as **payment plans** and **markets with trades**.
   * The [[markets|Markets]] on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market.
   * OT also supports **basket currencies**, as well as payment plans (recurring payments.)
+  * OT also supports **smart contracts** (scriptable clauses) as well as full client-side scripting.
 
 -------------------------------------
 
