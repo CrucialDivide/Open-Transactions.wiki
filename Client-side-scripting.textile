@@ -4,4 +4,6 @@ Create a text file, and @chmod u+x filename@ in order to run it as an executable
 
 Put this at the top of the file: @#!/usr/local/bin/ot --script@
 
-Here are all the OT Client API functions you can call from inside the scripts: [[OT Client API|API]]
+Here are all the OT Client API functions you can call from inside the scripts: [[OT client API functions|API]]
+
+Here are [[easy step-by-step instructions|Use Cases]] for using the OT API.
