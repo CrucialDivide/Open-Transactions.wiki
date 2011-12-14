@@ -14,10 +14,8 @@ In the Open-Transactions universe, a "smart contract" has these properties:
 * Once voting groups are eventually added to OT, they will be able to act as parties to agreements, and they will be able to take a vote in order to change their own bylaws! (Each smart contract contains a list of bylaws, and each bylaw contains a list of scripted clauses and variables.)
 * Let's say a party needs to DIRECTLY trigger one of the clauses on the contract. For example, perhaps an escrow user wishes to activate a clause in order to DISPUTE THE OUTCOME, or perhaps an arbitrator wishes to activate a clause in order to RENDER A JUDGMENT. OT's smart contracts can do precisely these sorts of things, limited only by your imagination (and my pre-alpha code.) These sorts of actions are, of course, subject to the logic in the contract. (Perhaps the contract disallows Alice from executing certain clauses. YOU decide.)
 * You can also define CALLBACK SCRIPTS: These scripts fire automatically whenever OT needs an ANSWER to some important question. Such as:
-- "Is Alice allowed to cancel this agreement?" (Your script returns true
-or false.)
-- "Is Bob allowed to trigger the DISPUTE clause?" (Your script returns
-true or false.)
+- "Is Alice allowed to cancel this agreement?" (Your script returns true or false.)
+- "Is Bob allowed to trigger the DISPUTE clause?" (Your script returns true or false.)
 As long as you provide the script, YOUR logic can be there 24 hours a day, making decisions for your best interests, while you're off sipping cocktails and getting arrested at Occupy Protests.
 
 ----------------------------------------------
