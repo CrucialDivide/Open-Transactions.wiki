@@ -33,9 +33,9 @@ IRC: #opentransactions at irc.freenode.net
 
 **FINANCIAL INSTRUMENTS**
 
-  * Users can also transfer digital assets _securely and provably_, with [[receipts|Triple-Signed Receipts]] signed by all parties.
+  * Users can transfer digital assets _securely and provably_, with [[receipts|Triple-Signed Receipts]] signed by all parties.
   * **Even an OT server cannot change balances, or forge transactions--since it cannot forge your signature on your receipt.**
-  * Open-Transactions supports a range of **[[financial instruments|Instruments]]** such as transfers, **[[cheques|Sample Cheque]]** and vouchers (aka "cashier's cheques" or "banker's cheques"), in addition to receipts and cash.
+  * Open-Transactions supports a range of **[[financial instruments|Instruments]]** such as account transfer, **[[cheques|Sample Cheque]]** and vouchers (aka "cashier's cheques" or "banker's cheques"), in addition to cash.
   * These instruments are all analogous to the same financial instruments that we all use at normal banks today. Everyone already has an intuitive understanding of these financial instruments, because we use them regularly in our normal daily lives.
 
 -------------------------------------
@@ -44,12 +44,13 @@ IRC: #opentransactions at irc.freenode.net
 
 -------------------------------------
 
-**MARKETS, BASKET CURRENCIES, and RECURRING PAYMENTS**
+**MARKETS, BASKET CURRENCIES, and SMART CONTRACTS**
 
   * Open-Transactions also implements higher-level, **contract-based transactions** such as **payment plans** and **markets with trades**.
   * The [[markets|Markets]] on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market.
-  * OT also supports **basket currencies**, as well as payment plans (recurring payments.)
-  * OT also supports **smart contracts** (scriptable clauses) as well as full client-side scripting.
+  * **Basket currencies** are also supported, as well as payment plans (recurring payments.)
+  * NEW: [[Smart Contracts]]: Multi-party agreements with scriptable clauses... including hooks, callbacks, internal state, etc.
+  * NEW: [[Client-side scripting]]:  @#! /usr/local/bin/ot --script@
 
 -------------------------------------
 
@@ -107,6 +108,10 @@ The server itself is a [[transaction processor|Transactions]] in the cypherpunk 
   * Open Transactions also features **markets**. Any two asset types can be traded against each other. The [[markets]] are full-featured and include **limit orders, stop orders, fill-or-kill, day orders** (date ranges), and **stop limits**.
 
   * Open Transactions also supports **basket currencies**. Users can define their own, and the server handles the process of exchanging in and out of basket accounts. Baskets are treated by the software like any other asset type, (you can open accounts, transfer funds, withdraw cash, write cheques, and even **trade basket currencies on markets**.)
+
+  * NEW: [[Smart Contracts]]: Multi-party agreements with scriptable clauses... including hooks, callbacks, internal state, etc. This concept was originated by Nick Szabo: "smart contracts":http://www.erights.org/smart-contracts/index.html
+
+  * NEW: [[Client-side scripting]]:  The entire OT API is now available for use in OTscripts on the client side. Just remember to put this at the top of the file:  @#! /usr/local/bin/ot --script@ 
 
   * Open Transactions also supports **payment plans**. Users can sign contracts with each other, and the server will carry out the terms and implement the payment plan. (A future goal is to issue new asset types based on revenue from payment plans--so they can also be traded on markets.) 
 
