@@ -149,8 +149,14 @@ The [[Triple Signed Receipts]] on Open Transactions ensure that this sort of pro
 
 *Write a Cheque*
 Alice writes a cheque (offline):  Call @OT_API_WriteCheque()@
-Alice gives cheque to Bob (offline), _or_ online via @OT_API_sendUserMessage()@ function.
+Alice then gives cheque to Bob (offline), _or_ online if she prefers via @OT_API_sendUserMessage()@ function.
 If Alice has Bob's UserID but not his public key, her wallet first uses @OT_API_checkUser()@ to retrieve his public key from the server, and then encrypts the cheque before sending it.
+
+NOTE: a quality wallet software will keep track of ALL instruments! Even when Alice gives a cheque to Bob, her wallet should still store a copy of that cheque. Until when? Until at least after he has cashed it... when he does that, a chequeReceipt will appear in her inbox. Only when she accepts that receipt, signing a new balance agreement, is she finally free of the transaction number that was on that cheque. (It was still signed-out to her, all the way up until that time.) 
+
+WHAT IF Bob had never cashed it? WHAT IF he lost it? Is Alice supposed to just keep signing for that number forever? (The chequeReceipt will never appear in her inbox. She is doomed to continue signing for this number on into the future, ad infinitum, with no hope of ever closing it out!) 
+
+Fear not, there is a solution: @OT_API_DiscardCheque()@. (Lucky you saved a copy of that cheque in your wallet, eh?) This function will retrieve Alice's transaction # back from the cheque, so that her wallet is free to use it on her next valid transaction, and then close it out normally.
 
 *Deposit a cheque*
 (A voucher is also a cheque, so you may deposit a voucher here the same as any other cheque.)
