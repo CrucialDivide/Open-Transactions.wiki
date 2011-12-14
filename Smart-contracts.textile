@@ -6,29 +6,28 @@ In the Open-Transactions universe, a "smart contract" has these properties:
 * Smart contracts are most distinguished by the fact that they can have _scriptable clauses_. (Normally on OT, a typical contract only contains data tags, and human-readable clauses. Only the smart contracts "can come to life" with their own custom-scripted clauses.)
 * Smart contracts can have *multiple parties*, each with their own agents and asset accounts.
 * Only a select few functions are made available from within the script code of a smart contract, and all funds transfers go through this tightly-controlled interface, with notices and receipts sent to all relevant parties.
-* The script code is unable to manipulate any assets excepting those explicitly declared beforehand on the smart contract, _and_ verified as valid property of a legitimate party to the contract. (And such manipulation, FYI, occurs not by Account ID, but by _name as declared in the contract_, such as "alice_petty_cash" or "bobs_acct".)
-* Not only can the smart contract move_funds() between these declared accounts, as its script logic dictates, but it can also *stash_funds() directly inside the contract itself!* For example, during an escrow, funds might be stashed inside the contract for 14 or 30 days, and then transferred to one party or another.
-* Scripted clauses can also be configured to trigger on certain EVENTS. For example, do you need a script to fire right when the smart contract first activates? No problem! Just attach it to the @OnActivate()@ hook. Do you have a script that needs to fire every single day for a month? No problem, just put your logic on the @OnProcess()@ hook! (And set a 1-day sleep between processing.)
-* You can also define variables in your smart contract, which persist through its entire lifetime. As the smart contract--including its internal state--continues to process over time, receipts will drop into the relevant parties' inboxes, exactly the same as already happens with market trades and payment plans. A copy of the original signed smart contract is attached with every receipt, along with an updated, server-signed copy showing the current state. (The server will keep these receipts in the relevant user's inbox, as proof of the transactions, until that user signs off on the latest balance, which enables the server to then discard any old receipts.)
+* The script code is unable to manipulate any assets excepting those explicitly declared beforehand on the smart contract, _and_ verified as valid property of a legitimate party to the contract. (And when funds are moved, it's to a contract-specific name, not an account ID. For example, you wouldn't transfer funds from account pckjsdf9872345kj34kjhsf, but rather, by _that account's name as declared in the contract_, such as "alice_petty_cash" or "bobs_acct".)
+* Not only can the smart contract move_funds() between these declared accounts, as its script logic dictates, but it can also *stash_funds() directly inside the contract itself!* For example, during an escrow, funds might be stashed _inside_ the smart contract for 14 or 30 days, and then transferred to one party or another.
+* Scripted clauses can also be configured to trigger on certain _events_. For example, do you need a script to fire right when the smart contract first activates? No problem! Just attach it to the @OnActivate()@ hook. Do you have a script that needs to fire every single day for a month? No problem, just put your logic on the @OnProcess()@ hook! (And set a 1-day sleep between processing.)
+* You can also define variables in your smart contract, which persist through its entire lifetime. As the smart contract--including its internal state--continues to process over time, receipts will drop into the relevant parties' inboxes, exactly the same as already happens with market trades and payment plans. A copy of the original signed smart contract is attached with every receipt, along with an updated, server-signed copy showing the current state. (The server will keep these receipts in the relevant user's inbox, as proof of the transactions and current state, until that user signs off on the latest balance, enabling the server to then discard any old receipts.)
 * Smart contract variables can be defined as "Constant" (value cannot change), "Persistent" (value can change, and will persist between script runs), and "Important" (value is persistent, AND any changes in the value will result in server notices being sent to the parties.)
-* Once voting groups are eventually added to OT, they will be able to act as parties to agreements, and they will be able to take a vote in order to change their own bylaws! (Each smart contract contains a list of bylaws, and each bylaw contains a list of scripted clauses and variables.)
 * Let's say a party needs to DIRECTLY trigger one of the clauses on the contract. For example, perhaps an escrow user wishes to activate a clause in order to DISPUTE THE OUTCOME, or perhaps an arbitrator wishes to activate a clause in order to RENDER A JUDGMENT. OT's smart contracts can do precisely these sorts of things, limited only by your imagination (and my pre-alpha code.) These sorts of actions are, of course, subject to the logic in the contract. (Perhaps the contract disallows Alice from executing certain clauses. YOU decide.)
-* You can also define CALLBACK SCRIPTS: These scripts fire automatically whenever OT needs an ANSWER to some important question. Such as:
+* Once voting groups are someday eventually added to OT, they will also be able to act as parties to agreements, and they will be able to take a vote in order to change their own bylaws! (Each smart contract contains a list of bylaws, and each bylaw contains a list of scripted clauses and variables.)
+* You can also define CALLBACK SCRIPTS: These scripts fire automatically whenever OT needs an _answer_ to some _important question_. Such as:
+
 - "Is Alice allowed to cancel this agreement?" (Your script returns true or false.)
+
 - "Is Bob allowed to trigger the DISPUTE clause?" (Your script returns true or false.)
+
 As long as you provide the script, YOUR logic can be there 24 hours a day, making decisions for your best interests, while you're off sipping cocktails and getting arrested at Occupy Protests.
 
 ----------------------------------------------
 
 A SIMPLE EXAMPLE --- "Two-way trade"
 
-Here's a sample "OnActivate()" clause from my very first (test)
-smartcontract, which implements a two-way-trade (where Bob doesn't get
-his clams unless Alice also gets her gold at the same time).
+Here's a sample "OnActivate()" clause from my very first (test) smartcontract, which implements a two-way-trade (where Bob doesn't get his clams unless Alice also gets her gold at the same time).
 
-Notice the entire functionality, while bare-bones, is implemented in
-this single OnActivate() clause, with deactivate_contract() being called
-at the bottom.
+Notice the entire functionality, while bare-bones, is implemented in this single OnActivate() clause, with deactivate_contract() being called at the bottom.
 
 ```
 var alice_pays     = "140"
@@ -301,6 +300,6 @@ However, the design of OT is very modular, such that it is very easy to replace 
 
 In fact, each Bylaw stores the name of its script language, so you could technically have 3 or 4 completely different script interpreters running against the same smart contract!  (I do NOT recommend this.)
 
-FYI, the reason I didn't go with Lua, for those who are asking, is because I heard it has security problems. Google it.
+FYI, *the reason I didn't go with Lua*, for those who are asking, is because I heard it has security problems. Google it.
 
-Bottom line: the point of OT is to be able to easily swap in/out different storage, different network transport, and yes, a different script interpreter. This way OT can best adjust to everyone's needs, and focus more purely on its financial crypto aspects, abstracting all else away for others to worry about.
+Bottom line: the point of OT is to be able to easily swap in/out different storage, different network transport, and yes, a different script interpreter. This way OT can best adjust to everyone's needs, and focus more purely on its financial crypto aspects, abstracting all else away for others to worry about. The best choice for a reference implementation such as OT is something easy and cross-platform.
