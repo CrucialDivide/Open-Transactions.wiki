@@ -50,7 +50,7 @@ IRC: #opentransactions at irc.freenode.net
   * The [[markets|Markets]] on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market.
   * **Basket currencies** are also supported, as well as payment plans (recurring payments.)
   * NEW: [[Smart Contracts]]: Multi-party agreements with scriptable clauses... including hooks, callbacks, internal state, etc.
-  * NEW: [[Client-side scripting]]:  @#! /usr/local/bin/ot --script@
+  * NEW: [[Client-side scripting]]:  @#!/usr/local/bin/ot --script@
 
 -------------------------------------
 
