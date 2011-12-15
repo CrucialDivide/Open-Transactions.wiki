@@ -1,6 +1,9 @@
 The concept of "smart contracts" originated with Nick Szabo: [[Nick Szabo's smart contracts|http://www.erights.org/smart-contracts/index.html]] Also: [[Money example in E language|http://www.erights.org/elib/capability/ode/ode-capabilities.html#simple-money]]
 
-That being said, OT has its own, entirely different implementation... In the Open-Transactions universe, a "smart contract" has these properties:
+--------------------------------------------------
+
+That being said, OT has its own, entirely different implementation... 
+In the Open-Transactions universe, a "smart contract" has these properties:
 
 * A smart contract can be activated, after which point it takes on a "life of its own", in the sense that it will process regularly over time according to its own internal terms and logic, until it expires or is deactivated. In this sense, it is like any other recurring OT transaction such as market trades and payment plans.
 * Smart contracts are most distinguished by the fact that they can have _scriptable clauses_. (Normally on OT, a typical contract only contains data tags, and human-readable clauses. Only the smart contracts "can come to life" with their own custom-scripted clauses.)
