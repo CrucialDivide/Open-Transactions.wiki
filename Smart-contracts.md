@@ -300,12 +300,12 @@ tjBD0GLb9TINu9ehVKGyyqcNKcxb5QlQQbKpkFiEELAB2mhtJsTQlsPZaa6e+KWg
 
 ```
 
-Many have asked about my choice of script interpreter. FYI, I'm currently using [[ChaiScript|http://www.chaiscript.com/]], which was chosen for being cross-platform, easy-to-use, and integrates well with C++.
+Many have asked about my choice of script interpreter. FYI, I'm currently using [[ChaiScript|http://www.chaiscript.com/]], which was chosen for being cross-platform, clean, easy-to-use, and integrates well with C++.
 
-However, the design of OT is very modular, such that it is very easy to replace the script language. OT is coded to the abstract interface OTScript, and the actual Chai integration is done in a subclass called OTScriptChai. All you have to do, to replace the script language, is just make your own subclass of OTScript. To do that, just copy the OTScriptChai class, and make your own version such as OTScriptLua or OTAngelScript or OTScriptE, or whatever floats your boat.
+However, the design of OT is very modular, such that it is very easy to replace the script language. OT is coded to the abstract interface OTScript, and the actual Chai integration is done in a subclass called OTScriptChai. All you have to do, to replace the script language, is just make your own subclass of OTScript. To do that, copy the OTScriptChai class, and make your own version such as OTScriptLua or OTAngelScript or OTScriptE, or whatever floats your boat.
 
 In fact, each Bylaw stores the name of its script language, so you could technically have 3 or 4 completely different script interpreters running against the same smart contract!  (I do NOT recommend this.)
 
 FYI, *the reason I didn't go with Lua*, for those who are asking, is because I heard it has security problems. Google it.
 
-Bottom line: the point of OT is to be able to easily swap in/out different storage, different network transport, and yes, a different script interpreter. This way OT can best adjust to everyone's needs, and focus more purely on its financial crypto aspects, abstracting all else away for others to worry about. The best choice for a reference implementation such as OT is something easy and cross-platform (like chaiscript.)
+Bottom line: the point of OT is to be able to easily swap in/out different storage, different network transport, and yes, a different script interpreter. This way OT can best adjust to everyone's needs, and focus more purely on its financial crypto aspects, abstracting all else away for others to worry about. The best choice for a reference implementation such as OT is something simple, clean and cross-platform (like chaiscript.)
