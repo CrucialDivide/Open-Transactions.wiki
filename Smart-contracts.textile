@@ -310,3 +310,10 @@ In fact, each Bylaw stores the name of its script language, so you could technic
 FYI, *the reason I didn't go with Lua*, for those who are asking, is because I heard it has security problems. Google it.
 
 Bottom line: the point of OT is to be able to easily swap in/out different storage, different network transport, and yes, a different script interpreter. This way OT can best adjust to everyone's needs, and focus more purely on its financial crypto aspects, abstracting all else away for others to worry about. The best choice for a reference implementation such as OT is something simple, clean and cross-platform (like chaiscript.)
+
+For those curious about the E capabilities language (Nick Szabo), some points:
+* I think they have an entire engine built up to make the E language even possible, which may not be fully "OT compatible".
+* I also didn't see a C++ library for E...
+* However there _is,_ interestingly, an E library in *Common Lisp!* Therefore I think anyone reading this should contact Bill St. Clair and encourage him to build E into his brilliant Truledger, which is also implemented in LISP.
+* Open-Transactions is extremely modular and if you want to make your own subclass of OTScript that actually uses E somehow, then I encourage you to fork the code and give it a shot!
+* One thing I will acknowledge: Szabo's work is really impressive stuff! I really recommend the articles I linked to at the top of this page.
