@@ -39,6 +39,7 @@ var bStBob  = stash_funds(bob_second_acct,  "second_stash", bob_pays)
 
 if (!bStAli || !bStBob)
 {
+// somehow, one of the stashes failed (should be impossible...)
    if (bStAli)
    {
      var b01 = unstash_funds(alice_first_acct,"first_stash",alice_pays)
@@ -48,6 +49,7 @@ if (!bStAli || !bStBob)
      var b02 = unstash_funds(bob_second_acct,"second_stash",bob_pays)
    }
 }
+// Success! Now let's unstash to the receiving parties...
 else
 {
    var b11 = unstash_funds(bob_first_acct, "first_stash", alice_pays)
