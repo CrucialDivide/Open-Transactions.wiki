@@ -40,8 +40,9 @@ var bStBob  = stash_funds(bob_second_acct,  "second_stash", bob_pays)
 
 if (!bStAli || !bStBob)
 {
-// somehow, one of the stashes failed (technically impossible,
+// Somehow, one of the stashes failed (technically impossible,
 // unless one or both of them didn't have the necessary funds...)
+// Therefore, we give the parties their money back.
    if (bStAli)
    {
      var b01 = unstash_funds(alice_first_acct,"first_stash",alice_pays)
