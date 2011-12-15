@@ -2,7 +2,7 @@ The concept of "smart contracts" originated with Nick Szabo: [[Nick Szabo's smar
 
 In the Open-Transactions universe, a "smart contract" has these properties:
 
-* A smart contract can be activated, after which point it takes on a "life of its own", in the sense that it will process regularly over time, or according to its own internal logic, until it expires or is deactivated. In this sense, it is like any other recurring OT transaction such as market trades and payment plans.
+* A smart contract can be activated, after which point it takes on a "life of its own", in the sense that it will process regularly over time according to its own internal logic, until it expires or is deactivated. In this sense, it is like any other recurring OT transaction such as market trades and payment plans.
 * Smart contracts are most distinguished by the fact that they can have _scriptable clauses_. (Normally on OT, a typical contract only contains data tags, and human-readable clauses. Only the smart contracts "can come to life" with their own custom-scripted clauses.)
 * Smart contracts can have *multiple parties*, each with their own agents and asset accounts.
 * Only a select few functions are made available from within the script code of a smart contract, and all funds transfers go through this tightly-controlled interface, with notices and receipts sent to all relevant parties.
@@ -297,10 +297,10 @@ tjBD0GLb9TINu9ehVKGyyqcNKcxb5QlQQbKpkFiEELAB2mhtJsTQlsPZaa6e+KWg
 
 Many have asked about my choice of script interpreter. FYI, I'm currently using [[ChaiScript|http://www.chaiscript.com/]], which was chosen for being cross-platform, easy-to-use, and integrates well with C++.
 
-However, the design of OT is very modular, such that it is very easy to replace the script language. OT is coded to the abstract interface OTScript, and the actual Chai integration is done in a subclass called OTScriptChai. All you have to do, to replace the script language, is just copy the OTScriptChai class, and make your own version such as OTScriptLua or OTAngelScript or OTScriptE, or whatever floats your boat.
+However, the design of OT is very modular, such that it is very easy to replace the script language. OT is coded to the abstract interface OTScript, and the actual Chai integration is done in a subclass called OTScriptChai. All you have to do, to replace the script language, is just make your own subclass of OTScript. To do that, just copy the OTScriptChai class, and make your own version such as OTScriptLua or OTAngelScript or OTScriptE, or whatever floats your boat.
 
 In fact, each Bylaw stores the name of its script language, so you could technically have 3 or 4 completely different script interpreters running against the same smart contract!  (I do NOT recommend this.)
 
 FYI, *the reason I didn't go with Lua*, for those who are asking, is because I heard it has security problems. Google it.
 
-Bottom line: the point of OT is to be able to easily swap in/out different storage, different network transport, and yes, a different script interpreter. This way OT can best adjust to everyone's needs, and focus more purely on its financial crypto aspects, abstracting all else away for others to worry about. The best choice for a reference implementation such as OT is something easy and cross-platform.
+Bottom line: the point of OT is to be able to easily swap in/out different storage, different network transport, and yes, a different script interpreter. This way OT can best adjust to everyone's needs, and focus more purely on its financial crypto aspects, abstracting all else away for others to worry about. The best choice for a reference implementation such as OT is something easy and cross-platform (like chaiscript.)
