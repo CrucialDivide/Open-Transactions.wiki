@@ -111,7 +111,7 @@ The server itself is a [[transaction processor|Transactions]] in the cypherpunk 
 
   * NEW: [[Smart Contracts]]: Multi-party agreements with scriptable clauses... including hooks, callbacks, internal state, etc. This concept was originated by Nick Szabo: "smart contracts":http://www.erights.org/smart-contracts/index.html
 
-  * NEW: [[Client-side scripting]]:  The entire OT API is now available for use in OTscripts on the client side. Just remember to put this at the top of the file:  @#! /usr/local/bin/ot --script@ 
+  * NEW: [[Client-side scripting]]:  The entire OT API is now available for use in OTscripts on the client side. Just remember to put this at the top of the file:  @#!/usr/local/bin/ot --script@ 
 
   * Open Transactions also supports **payment plans**. Users can sign contracts with each other, and the server will carry out the terms and implement the payment plan. (A future goal is to issue new asset types based on revenue from payment plans--so they can also be traded on markets.) 
 
