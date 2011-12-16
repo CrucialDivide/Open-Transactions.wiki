@@ -1,21 +1,15 @@
-The OT Server is located in the @Open-Transactions/transaction@ folder.
+After you @make install@, the OT Server will be named @ot_server@ and most likely will be located in @/usr/local/bin@
 
-The executable is called @transaction.exe@
-
-When you run it this way, it gives some instructions: @./transaction.exe@
-
-You will probably end up running it this way:
-@./transaction.exe /users/whatever/Open-Transactions/transaction/data_folder@
-
-From here, *watch the output* while you are running your client, so you can see what is happening on the server side.
+You can probably run it simply by typing: @ot_server@
 
 ------------------------------------
 
-The default data store for the server is:
-@Open-Transactions/transaction/data_folder@
+Before installation, the OT Server binary is named: @Open-Transactions/transaction/transaction.exe@
 
-And the main datafile is:
-@Open-Transactions/transaction/data_folder/notaryServer.xml@
+@make install@ creates the @~/.ot@ folder, including the server's folder: @~/.ot/server_data@
+The main datafile is: @~/.ot/server_data/notaryServer.xml@
+
+When you first start playing with OT, be sure to keep an eye on the server output while you are running your client, so you can see what is happening on the server side.
 
 ------------------------------------
 
