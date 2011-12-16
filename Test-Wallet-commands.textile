@@ -7,7 +7,46 @@ If you prefer a GUI client, check out "Moneychanger":https://github.com/FellowTr
 
 ============================================================
 
-*THE TEST WALLET COMMANDS*
+```
+OT CLI Usage:  
+
+ot  --stat (Prints the wallet contents)    ot --prompt (Enter the OT prompt)
+ot  [-h|-?|--help]    (Prints this help)   ot --script (assumes script until eof)
+The '|' symbol means use --balance or -b, use --withdraw or -w, etc.
+The brackets '[]' show required arguments, where default values are
+normally expected to be found in:   ~/.ot/command-line-ot.opt
+ot  --balance  | -b          [--myacct <acct_id>]   (Display account balance)
+ot  --withdraw | -w <amount> [--myacct <acct_id>]   (Withdraw as CASH)
+ot  --transfer | -t <amount> [--myacct <acct_id>] [--hisacct <acct_id>]
+ot  --cheque   | -c <amount> [--myacct <acct_id>] [--hisnym  <nym_id> ]
+ot  --voucher  | -v <amount> [--myacct <acct_id>] [--hisnym  <nym_id> ]
+ot  --depositcheque  [--myacct <acct_id>]   (Deposit a cheque.)
+ot  --depositpurse   [--myacct <acct_id>]   (Deposit a cash purse.)
+ot  --deposittokens  [--myacct <acct_id>]   (Deposit individual cash tokens.)
+ot  --inbox    | -i  [--myacct <acct_id>]   (Display the inbox.)
+ot  --sign     | -s  [--mynym  <nym_id> ]   (Sign a contract.)
+ot  --verify         [--mynym  <nym_id> ]   (Verify a signature.)
+ot  --purse    | -p   <arguments>           (Display a purse.)
+  Arguments:     [--mynym  <nym_id> ] [--mypurse <asset_type_id>]
+ot  --refresh  | -r  [--myacct <acct_id>]    (Download account files from server.)
+ot  --refreshnym     [--mynym  <nym_id> ]    (Download nym files from server.)
+ot  --marketoffer    [--mynym  <nym_id> ]    (Place an offer on a market.)
+Also, [--server <server_id>] will work with all of the above.
+
+Recurring payments:
+ot --proposeplan  <arguments>   (Merchant)
+  Arguments: [--mynym  <nym_id> ] [--myacct  <acct_id>]  (continued.)
+  Continued: [--hisnym <nym_id> ] [--hisacct <acct_id> ]
+ot --confirmplan  <arguments>   (Customer)
+ot --activateplan <arguments>   (Customer again)
+  Arguments: [--mynym  <nym_id> ] [--myacct  <acct_id>]
+```
+
+------------------------------------------------
+
+(Type @ot --prompt@ to enter the prompt.)
+
+*THE OT PROMPT COMMANDS*
 
 Command-line testwallet
 *load*         - Load wallet.xml from the data_folder. (Do this first.)
