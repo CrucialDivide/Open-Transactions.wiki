@@ -7,6 +7,7 @@ You can probably run it simply by typing: @ot_server@
 Before installation, the OT Server binary is named: @Open-Transactions/transaction/transaction.exe@
 
 @make install@ creates the @~/.ot@ folder, including the server's folder: @~/.ot/server_data@
+(That is where the ot_server will look, by default, to load its data. You can configure that location in @~/.ot/ot_init.cfg@.)
 The main datafile is: @~/.ot/server_data/notaryServer.xml@
 
 When you first start playing with OT, be sure to keep an eye on the server output while you are running your client, so you can see what is happening on the server side.
