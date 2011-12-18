@@ -1,36 +1,31 @@
-Once Open-Transactions is built into a Firefox/Chrome plugin, then it will be
-possible to use it as a replacement for the DNS system.  (WITHOUT having
-to have some central DNS registry.)
+In the future, if the time comes that Open-Transactions becomes available in Firefox, in Chrome, etc, then it will be possible to use it as a replacement for the DNS system, without having to have some central DNS registry. The rub being, you have to allow for name conflicts on the network.
 
-I'll explain everything...
+Clearly there are always trade-offs in life, but I found this to be an interesting thought experiment. The obvious question is, "Why would you eliminate DNS, just to end up stuck without any name resolution?"
+
+Ah-ha! But I didn't say there wouldn't be any name resolution! I just said we had to allow for potential conflicts. But it's possible that such conflicts are not really a problem, and it's just in our heads, and that's worth exploring. After all, I2P has a globally secure, unique namespace, as does Freenet.
+
+Sure, those I2P "names" are, underneath it all, gibberish numbers (AS ARE IP ADDRESSES ALSO.) **But people still somehow use names on I2P, don't they?** They use refer to things by names, in person and in their eepsite URLs. How can this be?
+
+Could it be that our need for DNS just a false dream?
 
 -----------------------------------
 
 
+First, let's consider, what problems would this solve:
 
-First, WHAT PROBLEMS WOULD THIS SOLVE?
+1) People could use whatever "DNS name" they want for their website. It will never be "already taken". Obviously if you are violating trademarks or committing unfair business practices in the marketplace, yadda yadda then you are still subject to being dragged into court by McDonalds (or whoever), at least if you are in any way known and could be served.
 
-1) People could use whatever "DNS name" they want for their website. It
-will never be "already taken".
+2) DNS servers could be entirely eliminated. In this picture, they're replaced by a combination of Ricardian contracts (which are [[self-verifiable|Sample Currency Contract]]), and a distributed hash table (I nominate Namecoin), which is censorship-resistant, along with some hash verifications between p2p clients.
 
-2) No need for any DNS servers. They're replaced by a DHT, some p2p
-searches, and optional search engines that cannot falsify results.
+3) Ricardian contracts can *eliminate CAs, aka certificate authorities.* (A failed security model, yes? Does anyone seriously see CAs as anything more than a scam and hive of international espionage?)
 
-3) Name conflicts are rare, and easily handled. They are "part of the
-system" and no big deal.
+4) Name conflicts while real, will be rare, harmless, and easily handled. They are "part of the system" and no big deal. (As they are already in I2P.) Meaning, 50 years from now, it could be considered entirely normal if there are hundreds of fake "cia.gov" contracts floating around, or whatever other website. Every schoolboy would nevertheless know which one was actually the C.I.A.'s _real_ website, and easily verifiable links to the correct one would exist all over the Internet. Or consider the retailers. If there were a few dozen fake "target.com" websites that posed any threat to Target, trust me, the first few characters in Target's hashed key ID would quickly be turned into a catchy jingle, printed on receipts, printed on the side of their shopping bags, rotated endlessly on television commercials, etc. They'd put it on billboards next to their MySpace and Facebook links. It'd be like the same thing. Who can forge such a fingerprint?
 
-4) Supports ALL PROTOCOLS. (Whichever addresses you put in your
-contracts... tor, i2p, ip, dns, freenet, etc.)
+5) Ricardian Contracts are able to *unify the various protocols,* since you can put as many different addresses as you want into your signed contract, including your *.onion, your eepsite, your IP address, your "last well-known" DNS, Your Freenet public key, etc.* These can all just be contract tags.
 
-5) Eliminates the need for certificate authorities. (A FAILED SECURITY
-MODEL, YES?)
+6) No more domain squatting. No more *monopoly control over specific names.* No more having to PAY for any name! No yearly registration fees, no *ICANN fees.*
 
-6) No more domain squatting. No more monopoly control over specific
-names. No more having to PAY for any name! No yearly registration fees,
-no ICANN fees, and no Namecoin purchase necessary.
-
-7) Yet, paradoxically, you can still build up value in a specific name,
-and you can still sell that name and website later.
+7) Yet, paradoxically, you can still build up value in a specific name, and you can still sell that name and website later.
 
 
 -----------------------------------
@@ -177,7 +172,7 @@ QH0mF0ICfxDPSY2Y0/lXVww8URis0mmHz3F+NX9S9B4=
 
 
 Notice also that the keys are in the contract, so there's no need for
-any "certificate authorities" anymore. They are all spy agencies anyway.
+any "certificate authorities" anymore. *They are all spy agencies anyway.*
 
 
 -------------------------------------------------------------
@@ -203,6 +198,7 @@ dns, etc. The contract supports as many as you wish.)
 
 WHAT IF IT NEEDS TO RESOLVE THE NAME FIRST, TO GET THAT ID?
 
+(That has to happen once, after which it is cached locally.)
 
 LONG FORM:
 In this example we actually have to resolve the name "freedombox.otc"
