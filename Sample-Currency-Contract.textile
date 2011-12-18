@@ -1,16 +1,22 @@
 What I find interesting about "Ricardian Contracts:":http://iang.org/papers/ricardian_contract.html
 
-* They provide a consistent Asset Type ID (or server ID), for the same contract, across all servers, _without_ needing a centralized directory server. (Since the ID is formed by hashing the contract itself, making its fingerprint.)
+* They provide *a consistent ID for the same contract, across all servers,* _without_ needing a centralized directory server. (Since the ID is formed by hashing the contract itself, forming its fingerprint.)
 
-* Ricardian Contracts encapsulate _everything_ you need to know about the currency: the URL and port, the currency symbol, the issuer info, the terms and conditions, the rules and type, etc. They can all be _set_ by the issuer, _agreed_ by the user, and _enforced_ by the server.
+* Since the Contract's ID is its _fingerprint,_ this *prevents tampering.* (Were someone to change any contract, by even one bit--a 0 or a 1--it would also change the contract's hashed ID, which would fail to verify as a fingerprint.) The Nym IDs, similarly, act as fingerprints for all of the public keys.
 
-* Ricardian contracts can contain many different addresses, such as the .onion address, the eepsite, the IP address, the Freenet address, a Namecoin address, email addresses, WWW etc. These also make it possible for contracts to expire themselves, and update their terms, etc.
+* Furthermore, the public key of the contract's signer _is embedded within the contract itself._ This means that anyone can read that public key out of the contract, and then use it to verify the signature on that contract.
 
-* Ricardian contracts also provide good evidence that, if a user was using the ID, therefore he _must_ have had the contract loaded up into his wallet and assented to its terms. No one just magically guesses a 256 bit hash. And how could a person simultaneously be aware of the currency contract enough to use it every day in their own wallet, for their own money, yet turn around later and try to claim that they were unaware of its existence?
+* From then on, users can also encrypt all their future communications to that key, and/or take advantage of whatever other trusted keys and rendezvous points may be described in the contract. Whenever the user sends messages to the entity listed on the contract, he has pretty good confidence that only the contract signer, with his private key and passphrase, can possibly open the OpenSSL envelope and read its contents.
 
-* Since these contracts are just XML files with signatures at the bottom (hashed to form the ID), they have turned out to become the critical building block of the entire Open Transactions library. Most objects in the library are derived, somehow, from OTContract. The messages are contracts. The datafiles are contracts. The ledgers are contracts. The payment plans are contracts. The markets and trades are all contracts. Etc.
+* Ricardian Contracts encapsulate _everything_ you need to know about a currency (or server, etc): the connection information, the currency symbol, the entity's identifying information, its terms and conditions, etc. They can all be _set_ by the issuer, _agreed_ by the user, and _enforced_ by the server.
 
-I originally implemented contracts just for the issuing, but they have really turned out to have become central to everything in the library.
+* Ricardian contracts can contain many different addresses, such as the .onion address, the eepsite, the IP address, the Freenet address, a Namecoin address, email addresses, WWW etc. Combining with these also makes it possible for contracts to expire themselves, and update their terms.
+
+* Ricardian contracts also provide good evidence that, if a user was using the ID, therefore he _must_ have had the contract loaded up into his wallet and assented to its terms. No one just magically guesses a 256 bit hash. How could a person simultaneously be aware of a currency contract _enough to use it every day in his own wallet, for his own money,_ yet turn around later and try to claim that he was unaware of its existence? And on top of that, who could then expect to bring any legal action against the signer, except based upon those same terms?
+
+* While these contracts are simply signed-XML files, _they can be nested_ like russian dolls, and they have turned out to become the critical building block of the entire Open Transactions library. Most objects in the library are derived, somehow, from OTContract. The messages are contracts. The datafiles are contracts. The ledgers are contracts. The payment plans are contracts. The markets and trades are all contracts. Etc.
+
+I originally implemented contracts solely for the issuing, but they have really turned out to have become central to everything else in the library.
 
 
 Here is a sample currency contract:
