@@ -49,7 +49,6 @@ ot --activateplan <arguments>   (Customer again)
 *THE OT PROMPT COMMANDS*
 
 Command-line testwallet
-*load*         - Load wallet.xml from the data_folder. (Do this first.)
 *stat*         - Display wallet contents.
 
 (Yes, that's just a 'c' by itself down there.)
@@ -94,19 +93,29 @@ Command-line testwallet
 *n*            - Ask the server to send me a new transaction number.
                 (If you ever get an error related to being out of transaction
                 numbers, just use this. Sometimes you just run out of them,
-                and you need more from the server.) The testwallet will just
-                grab ten of these at once when you use this command.
+                and you need more from the server.) As a utility tool, if you 
+                append a long integer as the first parameter, then OT will add
+                that number to the Nym as if it were a signed-for transaction number.
+
+*y*           - After you ask for a few more transaction numbers, you will need to
+                download your Nymbox so you can get them and sign for them.
+
+*py*          - Usually whenever downloading your Nymbox, you want to just do this one
+                next. (It will process all the nymbox items, which is necessary in
+                order to accept and sign-for new transaction numbers.)
 
 *t*            - Initiate transfer from my account into another account's
                 inbox (with a pending notice being put into my outbox). 
-
-*o*            - getOutbox from the server so my balance statements don't fail. (All transactions now require a signed balance receipt, which includes data on the inbox items, the outbox items, the current account balance, and the current list of transaction numbers that are signed out to me. Your outbox should never change on the server side, but if you ever need to re-download a copy of it, you will be able to verify it against the last signed receipt.)
 
 *i*            - getInbox from the server so I can decide what to do with
                 it. (There will be pending notices, cheque receipts, etc.
                 I need to go through them all and accept or reject them.)
 
-NOTE: the test client, upon receiving a @getInbox response from the server, will *automatically* process *that* into a processInbox command back to the server, automatically accepting all of the transactions, resulting in a final @processInbox reply from the server. Obviously a real GUI client would merely display the inbox to the user, where the user could choose to accept the items individually. (The [[API]] offers faculties for doing this.)
+*pi*           - After getInbox, use this to just accept everything in your inbox.
+
+NOTE: Obviously a real GUI client would merely display the inbox to the user, where the user could choose whether or not to accept the items individually. The API offers faculties for doing this.
+
+*o*            - getOutbox from the server so my balance statements don't fail. (All transactions now require a signed balance receipt, which includes data on the inbox items, the outbox items, the current account balance, and the current list of transaction numbers that are signed out to me. Your outbox should never change on the server side, but if you ever need to re-download a copy of it, you will be able to verify it against the last signed receipt.)
 
 *w*            - Withdraw cash and save to a purse. (It will ask for Account ID and amount.)
 
@@ -162,6 +171,11 @@ Any exchange in or out is based on a multiple of the minimum transfer amount.  S
 *decrypt*      - If you have already loaded your Nym, you can use this
                 to decrypt messages at the command line.
 
+*clear*        - Clears all of the transaction numbers from a Nym. Low-level tool!
+*clearreq*     - Clears all the request numbers from a Nym. Low-level tool!
+
+Deprecated: (happens automatically now)
+load         -- Load wallet.xml from the data_folder. (Do this first.)
 
 NOTE: The below commands are for TCP / SSL mode only. 
 (You can **IGNORE** them.)
