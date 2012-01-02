@@ -1,6 +1,6 @@
 What is Open Transactions?  ("Screenshots":https://github.com/FellowTraveler/Moneychanger)
 
-  * Open-Transactions is an [[easy-to-use|Use Cases]], financial crypto and [[digital cash|Sample Cash]] and distributed transaction [[library|List of Classes]].
+  * Open-Transactions is an [[easy-to-use|Use Cases]], financial crypto, [[digital cash|Sample Cash]] and distributed transaction [[library|List of Classes]].
   * Open-Transactions includes a **[[client API|API]]**, a working **[[server|OT-Server]]**, a **[[GUI test wallet|TestGUI]]** (in Java) and a [[command-line|Test Wallet commands]] test wallet.
   * Open-Transactions features: large variety of financial instruments, Markets, Basket currencies, unforgeable account balances, untraceable digital cash, destruction of account history, Ricardian Contracts, a  Smart Contracts (scriptable clauses), and more.
 
