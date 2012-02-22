@@ -4,7 +4,7 @@ Clearly there are always trade-offs in life, but I found this to be an interesti
 
 Ah-ha! But I didn't say there wouldn't be any name resolution! I just said we had to allow for potential conflicts. But it's possible that such conflicts are not really a problem, and it's just in our heads, and that's worth exploring. After all, I2P has a globally secure, unique namespace, as does Freenet.
 
-Sure, those I2P "names" are, underneath it all, gibberish numbers (AS ARE IP ADDRESSES ALSO.) **But people still somehow use names on I2P, don't they?** They use refer to things by names, in person and in their eepsite URLs. How can this be?
+Sure, those I2P "names" are, underneath it all, gibberish numbers (AS ARE IP ADDRESSES ALSO.) **But people still somehow use names on I2P, don't they?** They still refer to things by names, in person and in their eepsite URLs. How can this be when the only globally-unique namespace in i2p consists of gibberish numbers?
 
 Could it be that our need for DNS just a false dream?
 
