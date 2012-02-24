@@ -2,6 +2,27 @@ Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Case
 
 NOTES on the Version:
 
+   0.78 --- Fixed a nasty bug in signatures that forced me to regenerate
+            the test data. Nyms stayed the same, but all contracts were
+            re-signed and all server IDs and asset IDs have changed. 
+            Due to this all the accounts were re-created as well.
+
+            ** Notice the growing scripts/samples folder. **
+            
+            Also, transaction numbers are downloaded 20 at a time now,
+            in a single receipt (instead of forcing 50 box receipts to
+            download for each and every transaction number, as used to
+            happen.) 
+             
+   0.77 --- Added Box Receipts. (Inboxes now store their receipts separately,
+            with only a hash remaining in the main file.) Many other misc bug fixes.
+
+   0.76 --- Bugfix release. Many bugs were uncovered by recent testing with
+            new users. (One user with an especially bad network connection.)
+            OT now has much more powerful polling, blocking, configurability,
+            timeouts, synchronization, and robustness against network faults.
+            Also see resync.ot in the scripts folder.
+
    0.75 --- Smart Contracts! (Server-side SCRIPTABLE CLAUSES, and hooks!)
             Users can now design and activate their own financial instruments,
             in SCRIPT FORM!
