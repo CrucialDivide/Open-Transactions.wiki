@@ -5,6 +5,12 @@ Also see the [[Install]] instructions and the [[Test Wallet commands]].
 I will be very responsive to developer needs and questions regarding the OT API,
 so I encourage you to play with the software and contact me anytime.
 
+UPDATE: This is now considered a more "low level" API for OT. It's still the core,
+but there is now an Ultra-High-Level API available in Java and in OTScript. It manages
+much of the below complexity on your behalf, and reduces OT down to a few simple lines
+of code for nearly any use case. (See the scripts/samples folder for examples of this
+in action.)
+
 -------
 
 *USE CASES for the OT API, described on this page:*
@@ -199,8 +205,22 @@ The next time you download your inbox, you'll want to call @OT_API_VerifyAccount
 
 AGAIN: Whenever you download the latest copy of your account balance, or your inbox, or any other such intermediary files, how do you know the server isn't screwing you over by getting you to sign a new balance agreement based on some WRONG balance? Because, you are ALWAYS able to VERIFY those intermediary files against your LAST SIGNED RECEIPT, by calling @OT_API_VerifyAccountReceipt()@. Do you understand how important that is? It should be performed anytime those intermediary files have been downloaded from the server. This receipt is what protects the client from getting SCREWED. (Do you know what it feels like to get screwed?)
 
+--------------------------------------
+
 Note about local storage: Usually whenever something important is downloaded from the server, the OT API will save it automatically to the default storage context, and you can then load it up using another API call. This is usually the most convenient way to do things.
 _You also have the option to dig the data out of the server reply yourself, as shown above, by popping it from the reply buffer._ (Those replies are always accumulating in the buffer, until you pop/flush them out.) There are various API calls for introspection on the messages, they usually start with @OT_API_Message_@.
+
+--------------------------------------
+
+BOX RECEIPTS: Any of the ledger boxes (Nymbox, Inbox, Outbox) now only contain _abbreviated_ versions of their contents, instead of the full receipts. _(At some point the boxes had gotten too large to download as a single file, so the contents were separated out into individual files.)_ 
+
+Thus, once you download the ledger itself, iterate through it and use @OT_API_DoesBoxReceiptExist@ for each receipt in it. If it doesn't then use @OT_API_getBoxReceipt@ to download it from the server. (Using the normal flush/call/pop pattern to check for success.)
+
+--------------------------------------
+
+*NOTE: The new "Ultra-High-Level API" manages all of this complexity for you! See the scripts/samples folder, as well as the Java code for the Moneychanger test GUI, to see examples of it in action. All of the above gets reduced down to a couple of lines of code!*
+
+--------------------------------------
 
 *Account-to-Account Transfer*
 Call @OT_API_notarizeTransfer()@ to send a transfer from one asset account to another.
