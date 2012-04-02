@@ -1,3 +1,14 @@
+*WARNING:  THESE DOCS ARE NOW OLD / OUTDATED!!!*
+*(UPDATED VERSION COMING SOON.)*
+
+*The low-level OTAPI has been updated for an important change in the protocol. The below instructions are now wrong, in places, and new instructions will be posted soon.*
+
+*FURTHERMORE: There is now a high-level API in Java, which wraps this low-level API, and which is now considered the "proper" way to use OT on the client side.*
+
+*ALSO: The OTScript high-level API still needs to be re-written to match the re-written Java high-level API. This will probably come in the next release.*
+
+-------
+
 See the [[API]] page for more detailed instructions on each function.
 There you'll find the parameters, the return types... and the notes.
 Also see the [[Install]] instructions and the [[Test Wallet commands]].
