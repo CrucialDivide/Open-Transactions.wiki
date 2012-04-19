@@ -2,6 +2,13 @@ Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Case
 
 NOTES on the Version:
 
+   0.80 --- Contracts are now serialized in ascii-armored form, instead 
+            of clear-signed form (for cross-platform capabilities.)
+            OT is still able to read the clear-signed versions, so it 
+            should support old data.
+            Some more hiccups were fixed since the big synchronization
+            changes were added. Download latest Moneychanger!
+
    0.79 --- * Inbox, Outbox, and Nymbox now are hashed, with the hashes
             sent to the client on certain server reply messages. The client
             will refrain from downloading those files unless the hashes
