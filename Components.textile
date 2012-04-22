@@ -48,7 +48,7 @@ Links:
 
 The GNU license creates a "protective legal buffer zone":http://www.dwheeler.com/blog/2006/09/01/#gpl-bsd so that a long-term community can build around the software, safely contributing to it, to the benefit of all, even amongst a large group of business competitors (see Linux, for example.) The license creates an incentive for separate entities to plow money into development of the software, without any fear that their competitors will simply copy the code without reciprocating.
 
-*My rationale for this below, from:* "http://www.dwheeler.com/blog/2006/09/01/#gpl-bsd":http://www.dwheeler.com/blog/2006/09/01/#gpl-bsd
+*My rationale for this below, from David Wheeler's blog:* "http://www.dwheeler.com/blog/2006/09/01/#gpl-bsd":http://www.dwheeler.com/blog/2006/09/01/#gpl-bsd
 
 *GPL, BSD, and NetBSD - why the GPL rocketed Linux to success*
 
