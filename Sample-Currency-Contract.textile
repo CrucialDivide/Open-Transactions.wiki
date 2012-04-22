@@ -2,11 +2,11 @@ What I find interesting about "Ricardian Contracts:":http://iang.org/papers/rica
 
 * They provide *a consistent ID for the same contract, across all servers,* _without_ needing a centralized directory server. (Since the ID is formed by hashing the contract itself, forming its fingerprint.)
 
-* Since the Contract's ID is its _fingerprint,_ this *prevents tampering.* (Were someone to change any contract, by even one bit--a 0 or a 1--it would also change the contract's hashed ID, which would fail to verify as a fingerprint.) The Nym IDs, similarly, act as fingerprints for all of the public keys.
+* Since the Contract's ID is its _fingerprint,_ this *prevents tampering.* (Were someone to change any contract, by even one bit--a 0 or a 1--it would also change the contract's hashed ID, which would fail to verify as a fingerprint.) The Nym ID, similarly, acts as a fingerprint for its public key.
 
-* Furthermore, the public key of the contract's signer _is embedded within the contract itself._ This means that anyone can read that public key out of the contract, and then use it to verify the signature on that contract.
+* Furthermore, the public key of the contract's signer _is embedded within the contract itself._ This means that *anyone can read that public key out of the contract, and then use it to verify the signature on that contract.*
 
-* From then on, *users will also encrypt all their future communications to that key,* and/or take advantage of whatever other trusted keys and rendezvous points may be described in the contract. Whenever the user sends messages to the entity listed on the contract, he has pretty good confidence that only the contract signer, with his private key and passphrase, can possibly open the OpenSSL envelope and read its contents.
+* From then on, *users will also encrypt all their future communications to that key,* and/or take advantage of whatever other trusted keys and rendezvous points may be described in the contract. Whenever the user sends messages to the entity listed on the contract, he has pretty good confidence that only the contract signer, with his private key and passphrase, can both receive AND open the OpenSSL envelope sent by the client.
 
 * Ricardian Contracts *encapsulate everything you need to know* about a currency (or a server.) Such as the connection information, the currency symbol, the entity's identifying information, its terms and conditions, jurisdiction, etc. These values can all be _set_ by the issuer, _agreed_ by the user, and _enforced_ by the server.
 
