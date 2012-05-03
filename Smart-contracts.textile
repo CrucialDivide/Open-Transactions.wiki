@@ -45,7 +45,7 @@ var bob_pays       = "100"
 
 // Stash is a function that only works inside smart contracts. It takes
 // the funds from the denoted account and stashes them INSIDE the smart
-// contract, into "first_stash" and "second_stash".
+// contract (in the below example, into "first_stash" and "second_stash".)
 //
 // (Only after BOTH stashes are successful, do we then unstash the funds
 // to the OTHER user. i.e. Alice gets Bob's funds and Bob gets Alice's funds.
