@@ -47,7 +47,7 @@ var bob_pays       = "100"
 // the funds from the denoted account and stashes them INSIDE the smart
 // contract (in the below example, into "first_stash" and "second_stash".)
 //
-// (Only after BOTH stashes are successful, do we then unstash the funds
+// Only after BOTH stashes are successful, do we then unstash the funds
 // to the OTHER user. i.e. Alice gets Bob's funds and Bob gets Alice's funds.
 //
 // NOTICE: You cannot use actual account IDs while inside a scripted clause.
