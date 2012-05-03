@@ -46,8 +46,18 @@ var bob_pays       = "100"
 // Stash is a function that only works inside smart contracts. It takes
 // the funds from the denoted account and stashes them INSIDE the smart
 // contract, into "first_stash" and "second_stash".
+//
 // (Only after BOTH stashes are successful, do we then unstash the funds
 // to the OTHER user. i.e. Alice gets Bob's funds and Bob gets Alice's funds.
+//
+// NOTICE: You cannot use actual account IDs while inside a scripted clause.
+// Instead, you can only refer to accounts by NAME (the name that was chosen
+// for that account when the smart contract was written.) OT will resolve the
+// name to the appropriate ID, based on the contents of the signed contract.
+// This way, it would be useless to come up with some sneaky trick for slipping
+// unexpected IDs into a contract while it's running -- since it doesn't operate
+// based on the IDs! (Of course, the normal API operates based on IDs, but the
+// smart contracts must operate from within their "sandbox.")
 //
 var bStAli  = stash_funds(alice_first_acct, "first_stash",  alice_pays)
 var bStBob  = stash_funds(bob_second_acct,  "second_stash", bob_pays)
