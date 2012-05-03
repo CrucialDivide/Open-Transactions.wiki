@@ -35,39 +35,57 @@ Here's a sample "OnActivate()" clause from my very first (test) smartcontract, w
 Notice the entire functionality, while bare-bones, is implemented in this single OnActivate() clause, with deactivate_contract() being called at the bottom.
 
 ```
+
+// These are the amounts being paid by both parties.
+// These amounts are for different currency types...
+// ...Alice is trading 140 XYZs for Bob's 100 ABCs.
+//
 var alice_pays     = "140"
 var bob_pays       = "100"
 
+// Stash is a function that only works inside smart contracts. It takes
+// the funds from the denoted account and stashes them INSIDE the smart
+// contract, into "first_stash" and "second_stash".
+// (Only after BOTH stashes are successful, do we then unstash the funds
+// to the OTHER user. i.e. Alice gets Bob's funds and Bob gets Alice's funds.
+//
 var bStAli  = stash_funds(alice_first_acct, "first_stash",  alice_pays)
 var bStBob  = stash_funds(bob_second_acct,  "second_stash", bob_pays)
 
-if (!bStAli || !bStBob)
+if (!bStAli || !bStBob)  // FAILURE
 {
 // Somehow, one of the stashes failed (technically impossible,
 // unless one or both of them didn't have the necessary funds...)
 // Therefore, we give the parties their money back.
-   if (bStAli)
+//
+   // IF Alice's stash was successful, then unstash back to her.
+   if (bStAli) 
    {
      var b01 = unstash_funds(alice_first_acct,"first_stash",alice_pays)
    }
-   if (bStBob)
+   if (bStBob) // IF Bob's stash was successful, then unstash back to him.
    {
      var b02 = unstash_funds(bob_second_acct,"second_stash",bob_pays)
    }
 }
-// Success stashing funds from both parties! 
-// Now let's unstash to the receiving parties...
-else
+else  // Success stashing funds from both parties! 
 {
+   // Now let's unstash across, to the receiving parties...
+
    var b11 = unstash_funds(bob_first_acct, "first_stash", alice_pays)
    var b12 = unstash_funds(alice_second_acct,"second_stash", bob_pays)
 
-   // This is a variable in the smart contract. (Not declared inside
-   // this script, yet still accessible from within it.)
+   // bSuccess is a variable in the smart contract itself. That is, it's declared in the XML
+   // of the contract, not inside this script proper--yet it's still accessible from in here.
 
         bSuccess = true
  }
 
+ // Our work is done, so let's shut down the contract.
+ // Receipts were already sent to the parties' inboxes when
+ // the money was moved. Now this deactivate will cause a finalReceipt
+ // to go to all the parties.
+//
  deactivate_contract()
 ```
 
