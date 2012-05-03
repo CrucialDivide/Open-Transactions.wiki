@@ -55,9 +55,9 @@ var bob_pays       = "100"
 // for that account when the smart contract was written.) OT will resolve the
 // name to the appropriate ID, based on the contents of the signed contract.
 // This way, it would be useless to come up with some sneaky trick for slipping
-// unexpected IDs into a contract while it's running -- since it doesn't operate
-// based on the IDs! (Of course, the normal API operates based on IDs, but the
-// smart contracts must operate from within their "sandbox.")
+// unexpected IDs into a running script's code or data, -- since it doesn't operate
+// based on the IDs! (Of course, the normal client API operates based on IDs, but
+// the smart contracts must operate from within their "sandbox" on the server.)
 //
 var bStAli  = stash_funds(alice_first_acct, "first_stash",  alice_pays)
 var bStBob  = stash_funds(bob_second_acct,  "second_stash", bob_pays)
