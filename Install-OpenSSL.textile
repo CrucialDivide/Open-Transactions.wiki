@@ -1,10 +1,10 @@
-Click to go back to the [[OT install notes|Install]].
-[Click here for the Troubleshooting notes.](https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting)
+Click to go back to the OT install notes: [[OT install notes|Install]].
+Click here for the troubleshooting notes: "https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting":https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting
 
 For more specific instructions, for various platforms:
 
 <pre><code>
-From the install instructions for [[Mac/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]]:
+From the install instructions for [Mac/LINUX/FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]:
 
 	* To check current version of OpenSSL:  openssl version
 
@@ -69,5 +69,4 @@ folder for OpenSSL (instead of using /usr/lib/whatever/openssl like it normally 
 
 
 Click to go back to the [[OT install notes|Install]].
-[Click here for the Troubleshooting notes.](https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting)
-
+Click here for the troubleshooting notes: "https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting":https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting
