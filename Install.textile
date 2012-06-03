@@ -15,7 +15,7 @@ it will link properly:  [[Click here for OpenSSL instructions|Install OpenSSL]]
 
 ---------------------------------------------------------------
 
-INSTALL:  MsgPack Library (data packing library now used by OT.)
+INSTALL:  MsgPack Library (data packing library now used by OT.)  (Not used in the Default OT Compile)
 
 Available here:  msgpack.org
 To install from command line:  @port install msgpack@
@@ -31,6 +31,7 @@ INSTALL: Google's Protocol Buffers library (another data packer.)
 Available here: 
 http://code.google.com/p/protobuf/downloads/list
 
+Normally you will get this from your distro.
 ---------------------------------------------------------------
 
 INSTALL: ZeroMQ (transport library)
@@ -38,6 +39,7 @@ INSTALL: ZeroMQ (transport library)
 Available here: 
 http://www.zeromq.org/
 
+Normally you will get this from your distro.
 ---------------------------------------------------------------
 
 *DOWNLOAD OPEN TRANSACTIONS*
@@ -159,4 +161,3 @@ WARNING: Do not run two clients at the same time, against the same client_data f
 WARNING: Do not run two servers at the same time, against the same server_data folder!!
 
 I will add some locking soon, but in the meantime, OT will allow you to do this mistake, so don't do it!
-
