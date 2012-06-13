@@ -1,7 +1,10 @@
-These are the abbreviated install notes. For actual instructions:
-[[Mac|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]] / [[LINUX|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]] / [[FreeBSD|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Mac-Linux-FreeBSD.txt]] / [[Windows|https://github.com/FellowTraveler/Open-Transactions/blob/master/INSTALL-Windows.txt]]
+**We have AUTOMAKE now! For the latest instructions:**
+[[Mac OSX|https://github.com/FellowTraveler/Open-Transactions/blob/master/docs/INSTALL-OSX-Homebrew.txt]] / [[LINUX Debian Ubuntu|https://github.com/FellowTraveler/Open-Transactions/blob/master/docs/INSTALL-Debian_Ubuntu.txt]] / [[LINUX Fedora|https://github.com/FellowTraveler/Open-Transactions/blob/master/docs/INSTALL-Fedora.txt]] / [[Windows|https://github.com/FellowTraveler/Open-Transactions/blob/master/docs/INSTALL-Windows.txt]]
 
 "For Troubleshooting notes, click here.":https://github.com/FellowTraveler/Moneychanger/wiki/Troubleshooting
+
+
+(Below are the old install notes.)
 
 ------------
 
