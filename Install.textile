@@ -1,4 +1,4 @@
-**We have AUTOMAKE now! For the NEW instructions:**
+**We have AUTOMAKE now! For the NEW/LATEST instructions, click one of these links:**
 
 [[Mac OSX|https://github.com/FellowTraveler/Open-Transactions/blob/master/docs/INSTALL-OSX-Homebrew.txt]] / [[LINUX Debian Ubuntu|https://github.com/FellowTraveler/Open-Transactions/blob/master/docs/INSTALL-Debian_Ubuntu.txt]] / [[LINUX Fedora|https://github.com/FellowTraveler/Open-Transactions/blob/master/docs/INSTALL-Fedora.txt]] / [[Windows|https://github.com/FellowTraveler/Open-Transactions/blob/master/docs/INSTALL-Windows.txt]]
 
@@ -8,6 +8,29 @@
 **(Below are the OLD/DEPRECATED install notes.)**
 
 ------------
+
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+
 
 INSTALL:   *OpenSSL version 1.0.0 is required...*
 
