@@ -51,8 +51,7 @@ Also, see the [[Install]] instructions.
 
 
 
-*WARNING:  THESE DOCS ARE NOW OLD / OUTDATED!!!*
-*(UPDATED VERSION COMING SOON.)*
+*WARNING:  BELOW DOCS ARE NOW OLD / OUTDATED!!!*
 
 
 See the [[API]] page for more detailed instructions on each function.
