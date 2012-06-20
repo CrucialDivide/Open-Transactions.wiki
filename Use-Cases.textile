@@ -1,13 +1,59 @@
+THE LATEST SCOOP
+
+* Open-Transactions has a [[low-level API|API]], exposed in "C":https://github.com/FellowTraveler/Open-Transactions/blob/master/include/otapi/OTAPI_funcdef.h and "C++":https://github.com/FellowTraveler/Open-Transactions/blob/master/include/otapi/OTAPI_Wrapper.h
+There are wrappers available for the low-level API, in various languages such as PHP, Python, Java, Ruby, and even **OT script.**
+
+* There is also a **high-level API,** which must be written in the target language itself. The Moneychanger project, for example, includes a full Java implementation of the high-level API, called "OTAPI_Func":https://github.com/FellowTraveler/Moneychanger/blob/master/src/main/java/com/moneychanger/core/util/OTAPI_Func.java
+If you look through the Moneychanger java code, you can see OTAPI_Func used to implement all of the various use cases of OT. The code which uses OTAPI_Func is rather simple, as most of the complexity is encapsulated inside of it.
+
+* There is also an OTscript implementation of the high-level API, and many "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples are provided to show just how easy it now is to use OT, via its high-level API.
+
+
+Also, see the [[Install]] instructions.
+
+
+
+------------------------------------------
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+
+
+
 *WARNING:  THESE DOCS ARE NOW OLD / OUTDATED!!!*
 *(UPDATED VERSION COMING SOON.)*
 
-*The low-level OTAPI has been updated for an important change in the protocol. The below instructions are now wrong, in places, and new instructions will be posted soon.*
-
-*FURTHERMORE: There is now a high-level API in Java, which wraps this low-level API, and which is now considered the "proper" way to use OT on the client side.*
-
-*ALSO: The OTScript high-level API still needs to be re-written to match the re-written Java high-level API. This will probably come in the next release.*
-
--------
 
 See the [[API]] page for more detailed instructions on each function.
 There you'll find the parameters, the return types... and the notes.
