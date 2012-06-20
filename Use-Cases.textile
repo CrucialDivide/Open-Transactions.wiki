@@ -4,9 +4,9 @@ THE LATEST SCOOP
 There are wrappers available for the low-level API, in various languages such as PHP, Python, Java, Ruby, and even **OT script.**
 
 * There is also a **high-level API,** which must be written in the target language itself. The Moneychanger project, for example, includes a full Java implementation of the high-level API, called "OTAPI_Func":https://github.com/FellowTraveler/Moneychanger/blob/master/src/main/java/com/moneychanger/core/util/OTAPI_Func.java
-If you look through the Moneychanger java code, you can see OTAPI_Func used to implement all of the various use cases of OT. The code which uses OTAPI_Func is rather simple, as most of the complexity is encapsulated inside of it.
+If you look through the Moneychanger java code, you can see OTAPI_Func used to implement all of the various use cases of OT. (The code which uses OTAPI_Func is rather simple, since most of the complexity is encapsulated inside of it.)
 
-* There is also an OTscript implementation of the high-level API, and many "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples are provided to show just how easy it now is to use OT, via its high-level API.
+* There is also an **OTscript implementation of the high-level API,** and many "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples are provided to show just how easy it now is to use OT, via its high-level API.
 
 
 Also, see the [[Install]] instructions.
