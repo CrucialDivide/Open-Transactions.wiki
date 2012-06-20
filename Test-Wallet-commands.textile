@@ -7,6 +7,10 @@ If you prefer a GUI client, check out "Moneychanger":https://github.com/FellowTr
 
 ============================================================
 
+**NOTE: The below command line instructions are probably too low-level for your tastes.**
+
+**Instead, recommend you start with the higher-level** "sample scripts.":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples/
+
 ```
 OT CLI Usage:  
 
@@ -187,6 +191,5 @@ connect      - Connect to the first server on the wallet's list.
 2            - Sends a deliberately-malformed command to the server.
 3            - Sends a signed XML message in the payload, but with no
                 XML requests.
-
 
 
