@@ -1,13 +1,8 @@
-the ot command-line utility ("ot") has a built-in script interpreter, with access to the entire OT Client API.
+the ot command-line utility ("ot") has a built-in script interpreter, with access to the entire OT Client API, including the low-level _and_ high-level APIs.
 
-Create a text file, and @chmod u+x filename@ in order to be able to run it as an executable.
+To make your own OT script, create a text file, and @chmod u+x filename@ in order to be able to run it as an executable. Then put this shebang at the top of the file: @#!/usr/bin/env ot@
 
-Put this at the top of the file: @#!/usr/local/bin/ot --script@
+Now you can run that file like any other executable, just type: @./filename@ and the script will execute as an OT client.
 
-Now you can run that file like any other executable, just type: @./filename@ and the script will execute.
-
-Here are all the OT Client API functions you can call from inside the scripts: [[OT Client API functions|API]]
-
-Here are [[easy step-by-step instructions|Use Cases]] for using the OT client API.
-
-As scripts are added to the OT distribution, they will be found here: [[OT Scripts Folder|https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts]]
+There are a number of sample scripts provided, showing how easy OT has become:
+https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples
