@@ -1,0 +1,127 @@
+Experts only!
+
+Since the high-level API was introduced, the low-level API is now wrapped by the high-level API, instead of being touched directly by the programmatic user.
+
+Many details which were forced on everyday programmers have since been hidden behind that veil. These details are still important: to programmers tweaking the APIs themselves. But otherwise they needed to be moved away from the higher-level API pages, because they introduce unnecessary confusion to everyday programmers to whom they are entirely irrelevant.
+
+-----------------------------------------
+
+*SERVER MESSAGES*
+
+*The _Request Number_*
+When you message the server, your request number needs to be in sync. Normally it will stay in sync and everything works perfectly. But if the number goes out of sync, your messages will all fail!  Just call @OT_API_getRequest()@ to put it back into sync again.  You will probably do this once when you first connect to the server, and then never need to do it again.
+Since the request number must increment for each message, it is impossible for an attacker to intercept and replay an old message, (since the request  number on the old message is no longer any good.)
+
+-----------------------------
+
+*Create a new Asset Account*
+Clear the reply buffer:  Call @OT_API_FlushMessageBuffer@.
+Wallet sends message to server: @OT_API_createAssetAccount()@
+Server replies with FAILURE/SUCCESS, and the new account is automatically stored in your wallet (if applicable.)
+Use @OT_API_PopMessageBuffer()@ to peer inside the server reply.
+Call @OT_API_Message_GetCommand@ to find out the command (there are many commands possible in an OT message.) Print the command out onto the screen, so you can see what it looks like. That! is the string you want to compare for in your project's code, to make sure you are looking at the correct reply.
+There may be multiple replies in the buffer, but probably not, since we FLUSHED it before sending the message...
+Call @OT_API_Message_GetSuccess@ to find out if the reply was SUCCESS or FAILURE.
+If it was a SUCCESS, then refresh the list of accounts in your display (from the OT API) since your new asset account should now be there.
+
+-----------------------------------------
+
+*the _Transaction Number_*
+Make sure your wallet always has a supply of transaction numbers.
+Call @OT_API_GetNym_TransactionNumCount()@ to see how many transaction numbers are currently in your wallet.
+Call @OT_API_getTransactionNumber()@ to get more numbers when you are running low.
+(All transactions require a transaction number that was specifically issued to you by an OT Server.)
+(Your transaction numbers remain outstanding to you until you close out their actual transactions.)
+You don't have to juggle these transaction numbers--OT does it automatically in your wallet--but you _do_ need to make sure you have some available, and replenish when they're getting low. I recommend just requesting 10 more of them whenever you have less than 5 available. (OT auto-receives all new #s in reply from the server, and stores them in your wallet.)
+
+*Make sure you have the latest intermediary files before doing a transaction:*
+All transactions, in addition to requiring a transaction number, also require a _balance agreement_. (The wallet performs this behind the scenes when you request any transaction.) 
+
+IMPORTANT: Balance agreement, combined with transaction numbers, is what makes it possible for the server and all other parties to _eliminate account history, instead storing only the last signed receipt._ (Of course they have the _choice_ to keep their own records--but they are no longer _forced_ to do so.)
+
+In order to do any transaction, the wallet's _balance agreement_ process requires that you have the latest copy of your account, inbox, and outbox files. Really, only the account and inbox will change "behind your back" (that is, on the server side), but you still need to grab the outbox at least once: when you first create an account, before the first transaction. Your balance agreements will succeed as long as you have the latest copies of these files. To retrieve them from the server, call these functions:
+@OT_API_getAccount()@
+@OT_API_getOutbox()@
+@OT_API_getInbox()@
+
+*You might ask: _"But what if I download my account, or my outbox, and the server has maliciously inserted data into them?"_*
+_No problem_ -- Open Transactions stores the last signed receipt from the server, and is able to verify the new intermediary files against that last receipt. You can see this happening when you run the command-line test client, and receipts can be verified programmatically using @OT_API_VerifyAccountReceipt()@.  
+
+The [[Triple Signed Receipts]] on Open Transactions ensure that this sort of protection is available to all parties, *while simultaneously not having to store any transaction history!*
+
+--------------------------------
+
+*Deposit cash*
+Alice calls @OT_API_FlushMessageBuffer@.
+Alice sends message to server requesting deposit: @OT_API_notarizeDeposit()@
+Server replies success or failure.
+Call @OT_API_PopMessageBuffer()@ to get the server reply out of the buffer. Since you just flushed the buffer (above), we already know what kind of message we're expecting to find (it's a "@notarizeTransactions" message containing an "atDeposit" transaction.)
+Call @OT_API_Message_GetCommand@ if you want to see the exact command you're holding, just to make sure you're looking at the right message (See "OTMessage.cpp":https://github.com/FellowTraveler/Open-Transactions/blob/master/OTLib/OTMessage.cpp for all the different commands, if you're curious to see them all + their data!)
+Call @OT_API_Message_GetSuccess@ (and pass it the server reply) to find out if the message was a SUCCESS or FAILURE.
+*WARNING: Just because a MESSAGE was successful, does NOT mean that the TRANSACTION INSIDE THAT MESSAGE was also successful!* The message may have processed normally, yet the server may have still refused the _transaction inside that message_ for whatever reason (expired, etc.) You might have a perfectly valid message informing you that your cheque deposit _failed_ due to a bounced cheque. 
+
+FYI, not all messages contain transactions, but deposit cash DOES. 
+You will find this useful:
+
+If any Message FAILS, it's possible that your Request Number got out of sync. Just call OT_API_getRequest() and then try the message again.
+
+FOR TRANSACTIONS:
+If the Message SUCCEEDS, next check to see if the BALANCE AGREEMENT was also successful. (All Transactions must include a balance agreement, which the server will verify before signing, and which will form part of your receipt.)
+
+To verify the balance agreement, @OT_API_Message_GetBalanceAgreementSuccess()@ will prove useful to you. (Even a perfectly valid transaction will be automatically rejected by the server if the balance agreement is wrong. So you need to check the server's reply and see if your balance agreement was a success.)
+
+If your balance agreement is failing, it could be because a cron item has expired (payment plan, market offer, etc) and the transaction number has come off of your list (you just don't know it yet.) To fix this, call @OT_API_getNymbox()@ to download any notices of this nature, wait a few MS, *and then try again.*
+
+If your balance agreement is a SUCCESS, then verify the transaction itself to see if it succeeded. To verify a transaction, use @OT_API_Message_GetTransactionSuccess()@ or @OT_API_Transaction_GetSuccess()@. When this verifies, it means your withdrawal, or deposit, or whatever, actually went through, and you now have a receipt.
+
+The receipt will be saved automatically into your receipts folder, whether success or fail.
+The next time you download your inbox, you'll want to call @OT_API_VerifyAccountReceipt()@, which uses that last receipt to make sure the server isn't screwing you.
+
+AGAIN: Whenever you download the latest copy of your account balance, or your inbox, or any other such intermediary files, how do you know the server isn't screwing you over by getting you to sign a new balance agreement based on some WRONG balance? Because, you are ALWAYS able to VERIFY those intermediary files against your LAST SIGNED RECEIPT, by calling @OT_API_VerifyAccountReceipt()@. Do you understand how important that is? It should be performed anytime those intermediary files have been downloaded from the server. This receipt is what protects the client from getting SCREWED. (Do you know what it feels like to get screwed?)
+
+--------------------------------------
+
+BOX RECEIPTS: Any of the ledger boxes (Nymbox, Inbox, Outbox) now only contain _abbreviated_ versions of their contents, instead of the full receipts. _(At some point the boxes had gotten too large to download as a single file, so the contents were separated out into individual files.)_ 
+
+Thus, once you download the ledger itself, iterate through it and use @OT_API_DoesBoxReceiptExist@ for each receipt in it. If it doesn't then use @OT_API_getBoxReceipt@ to download it from the server. (Using the normal flush/call/pop pattern to check for success.)
+
+--------------------------------------
+
+*NOTE: The new "Ultra-High-Level API" manages all of this complexity for you! See the scripts/samples folder, as well as the Java code for the Moneychanger test GUI, to see examples of it in action. All of the above gets reduced down to a couple of lines of code!*
+
+--------------------------------------
+
+*Account-to-Account Transfer*
+Call @OT_API_notarizeTransfer()@ to send a transfer from one asset account to another.
+(A _pending transfer_ will go into your outbox, and the recipient's inbox, pending acceptance by the recipient.)
+(FYI, every asset account has its own inbox and outbox for handling pending transactions, as well as receipts.)
+(FYI, every Nym similarly has its own Nymbox, used for receiving messages from other users, and for receiving new transaction numbers from the server.)
+
+--------------------------------------
+
+*Withdraw Voucher*
+A voucher is like a "money order" or "cashier's cheque".  It's a cheque, but drawn on a server account, instead of your own account.
+Withdrawing in voucher form is similar to withdrawing in cash: the server debits your asset account, and then gives you an official cheque.
+
+But with cash, it's automatically saved to your purse, whereas with a voucher, you 
+have to read the voucher out of the server reply, and display it on the screen!
+
+Call @OT_API_FlushMessageBuffer@
+Call @OT_API_withdrawVoucher()@ to send the request to the server. 
+Then, call @OT_API_PopMessageBuffer()@ to retrieve any server reply.
+
+If there is a message from the server in reply, then call 
+@OT_API_Message_GetCommand()@ to verify that it's a reply to the message
+that you sent, and then call @OT_API_Message_GetSuccess()@ to verify whether
+the message successful. 
+
+If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+
+If it was all a success, next call @OT_API_Message_GetLedger()@ to retrieve
+the actual "reply ledger" from the server.
+
+Penultimately, call @OT_API_Ledger_GetTransactionByID()@ and then,
+finally, call @OT_API_Transaction_GetVoucher()@ in order to retrieve
+the voucher cheque itself from the transaction.
+
+---------------
