@@ -112,7 +112,7 @@ User wants to download a currency contract from the server (for a given asset ty
 since this is verified whenever a contract is loaded up.)
 
 *Create a new Asset Account*
-Example in OT Script:
+Example in OT Script, from the "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples folder:
 
 <pre><code>
 
@@ -309,7 +309,7 @@ A _pending transfer_ will go into your outbox, and the recipient's inbox, pendin
 FYI, every asset account has its own inbox and outbox for handling pending transactions, as well as receipts.
 FYI, every Nym similarly has its own Nymbox, used for receiving messages from other users, and for receiving new transaction numbers from the server.
 
-Here is the OT Script implementation of Send Transfer:
+Here is the OT Script implementation of Send Transfer, from the "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples folder:
 
 <pre><code>
 
@@ -398,8 +398,6 @@ Therefore you will call this function once for USD, once for EUR, and once for B
 
 Now that it's all set up, call @OT_API_exchangeBasket()@ to actually message the server and perform the exchange.
 
-If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
-
 **Interesting**: *basket currencies themselves require no more additional system resources than normal currencies!* The magic happens during the exchange process. The server simply stores internal asset accounts for the dollars, euros, and bitcoins (say), and it manages the issuer account for the basket, and it also manages the exchanging in and out, by moving digital assets in or out of the internal backing accounts.  After that point, a basket is just another Asset Type ID, and requires no additional resources.  You can even have baskets made up of other baskets, nested 10 times, and it won't affect the speed of operation of the server!
 
 ------------------------
@@ -407,21 +405,9 @@ If the message was successful, then use @OT_API_Message_GetBalanceAgreementSucce
 *PROCESSING YOUR INBOX*
 
 *Process the Receipts and Pending Transfers in your Inbox*
-Call @OT_API_FlushMessageBuffer@
-Call @OT_API_getInbox()@ to grab the latest inbox from the server. 
-Then, call @OT_API_PopMessageBuffer()@ to retrieve any server reply.
-
-
-You will also probably want to call @OT_API_getAccount@ as well as
-@OT_API_getOutbox@, using the above method, since you need to have
-the latest versions of those files, or your balance agreement will
-be calculated wrong, causing your transaction to fail.
-NOTE: You only have to getOutbox for a brand new account. After that, 
-OT will keep it in sync automatically. But the Account and the Inbox
-need to be downloaded all the time, since they change on server side
-occasionally.
-
-Then call @OT_API_LoadInbox()@ to load the inbox ledger from local storage.
+If you wish, call @OT_API_getInbox()@ to grab the latest inbox from the server. 
+In the high-level API, this is often just automated for you, but nevertheless, 
+check out the dl_acct_files.ot script. See also show_inbox.ot, etc.
  
  During this time, your user has the opportunity to peruse the
  inbox, and to decide which transactions therein he wishes to 
@@ -435,8 +421,9 @@ Use @OT_API_Ledger_GetTransactionByIndex()@ to grab each transaction as you iter
 Next call @OT_API_Transaction_CreateResponse()@ for each transaction in the inbox, to create a response to it, accepting or rejecting it. This function creates the response and adds it to the response ledger.
 Next, call @OT_API_Ledger_FinalizeResponse()@ which will create a _Balance Agreement_ for the ledger.
 Finally, call @OT_API_processInbox()@ to send your message to the server and process the various items.
- 
-If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+(See the accept_inbox.ot script.)
+
+If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ to see just _how_ successful.
 
 ---------------------------------
 
@@ -453,20 +440,18 @@ If the message was successful, then use @OT_API_Message_GetBalanceAgreementSucce
 
 *Issue a [[Market|Markets]] Offer*
 
-Clear the reply buffer:  Call @OT_API_FlushMessageBuffer@.
 Call this function: @OT_API_issueMarketOffer()@
-Server replies with FAILURE/SUCCESS...
-Use @OT_API_PopMessageBuffer()@ to grab a copy of the server reply.
-Call @OT_API_Message_GetCommand@ to verify it's the correct one. (There may be multiple replies in the buffer, but probably not, since we FLUSHED it before sending the message...)
+(That's the low-level one. See create_offer.ot script for the high-level version.)
 Call @OT_API_Message_GetSuccess@ to find out if the message was a SUCCESS or FAILURE.
 If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+See the OTScript and Java versions of these calls.
 
 Once an offer goes onto the market, multiple trades may occur between it and the other offers on the market.
 (According to the rules in the offers.) Receipts will process into the respective parties' inboxes after each trade.
 
 *Cancel a Market Offer*
-Use @OT_API_cancelNymMarketOffer@ to remove an offer from a market. Use Flush / Pop / GetSuccess as above, to see if your call was a success.
-If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+Use @OT_API_cancelNymMarketOffer@ to remove an offer from a market.
+If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@
 
 *Retrieving Market Data from OT Server:*
 @OT_API_getMarketList@ retrieves a list of all the markets available on a specific server, and details for each market. If the server call is a success, the data will be retrieved from the OT server, and written to local storage using the OT Storage API, at this path or key (inside your data_folder location): @markets/SERVER_ID/market_data.bin@
