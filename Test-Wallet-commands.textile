@@ -1,15 +1,19 @@
 To get started, see the [[Install]] page, then come here.
 
 To get started _coding_, see the [[Use Cases]], and the [[OT API|API]].
-(The use cases on this page are available through the API.)
+(The use cases on this page are available through the high-level API.)
 
 If you prefer a GUI client, check out "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki
+
+Warning: The below notes are not relevant to you unless you plan on doing low-level OT work! Otherwise use the resources listed above. The "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples are particularly good. (Moneychanger is a GUI that implements the same use cases, except in Java.)
 
 ============================================================
 
 **NOTE: The below command line instructions are probably too low-level for your tastes.**
 
 **Instead, recommend you start with the higher-level** "sample scripts.":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples/
+
+**This OT CLI is the command-line equivalent of the OT LOW LEVEL API. It includes no built-in synchronization, retries, timeouts, downloads, etc. Experts only!**
 
 ```
 OT CLI Usage:  
@@ -191,5 +195,4 @@ connect      - Connect to the first server on the wallet's list.
 2            - Sends a deliberately-malformed command to the server.
 3            - Sends a signed XML message in the payload, but with no
                 XML requests.
-
 
