@@ -1,4 +1,4 @@
-See the [[Use Cases]] for descriptions of how these API functions can be used. For examples, check out the [[Moneychanger GUI|https://github.com/FellowTraveler/Moneychanger]] (it's in Java.)
+See the [[sample scripts|https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples]] to see how the **high-level API** can be used in **OT scripts.** For examples in **Java**, check out the [[Moneychanger GUI|https://github.com/FellowTraveler/Moneychanger]]
 Also see the [[Install Instructions|Install]] as well as the [[Test Wallet commands]] 
 for corollary info.
 
@@ -8,25 +8,27 @@ wrappers. Thus, these functions are available in [[Clojure|https://github.com/jo
 
 ------------------
 
-Integers are passed as int, boolean parameters are passed as int (0 or 1),
-and everything else is passed as a string, including IDs, long integers,
-and even objects. The idea is to make things easy for the cross-platform nature
-of the API. There are descriptive notes for each function below.
+Int and Bool are passed as int.
+Long integers are passed as a string.
+IDs are passed as a string.
+Contracts, obviously, are passed as a string.
+OT objects are passed as string.
+The idea is to make things easy for the cross-platform nature of the API.
 
 -------------------------
 
-To use this API in a C program, include "OTAPI.h" and link to libOTAPI.so.
-(All of the API files are located in the testwallet folder.) 
+To use this API in a C program, include "OTAPI.h" and link to libot.so.
 You'll also want a copy of OTAPI_funcdef.h, but you don't need to include it anywhere.
 
 -------------------------
 
 **For other languages,** use OTAPI.java, OTAPI.pm, OTAPI.py, and so on, for
 each language.
-See [[API-Readme.txt|https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/API-README.txt]] for instructions on building for your language.
 
 If you want a high level interface in C++, include OpenTransactions.h instead
 of OTAPI.h (the interface will be a C++ class instead of C functions.)
+
+You can also use OTAPI_Wrapper.h (which is what OT script uses.)
 
 -----------------------------
 
@@ -39,10 +41,6 @@ also posted some information on the OT [[Messaging]] protocol.
 
 I hope to have all of the classes documented on this Wiki or somewhere soon, but in
 the meantime, the notes provided here should be a great help to developers...
-
-**NOTE: The below is in C.**
-If you prefer to see the wrapper in your language, [Java](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.java), [PHP](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.php), [Perl](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.pm), [Python](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapi.py), [C-Sharp](https://github.com/FellowTraveler/Open-Transactions/blob/master/testwallet/otapiPINVOKE.cs), etc.
-**You'll still need to refer to the comments on *THIS PAGE*, since those wrappers are auto-generated.**
 
 ```cpp
 
@@ -178,7 +176,7 @@ const char * OT_API_Decode(const char * szEncoded, int bLineBreaks); // bLineBre
 
 
 // --------------------------------------------------------------------
-/** OT-ENCRYPT a plaintext string.
+/** OT-ENCRYPT a plaintext string.  (ASYMMETRIC)
  
  const char * OT_API_Encrypt(const char * RECIPIENT_NYM_ID, const char * szPlaintext);
  
@@ -200,7 +198,7 @@ const char * OT_API_Encrypt(const char * RECIPIENT_NYM_ID, const char * szPlaint
 
 
 // --------------------------------------------------------------------
-/** OT-DECRYPT an OT-encrypted string back to plaintext.
+/** OT-DECRYPT an OT-encrypted string back to plaintext. (ASYMMETRIC)
  
  const char * OT_API_Decrypt(const char * RECIPIENT_NYM_ID, const char * szCiphertext);
  
@@ -222,8 +220,15 @@ const char * OT_API_Encrypt(const char * RECIPIENT_NYM_ID, const char * szPlaint
 const char * OT_API_Decrypt(const char * RECIPIENT_NYM_ID, const char * szCiphertext);
 
 
+// --------------------------------------------------------------------
 
+// Generates a new symmetric key, based on a passphrase,
+// and returns it (or NULL.)
+//
+const char * OT_API_CreateSymmetricKey();
 
+const char * OT_API_SymmetricEncrypt(const char * SYMMETRIC_KEY, const char * PLAINTEXT);
+const char * OT_API_SymmetricDecrypt(const char * SYMMETRIC_KEY, const char * CIPHERTEXT_ENVELOPE);
 
 
 // --------------------------------------------------------------------
@@ -326,11 +331,101 @@ int OT_API_PopMemlogBack(); // actually returns OT_BOOL
 const char * OT_API_CreateNym(int nKeySize); // must be 1024, 2048, 4096, or 8192 
 
 
+// Creates a contract based on the contents passed in, 
+// then sets the contract key based on the NymID,
+// and signs it with that Nym.
+// This function will also ADD the contract to the wallet.
+// Returns: the new contract ID, or NULL if failure.
+//
+const char * OT_API_CreateServerContract( const char * NYM_ID, const char * szXMLcontents );
+const char * OT_API_CreateAssetContract ( const char * NYM_ID, const char * szXMLcontents );
+
+// Use these below functions to get the new contract ITSELF, using its ID
+// that was returned by the above two functions:
+//
+//const char * OT_API_GetServer_Contract(const char * SERVER_ID); // Return's Server's contract (based on server ID)
+//const char * OT_API_GetAssetType_Contract(const char * ASSET_TYPE_ID); // Returns currency contract based on Asset Type ID
+
+/*
+ ---------------------------------
+ 
+ ASSET CONTRACTS will want to make sure they put something like this at the top:
+ 
+ <?xml version="1.0"?>
+ <digitalAssetContract version="1.0">
+ 
+ <entity shortname="Just testing" 
+  longname="I need user feedback to help design the contract tags the server must support..." 
+  email="F3llowTraveler (at)  gmail.com"/>
+ 
+ <issue company="Chuck-E-Cheese, Inc" 
+  email="games@chuckecheese.com"
+  contractUrl="https://chuckecheese.com/games/contract/"
+  type="currency"/>
+ 
+ <currency name="game tokens" tla="TOKEN" symbol="tks" type="decimal" factor="1" decimal_power="0" fraction="mg"/>
+ 
+ ---------------------------------
+ 
+ SERVER CONTRACTS will want to make sure they put something like this at the top:
+ 
+ <?xml version="1.0"?>
+ <notaryProviderContract version="1.0">
+ 
+ <entity shortname="Transactions.com" 
+  longname="Transactions.com, LLC" 
+  email="serverfarm@cloudcomputing.com"
+  serverURL="https://transactions.com/vers/1/"/>
+ 
+ <notaryServer hostname="localhost" 
+  port="7085"
+  URL="https://transactions.com/vers/1/" />
+
+ ---------------------------------
+
+ 
+ NEITHER has to worry about THIS, which is added automatically:
+ 
+ 
+ <key name="contract">
+ - -----BEGIN CERTIFICATE-----
+ MIICZjCCAc+gAwIBAgIJAO14L19TJgzcMA0GCSqGSIb3DQEBBQUAMFcxCzAJBgNV
+ BAYTAlVTMREwDwYDVQQIEwhWaXJnaW5pYTEQMA4GA1UEBxMHRmFpcmZheDERMA8G
+ A1UEChMIWm9yay5vcmcxEDAOBgNVBAMTB1Jvb3QgQ0EwHhcNMTAwOTI5MDUyMzAx
+ WhcNMjAwOTI2MDUyMzAxWjBeMQswCQYDVQQGEwJVUzERMA8GA1UECBMIVmlyZ2lu
+ aWExEDAOBgNVBAcTB0ZhaXJmYXgxETAPBgNVBAoTCFpvcmsub3JnMRcwFQYDVQQD
+ Ew5zaGVsbC56b3JrLm9yZzCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA3vD9
+ fO4ov4854L8wXrgfv2tltDz0ieVrTNSLuy1xuQyb//+MwZ0EYwu8jMMQrqbUaYG6
+ y8zJu32yBKrBNPPwJ+fJE+tfgVg860dGVbwMd4KhpkKtppJXmZaGqLqvELaXa4Uw
+ 9N3qg/faj0NMEDIBhv/tD/B5U65vH+U0JlRJ07kCAwEAAaMzMDEwCQYDVR0TBAIw
+ ADAkBgNVHREEHTAbgg5zaGVsbC56b3JrLm9yZ4IJbG9jYWxob3N0MA0GCSqGSIb3
+ DQEBBQUAA4GBALLXPa/naWsiXsw0JwlSiG7aOmvMF2romUkcr6uObhN7sghd38M0
+ l2kKTiptnA8txrri8RhqmQgOgiyKFCKBkxY7/XGot62cE8Y1+lqGXlhu2UHm6NjA
+ pRKvng75J2HTjmmsbCHy+nexn4t44wssfPYlGPD8sGwmO24u9tRfdzJE
+ - -----END CERTIFICATE-----
+ </key>
+
+ */
 
 
 
+/*
+ const char * OT_API_Contract_AddTag(const char * NYM_ID,       const char * THE_CONTRACT,
+                                     const char * TAG_NAME,     const char * SUBTAG_NAME, 
+                                     const char * SUBTAG_VALUE, const char * TAG_VALUE); 
+ key        == TAG_NAME
+ name       == SUBTAG_NAME
+ "contract" == SUBTAG_VALUE
+ <the cert> == TAG_VALUE
+ 
+ */
+
+
+
+                                    
 // --------------------------------------------------
-/// ADD SERVER CONTRACT
+/// ADD SERVER CONTRACT (to wallet)
+//
 /// If you have a server contract that you'd like to add 
 /// to your wallet, call this function.
 ///
@@ -339,9 +434,9 @@ int OT_API_AddServerContract(const char * szContract); // returns OT_TRUE (1) or
 
 
 
-
 // --------------------------------------------------
-/// ADD ASSET CONTRACT
+/// ADD ASSET CONTRACT (to wallet)
+//
 /// If you have an asset contract that you'd like to add 
 /// to your wallet, call this function.
 ///
@@ -368,12 +463,14 @@ int OT_API_GetNymCount(void);
 
 const char * OT_API_GetServer_ID(int nIndex); // based on Index (above 4 functions) this returns the Server's ID
 const char * OT_API_GetServer_Name(const char * SERVER_ID); // Return's Server's name (based on server ID)
+const char * OT_API_GetServer_Contract(const char * SERVER_ID); // Return's Server's contract (based on server ID)
 
 
 
 
 const char * OT_API_GetAssetType_ID(int nIndex); // returns Asset Type ID (based on index from GetAssetTypeCount)
 const char * OT_API_GetAssetType_Name(const char * ASSET_TYPE_ID); // Returns asset type name based on Asset Type ID
+const char * OT_API_GetAssetType_Contract(const char * ASSET_TYPE_ID); // Returns currency contract based on Asset Type ID
 
 
 
@@ -1341,6 +1438,18 @@ const char * OT_API_Transaction_GetType(const char * SERVER_ID,
 										const char * USER_ID,
 										const char * ACCOUNT_ID,
 										const char * THE_TRANSACTION);
+
+
+// Transactions do not have request numbers. However, if you have a replyNotice
+// in your Nymbox, which is an OTTransaction object, it will CONTAIN a server
+// reply to some previous message. This function will only work on a replyNotice,
+// and it returns the actual request number of the server reply inside that notice.
+// Used for calling OT_API_HaveAlreadySeenReply() in order to see if we've already
+// processed the reply for that message.
+//
+const char * OT_API_ReplyNotice_GetRequestNum(const char * SERVER_ID,
+                                              const char * USER_ID,
+                                              const char * THE_TRANSACTION);
 
 
 
@@ -2455,6 +2564,29 @@ const char * OT_API_Nymbox_GetReplyNotice(const char * SERVER_ID,
                                           const char * REQUEST_NUMBER); // returns replyNotice transaction by requestNumber.
 
 
+// If the client-side has ALREADY seen the server's reply to a specific
+// request number, he stores that number in a list which can be queried
+// using this function.  A copy of that list is sent with nearly every request
+// message sent to the server.  This way the server can see which replies you
+// have already received. The server will mirror every number it sees (it sends
+// its own list in all its replies.) Whenever you see a number mirrored in the
+// server's reply, that means the server now knows you got its original reply
+// (the one referenced by the number) and the server removed any replyNotice
+// of that from your Nymbox (so you don't have to download it.) Basically that
+// means you can go ahead and remove it from your list, and once you do, the server
+// will remove its matching copy as well.
+// When you are downloading your box receipts, you can skip any receipts where
+// you have ALREADY seen the reply. So you can use this function to see if you already
+// saw it, and if you did, then you can skip downloading that box receipt.
+// Warning: this function isn't "perfect", in the sense that it cannot tell you definitively
+// whether you have actually seen a server reply, but it CAN tell you if you have seen
+// one until it finishes the above-described protocol (it will work in that way, which is
+// how it was intended.) But after that, it will no longer know if you got the reply since
+// it has removed it from its list.
+// returns OT_BOOL.
+int OT_API_HaveAlreadySeenReply(const char * SERVER_ID,
+                                const char * USER_ID,
+                                const char * REQUEST_NUMBER); // returns OT_BOOL
 
 /// The Nymbox/Inbox/Outbox only contain abbreviated receipts, with a hash for zero-knowledge
 /// proof of the entire receipt. (Messages were getting too big, it couldn't be helped. Sorry.)
@@ -3087,13 +3219,9 @@ int OT_API_ProcessSockets(void);	// Not necessary in ZMQ mode.
 
 
 
-
-
-
 ```
 
 
 * [[Read about cheques.|Sample Cheque]]
 * [[Read about cash.|Sample Cash]]
-
 
