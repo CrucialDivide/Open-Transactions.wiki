@@ -37,10 +37,15 @@ NUMBERED ACCOUNTS / SIGNED RECEIPTS
 
 CRYPTO UTILITY CLASSES
 *OTEnvelope* -- Encrypts/decrypts a piece of data (usually an OTASCIIArmor) using a Nym's private and public keys.
-*OTAsymmetricKey* -- An OTPseudonym has several of these.
+*OTPassword* -- OT is endeavoring to use secure password storage in RAM.
+*OTSymmetricKey* -- For password-based crypto.
+*OTAsymmetricKey* -- An OTPseudonym has a public/private key pair.
 *OTSignature* -- An OTContract has a list of these.
 *OTASCIIArmor* -- Takes string or binary data, and then packs it, compresses it, base-64 encodes it, and returns as a base64-encoded string. Derived from OTString.
 *OTSignedFile* -- Uses a Nym to sign any content, and then stores it as an OT contract, including the file path information inside the contract as well.
+*OTMasterKey* -- The private keys of the Nyms in the wallet are encrypted to the master key (as their "passphrase".) The master key itself is randomly generated and then kept encrypted to a symmetric key from a key derivation algorithm (from the user's passphrase.) It uses threads to erase the cleartext portion of the master key after X seconds have passed. The user will be forced to enter his passphrase again after X seconds.
+
+We will endeavor to use standard protected memory APIs (such as those in Windows) and authentication agents (such as gpg-agent and ssh-agent.) We will endeavor to use our own crypto as a separate layer, wherever possible. We will endeavor to use random memory layout, and code obfuscation, stack smashing protection, static and dynamic analysis, clean out the buffer overflows etc. Security never stops!
 
 CLIENT
 *OTClient* -- The primary class on the client side.
@@ -62,4 +67,4 @@ BASIC DATA TYPES
 *OTData* -- The base class for binary data in OT. (Like OTString, except for binary data.)
 *OTIdentifier* -- A 256-bit hash, usually of a public key or a contract, displayed as Base62. (The Nym's ID is a hash of his public key. An Asset Type's ID is the hash of its asset contract. The Server ID is a hash of the server contract. Etc.)
 *OTString* -- The basic string class for OT. (In the C++ language, the standard classes aren't meant to be used as "first class" classes, but need to be wrapped. OTString is built around its interface with other classes in the OT library, and it is easy to swap the internal string code later, without impacting anything else.)
-*OTStringXML* -- Derived from OTString. Used in conjunction with the XML library that OT currently uses for its XML contracts.
+*OTStringXML* -- Derived from OTString. Used in conjunction with the XML library that OT currently uses for its XML contracts. (irrxml.)
