@@ -125,3 +125,189 @@ finally, call @OT_API_Transaction_GetVoucher()@ in order to retrieve
 the voucher cheque itself from the transaction.
 
 ---------------
+
+
+*BASKET CURRENCIES*
+
+*Create a new Basket Currency*
+First, invent the basket in your head. Give it name: _"Clams."_
+Next, give it a ratio in terms of other existing currencies:  _"10 Clams equals a basket of 5 dollars, 3 Euro, and 20 Bitcoin"_
+Call @OT_API_GenerateBasketCreation()@ to begin creating the basket. The _"10 Clams"_ from above is set here.
+Next, call @OT_API_AddBasketCreationItem()@ for EACH currency in the basket. In the above example, I would call this function 3 times, in order to set the _"5 dollars"_ the _"3 Euro"_ and the _"20 Bitcoin"_ from above.
+Now that the basket has been defined, call @OT_API_issueBasket()@ to actually create the basket currency on the server.
+(Now you have created a new asset type--a basket--which the server will control. Any user may now create accounts using this type!  And from there, they can write cheques, withdraw cash, trade on markets, etc. the same as with any other asset type.)
+
+
+*Exchange Digital Assets in/out of a Basket Currency (from your Asset Accounts)*
+First, call @OT_API_GenerateBasketExchange()@ to setup the exchange. You'll need to know the basket's asset type, and you'll need to have an existing asset account of that type. You will also set the "transfer multiple" in that call. 
+What's the transfer multiple? Remember the ratio above: "10 Clams equals a basket of 5 dollars, 3 Euro, and 20 Bitcoin" 
+
+Here are examples of the transfer multiple:
+"10 Clams ==    5 USD,   3 EUR,   20 BIT" (Transfer multiple: 1)
+"20 Clams ==  10 USD,   6 EUR,   40 BIT" (Transfer multiple: 2)
+"30 Clams ==  15 USD,   9 EUR,   60 BIT" (Transfer multiple: 3)
+"40 Clams ==  20 USD, 12 EUR,   80 BIT" (Transfer multiple: 4)
+"50 Clams ==  25 USD, 15 EUR, 100 BIT" (Transfer multiple: 5)
+
+Next, call @OT_API_AddBasketExchangeItem()@ for each currency type in the basket. You will need to to pass the asset account ID for an existing asset account, for each currency type (since you are converting in or out, from your basket account, to your asset accounts.)
+Therefore you will call this function once for USD, once for EUR, and once for BIT, in that example, passing in your USD asset acct ID, your EUR asset acct ID, and your Bitcoin asset account ID.
+
+Now that it's all set up, call @OT_API_exchangeBasket()@ to actually message the server and perform the exchange.
+
+If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+
+**Interesting**: *basket currencies themselves require no more additional system resources than normal currencies!* The magic happens during the exchange process. The server simply stores internal asset accounts for the dollars, euros, and bitcoins (say), and it manages the issuer account for the basket, and it also manages the exchanging in and out, by moving digital assets in or out of the internal backing accounts.  After that point, a basket is just another Asset Type ID, and requires no additional resources.  You can even have baskets made up of other baskets, nested 10 times, and it won't affect the speed of operation of the server!
+
+------------------------
+
+*PROCESSING YOUR INBOX*
+
+*Process the Receipts and Pending Transfers in your Inbox*
+Call @OT_API_FlushMessageBuffer@
+Call @OT_API_getInbox()@ to grab the latest inbox from the server. 
+Then, call @OT_API_PopMessageBuffer()@ to retrieve any server reply.
+
+
+You will also probably want to call @OT_API_getAccount@ as well as
+@OT_API_getOutbox@, using the above method, since you need to have
+the latest versions of those files, or your balance agreement will
+be calculated wrong, causing your transaction to fail.
+NOTE: You only have to getOutbox for a brand new account. After that, 
+OT will keep it in sync automatically. But the Account and the Inbox
+need to be downloaded all the time, since they change on server side
+occasionally.
+
+Then call @OT_API_LoadInbox()@ to load the inbox ledger from local storage.
+ 
+ During this time, your user has the opportunity to peruse the
+ inbox, and to decide which transactions therein he wishes to 
+ accept or reject. Usually the inbox is display on the screen,
+ then the user selects various items to accept or reject, and
+ then the user clicks "Process Inbox" and then you do this:
+ 
+Then call @OT_API_Ledger_CreateResponse()@ in order to create a 'response' ledger for that inbox, which will be sent to the server to signal your responses to the various inbox transactions.
+Then call @OT_API_Ledger_GetCount()@ (pass it the inbox) to find out how many transactions are inside of it.  Use that count to LOOP through them...
+Use @OT_API_Ledger_GetTransactionByIndex()@ to grab each transaction as you iterate through the inbox. (There are various introspection functions you can use in the API here if you wish to display the inbox items on the screen for the user...) 
+Next call @OT_API_Transaction_CreateResponse()@ for each transaction in the inbox, to create a response to it, accepting or rejecting it. This function creates the response and adds it to the response ledger.
+Next, call @OT_API_Ledger_FinalizeResponse()@ which will create a _Balance Agreement_ for the ledger.
+Finally, call @OT_API_processInbox()@ to send your message to the server and process the various items.
+ 
+If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+
+---------------------------------
+
+*MARKETS and PAYMENT PLANS*
+
+*Setup a Payment Plan*
+The Merchant draws up the Payment Plan using @OT_API_ProposePaymentPlan@
+Then he sends it to the Customer, who calls @OT_API_ConfirmPaymentPlan@
+The Customer's wallet activates the payment plan by sending it to the server using this function: @OT_API_depositPaymentPlan()@
+(Receipts will process into the respective parties' inboxes.)
+Use OT_API_cancelCronItem() to cancel any payment plan (or market offer.)
+
+If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+
+*Issue a [[Market|Markets]] Offer*
+
+Clear the reply buffer:  Call @OT_API_FlushMessageBuffer@.
+Call this function: @OT_API_issueMarketOffer()@
+Server replies with FAILURE/SUCCESS...
+Use @OT_API_PopMessageBuffer()@ to grab a copy of the server reply.
+Call @OT_API_Message_GetCommand@ to verify it's the correct one. (There may be multiple replies in the buffer, but probably not, since we FLUSHED it before sending the message...)
+Call @OT_API_Message_GetSuccess@ to find out if the message was a SUCCESS or FAILURE.
+If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+
+Once an offer goes onto the market, multiple trades may occur between it and the other offers on the market.
+(According to the rules in the offers.) Receipts will process into the respective parties' inboxes after each trade.
+
+*Cancel a Market Offer*
+Use @OT_API_cancelNymMarketOffer@ to remove an offer from a market. Use Flush / Pop / GetSuccess as above, to see if your call was a success.
+If the message was successful, then use @OT_API_Message_GetBalanceAgreementSuccess()@ and @OT_API_Message_GetTransactionSuccess()@ as described above in the _deposit cash_ instructions.
+
+*Retrieving Market Data from OT Server:*
+@OT_API_getMarketList@ retrieves a list of all the markets available on a specific server, and details for each market. If the server call is a success, the data will be retrieved from the OT server, and written to local storage using the OT Storage API, at this path or key (inside your data_folder location): @markets/SERVER_ID/market_data.bin@
+If you want to verify whether the data is now available in local storage (after a successful call to getMarketList), your code would look like this: 
+@if (otapi.Exists("markets", serverID, "market_data.bin")) bFoundFile = true;@
+
+Here is some Java code that reads the market list object from local storage, assuming bFoundFile is true:
+
+```Java
+	MarketList marketList = null;
+	Storable storable = null;
+
+	if (otapi.Exists("markets", serverID, "market_data.bin")) 
+	{
+		storable =
+			otapi.QueryObject(StoredObjectType.STORED_OBJ_MARKET_LIST,
+				"markets", serverID, "market_data.bin");
+		if (storable==null)
+			return null;
+            marketList = MarketList.ot_dynamic_cast(storable);
+        }
+```
+
+Once you have the market list, here is some sample Java code to read the details of an individual market from that list:
+
+```Java
+public static Object getMarketDetails(String marketID)
+{
+	MarketList marketList = Utility.getMarketList();
+
+	if (marketList == null) 
+	{
+		return null;
+	}
+
+	for (int i=0; i < marketList.GetMarketDataCount(); i++)
+	{
+		MarketData marketData = marketList.GetMarketData(i);
+
+		if (marketData == null)
+			continue;
+
+		String [] row = new String[2];
+
+		if (marketID.equals(marketData.getMarket_id())) 
+		{
+			String[] data = new String[2];
+			marketData.getLast_sale_price();
+			marketData.getCurrent_ask();
+			
+			// Etc!! This is where you get the market details.
+		}
+	}
+
+	// return custom object here (row/data or whatever), or null if failure..
+	return null;
+}
+
+```
+
+@OT_API_getMarketOffers@ retrieves publicly-available info for all offers on a specific market, up until maximum depth, and saves the data here: @markets/SERVER_ID/offers/MARKET_ID.bin@
+
+(See testwallet/OTAPI.i for ALL DATA OBJECTS that are used in local storage, including market offers, recent trades, etc. See the code above for a sample on how those data objects are used.)
+
+@OT_API_getMarketRecentTrades@: Retrieves all recent trades on a market (up until maximum depth), and stores them here: @markets/SERVER_ID/recent/MARKET_ID.bin@
+
+To retrieve the offers that a specific Nym has out on the market, use: @OT_API_getNym_MarketOffers@
+This _getNym_MarketOffers_ data is _private_ and thus a lot more detailed than what's retrieved via @OT_API_Market_GetOffers@, which is more meant for public use. 
+After a successful retrieval, you can load the data from this location: @nyms/SERVER_ID/offers/NYM_ID.bin@
+
+If you want to see the Nym's private list of his *completed trades*, the path to load it from is here:
+@nyms/trades/SERVER_ID/NYM_ID@
+There is no need to send a server message in this last case--just read the data from local storage directly. (When market trading receipts are accepted and cleared out of your inbox, this is where they will go. So there's no need to download them, since they were already downloaded through your inbox previously.)
+As before, the appropriate data object can be found in testwallet/OTAPI.i along with all the others.
+
+----------------------
+
+I will be very responsive to developer needs and questions regarding the OT API,
+so I encourage you to play with the software and contact me anytime.
+
+See also:
+[[The OT API|API]]
+[[Installation|Install]]
+[[Test Wallet commands]]
+
+[[The OT C++ class library|List of Classes]]
+
+*Diagrams:*  *[[Architecture Overview|http://billstclair.com/ot/ot-diagram.jpg]]*, *[[Fully-Anonymous|http://billstclair.com/ot/OT-Anon-CashOnly.jpg]]* (cash only), and *[[Pseudo-Anonymous|http://billstclair.com/ot/OT-Pseudonym-Instruments.jpg]]* (using accounts).
