@@ -1,4 +1,4 @@
-See the [[sample scripts|https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples]] to see how the **high-level API** can be used in **OT scripts.** For examples in **Java**, check out the [[Moneychanger GUI|https://github.com/FellowTraveler/Moneychanger]]
+See the [[sample scripts|https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples]] to see how the **new, high-level API** can be used in **OT scripts.** For examples in **Java**, check out the [[Moneychanger GUI|https://github.com/FellowTraveler/Moneychanger]]
 Also see the [[Install Instructions|Install]] as well as the [[Test Wallet commands]] 
 for corollary info.
 
