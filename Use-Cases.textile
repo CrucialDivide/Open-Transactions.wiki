@@ -299,7 +299,6 @@ public boolean depositCash(String serverID, String nymID, String accountID, Stri
 --------------------------------------
 
 Note about local storage: Usually whenever something important is downloaded from the server, the OT API will save it automatically to the default storage context, and you can then load it up using another API call. This is usually the most convenient way to do things.
-_You also have the option to dig the data out of the server reply yourself, as shown above, by popping it from the reply buffer._ (Those replies are always accumulating in the buffer, until you pop/flush them out.) There are various API calls for introspection on the messages, they usually start with @OT_API_Message_@.
 
 --------------------------------------
 
