@@ -5,6 +5,7 @@ In the meantime, be sure to read the [[detailed notes on the API|API]] and the [
 
 USER / PSEUDONYM 
 *OTPseudonym* -- Primarily a key pair. (Public/private keys.) Used as an identity; also manages lists of request numbers and transaction numbers for that identity on various OT servers. Often used for signing and verifying signatures on contracts. _A pseudonym may have many asset accounts. A pseudonym may be registered on multiple servers._
+*OTIdentifier* -- A 256-bit hash, usually of a public key or a contract, displayed as Base62. (The Nym's ID is a hash of his public key. An Asset Type's ID is the hash of its asset contract. The Server ID is a hash of the server contract. Etc.)
 
 CONTRACTS / INSTRUMENTS
 *OTContract* -- Most other classes are derived from this one. Contains the actual XML contents, as well as various data values that were loaded from those contents, including public keys. Also contains a list of signatures.
@@ -66,6 +67,5 @@ FOR THE PROTOCOL
 
 BASIC DATA TYPES
 *OTData* -- The base class for binary data in OT. (Like OTString, except for binary data.)
-*OTIdentifier* -- A 256-bit hash, usually of a public key or a contract, displayed as Base62. (The Nym's ID is a hash of his public key. An Asset Type's ID is the hash of its asset contract. The Server ID is a hash of the server contract. Etc.)
 *OTString* -- The basic string class for OT. (In the C++ language, the standard classes aren't meant to be used as "first class" classes, but need to be wrapped. OTString is built around its interface with other classes in the OT library, and it is easy to swap the internal string code later, without impacting anything else.)
 *OTStringXML* -- Derived from OTString. Used in conjunction with the XML library that OT currently uses for its XML contracts. (irrxml.)
