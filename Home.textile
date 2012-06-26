@@ -50,7 +50,8 @@ IRC: #opentransactions at irc.freenode.net
   * The [[markets|Markets]] on Open-Transactions support _market orders, limit orders, fill-or-kill orders, day orders, stop orders, and stop limits_, just like trading on a real market.
   * **Basket currencies** are also supported, as well as payment plans (recurring payments.)
   * NEW: [[Smart Contracts]]: Multi-party agreements with scriptable clauses... including hooks, callbacks, internal state, etc.
-  * NEW: [[Client-side scripting]]:  @#!/usr/local/bin/ot --script@
+  * NEW: [[Client-side scripting]]:  @#!/usr/bin/env ot@
+    The entire (mostly) high and low level OT API is available within your scripts.
 
 -------------------------------------
 
@@ -136,4 +137,3 @@ The server itself is a [[transaction processor|Transactions]] in the cypherpunk 
 The intention is for this software to be integrated as many places as possible... Games, digital cash wallets, distributed data stores, secure voip apps, anonymous bit torrent networks, mixnets, remailers, nym servers, etc. There are many other potential uses.
 
 This product includes software developed by Ben Laurie for use in the Lucre project.
-
