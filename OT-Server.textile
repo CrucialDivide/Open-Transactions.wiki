@@ -1,24 +1,22 @@
-After you @make install@, the OT Server will be named @ot_server@ and most likely will be located in @/usr/local/bin@
+After you @make install@, the OT Server will be named @otserver@ and most likely will be located in @/usr/local/bin@
 
-You can probably run it simply by typing: @ot_server@
+You can probably run it simply by typing: @otserver@
 
 ------------------------------------
 
-Before installation, the OT Server binary is named: @Open-Transactions/transaction/transaction.exe@
-
 @make install@ creates the @~/.ot@ folder, including the server's folder: @~/.ot/server_data@
-(That is where the ot_server will look, by default, to load its data. You can configure that location in @~/.ot/ot_init.cfg@.)
+(That is where the otserver will look, by default, to load its data. You can configure that location in @~/.ot/ot_init.cfg@.)
 The main datafile is: @~/.ot/server_data/notaryServer.xml@
 
 When you first start playing with OT, be sure to keep an eye on the server output while you are running your client, so you can see what is happening on the server side.
 
 ------------------------------------
 
-See the transaction/OTServer.h and transaction/OTServer.cpp files for the bulk of the server code.
+See the include/otserver/OTServer.h and src/otserver/OTServer.cpp files for the bulk of the server code.
 
 ------------------------------------
 
 *See also:*
 The [[OT Test GUI|TestGUI]]
-The [[command line test wallet|Test Wallet commands]]
+The [[command line test wallet|opentxs]]
 The [[OT API|API]] and [[Use Cases]].
