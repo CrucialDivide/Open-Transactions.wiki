@@ -2,15 +2,16 @@ Open-Transactions comes with a server, [otserver](OT-Server), and a low-level, c
 
 There is also a high-level command-line client, called **opentxs**, which is actually an OT Script, which is loaded up and executed by the **ot** low-level CLI.
 
-_Can you please sum up, in a single sentence, the primary difference between the low-level_ **ot** _CLI and the high-level_ **opentxs** _CLI?_
+_QUESTION: Can you please sum up, in a single sentence, the primary difference between the low-level_ **ot** _CLI and the high-level_ **opentxs** _CLI?_
 
-Certainly: If you type "ot -w" (withdraw) then the _low-level ot client_ will send a "withdraw" request to the OT server. **In contrast to that,** if you type "opentxs withdraw" then the _high-level opentxs client_ will send a "withdraw" request to the OT server, checking first to make sure it has enough transaction numbers to perform the withdrawal, and downloading more if it does not. Then it will listen for the server reply. If there is any error, it will time-out and then retry several times. It will handle failures (re-trying) and it will harvest back any unused transaction numbers from failed messages. It will automatically download the inbox, outbox, etc as necessary, as well as any new receipts, using hashes to avoid downloading any file that has, for example, already been downloaded. Then it returns success, failure, or error. (The low-level CLI and API would expect you to do all that by hand...)
+**ANSWER:** If you type "ot -w" (withdraw) then the _low-level ot client_ will send a "withdraw" request to the OT server. 
+**In contrast to that,** if you type "opentxs withdraw" then the _high-level opentxs client_ will send a "withdraw" request to the OT server, checking first to make sure it has enough transaction numbers to perform the withdrawal, and downloading more if it does not. Then it will listen for the server reply. If there is any error, it will time-out and then retry several times. It will handle failures (re-trying) and it will harvest back any unused transaction numbers from failed messages. It will automatically download the inbox, outbox, etc as necessary, as well as any new receipts, using hashes to avoid downloading any file that has, for example, already been downloaded. Then it returns success, failure, or error. (The low-level CLI and API would expect you to do all that by hand...)
 
 _As you can see, the high-level CLI, like the [high-level API](Use-Cases) is much more easy to use, and basically automates all of the complexity of OT. Whereas the low-level CLI, similar to the [low-level API](API), is "experts only" and you probably don't even want to mess with it at all._
 
 Here is the output from running "opentxs help" using the high-level CLI:
 
-`
+```
 
 > opentxs help
 
@@ -76,4 +77,4 @@ verifysig	verify a signature on a contract.
 voucher		withdraw a voucher (cashier's cheque).
 withdraw	withdraw cash. (From acct on server into local purse.)
 
-`
+```
