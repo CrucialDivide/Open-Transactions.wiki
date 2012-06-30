@@ -1,4 +1,4 @@
-_You probably will prefer the high-level CLI which, like the "high-level API":Use-Cases is much more easy to use, and basically automates all of the complexity of OT. Whereas the low-level CLI described on this page, similar to the "low-level API":API, is "experts only" and you probably don't even want to mess with it at all._
+_You probably will prefer the "high-level CLI":opentxs which, like the "high-level API":Use-Cases is much more easy to use, and basically automates all of the complexity of OT. Whereas the low-level CLI described on this page, similar to the "low-level API":API, is "experts only" and you probably don't even want to mess with it at all._
 
 Warning: The below notes are not relevant to you unless you plan on doing low-level OT work! Otherwise use the high-level command-line interface, "opentxs.":opentxs The "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples are particularly good.
 
