@@ -1,6 +1,6 @@
 NOTE: This page describes the low-level API.
 
-===> If you prefer to see the **new, high-level API,** here are a series of [[sample scripts|https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples]] in **OT script!** 
+===> If you prefer to see the **new, high-level API,** here are a series of [[sample scripts|https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples]] in **OT script!** The bulk of the code for most of those scripts resides in [scripts/ot/ot_commands/ot.](https://github.com/FellowTraveler/Open-Transactions/blob/master/scripts/ot/ot_commands.ot)
 
 There are also examples of the new, high-level API in **Java.** Check out the [[Moneychanger GUI|https://github.com/FellowTraveler/Moneychanger]]
 
