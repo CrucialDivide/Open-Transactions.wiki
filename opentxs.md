@@ -1,10 +1,11 @@
-Open-Transactions comes with a server, [otserver](OT-Server), and a low-level, command-line interface (CLI), called [ot](Test-Wallet-commands). (Which you probably do _not_ want to use directly.)
+Open-Transactions comes with a server, [otserver](OT-Server), and a _low-level, command-line interface (CLI),_ called [ot](Test-Wallet-commands). (Which you probably do _not_ want to use directly.)
 
-There is also a high-level command-line client, called **opentxs**, which is actually an OT Script, which is loaded up and executed by the **ot** low-level CLI.
+There is also a high-level command-line client, called **opentxs**, which is actually an OT Script, which is loaded up and executed by the **ot** low-level CLI. (And which is the subject of this page.)
 
-_QUESTION: Can you please sum up, in a single sentence, the primary difference between the low-level_ **ot** _CLI and the high-level_ **opentxs** _CLI?_
+_QUESTION: Can you please sum up, in a single sentence, the primary difference between the low-level **[ot](Test-Wallet-commands)** CLI and the high-level **opentxs** CLI?_
 
-**ANSWER:** If you type "ot -w" (withdraw) then the _low-level ot client_ will send a "withdraw" request to the OT server. 
+**ANSWER:** If you type "ot -w" (withdraw) then the _low-level ot client_ will send a "withdraw" request to the OT server. (And that's all it will do. It's extremely low-level.)
+
 **In contrast to that,** if you type "opentxs withdraw" then the _high-level opentxs client_ will send a "withdraw" request to the OT server, checking first to make sure it has enough transaction numbers to perform the withdrawal, and downloading more if it does not. Then it will listen for the server reply. If there is any error, it will time-out and then retry several times. It will handle failures (re-trying) and it will harvest back any unused transaction numbers from failed messages. It will automatically download the inbox, outbox, etc as necessary, as well as any new receipts, using hashes to avoid downloading any file that has, for example, already been downloaded. Then it returns success, failure, or error. (The low-level CLI and API would expect you to do all that by hand...)
 
 _As you can see, the high-level CLI, like the [high-level API](Use-Cases) is much more easy to use, and basically automates all of the complexity of OT. Whereas the low-level CLI, similar to the [low-level API](API), is "experts only" and you probably don't even want to mess with it at all._
