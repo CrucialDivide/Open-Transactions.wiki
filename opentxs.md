@@ -2,7 +2,7 @@ Open-Transactions comes with a server, [otserver](OT-Server), and a _low-level, 
 
 There is also a high-level command-line client, called **opentxs**, which is actually an OT Script, which is loaded up and executed by the **ot** low-level CLI. (And which is the subject of this page.)
 
-_QUESTION: Can you please sum up, in a single sentence, the primary difference between the low-level **[ot](Test-Wallet-commands)** CLI and the high-level **opentxs** CLI?_
+_QUESTION: Can you please sum up, the primary difference between the low-level **[ot](Test-Wallet-commands)** CLI and the high-level **opentxs** CLI?_
 
 **ANSWER:** If you type "ot -w" (withdraw) then the _low-level ot client_ will send a "withdraw" request to the OT server. (And that's all it will do. It's extremely low-level.)
 
