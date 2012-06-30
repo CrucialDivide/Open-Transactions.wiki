@@ -1,11 +1,8 @@
-To get started, see the [[Install]] page, then come here.
+_You probably will prefer the high-level CLI which, like the [high-level API](Use-Cases) is much more easy to use, and basically automates all of the complexity of OT. Whereas the low-level CLI described on this page, similar to the [low-level API](API), is "experts only" and you probably don't even want to mess with it at all._
 
-To get started _coding_, see the "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples, the [[Use Cases]], and the [[OT API|API]].
-(The use cases on this page are available through the high-level API.)
+Warning: The below notes are not relevant to you unless you plan on doing low-level OT work! Otherwise use the high-level command-line interface, "opentxs.":opentxs The "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples are particularly good.
 
 If you prefer a GUI client, check out "Moneychanger":https://github.com/FellowTraveler/Moneychanger/wiki
-
-Warning: The below notes are not relevant to you unless you plan on doing low-level OT work! Otherwise use the resources listed above. The "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples are particularly good. (Moneychanger is a GUI that implements the same use cases, except in Java.)
 
 ============================================================
 
