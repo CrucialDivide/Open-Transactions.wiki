@@ -1,6 +1,6 @@
 Open-Transactions comes with a server, [otserver](OT-Server), and a _low-level, command-line interface (CLI),_ called [ot](Test-Wallet-commands). (Which you probably do _not_ want to use directly.)
 
-There is also a high-level command-line client, called **opentxs**, which is actually an OT Script, which is loaded up and executed by the **ot** low-level CLI. (And which is the subject of this page.) You can, of course, write your own client-side scripts using the OT scripting language, and the high-level opentxs script was originally written to provide sample code for users and developers.
+There is also a **high-level command-line client,** called **opentxs**, which is actually an OT Script, which is loaded up and executed by the **ot** low-level CLI. (And which is the subject of this page.) You can, of course, write your own client-side scripts using the OT scripting language, and the high-level opentxs script was originally written to provide sample code for users and developers.
 
 _QUESTION: Can you please sum up, the primary difference between the low-level **[ot](Test-Wallet-commands)** CLI and the high-level **opentxs** CLI?_
 
