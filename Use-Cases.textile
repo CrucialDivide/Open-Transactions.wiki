@@ -89,8 +89,66 @@ This creates a new key pair _("Nym")_ in your wallet, which you can use for comm
 (You can register the same nyms at multiple servers.)
 (The same Nym will have the same Nym ID and public key on every server.)
 
+Example 
+
+```
+def details_create_nym(nKeybits, strName)
+{
+    var madeEasy = OT_ME()    
+    var strNymID = madeEasy.create_pseudonym(nKeybits)  // returns new Nym ID
+    
+    if (!VerifyStringVal(strNymID))
+    {
+        OT_API_Output(0, "details_create_nym: Failed in OT_ME::create_pseudonym(keybits == " + nKeybits.to_string() + ")\n")
+        return (0)
+    }
+    OT_API_Output(0, "Success creating! " + nKeybits.to_string() + " keybits, new ID: ") // stderr
+    print(strNymID) // stdout
+    OT_API_Output(0, "\n") //stderr
+    // -------------------
+    var bSetName = OT_API_SetNym_Name(strNymID, // subject
+                                      strNymID, // signer
+                                      strName)
+    if (!bSetName)
+    {
+        OT_API_Output(0, "Failed in OT_API_SetNym_Name(name == " + strName + ")\n")
+        return (0)
+    }
+    // -------------------    
+    OT_API_Output(0, "Success setting name to: " + strName + "\n\n") // stderr
+    return 1
+}
+```
+
 *Register a public key (aka "Nym") at an OT server*
-Call @OT_API_createUserAccount()@.
+
+```
+    var madeEasy	= OT_ME()
+    if (VerifyExists("Server") && VerifyExists("MyNym"))
+    {        
+        var strResponse = madeEasy.register_nym(Server, MyNym)
+        var nSuccess    = VerifyMessageSuccess(strResponse)
+        switch(nSuccess)
+        {
+            case (1)
+            {
+                OT_API_Output(0, "\n\n SUCCESS in register_nym! Server response:\n\n");
+                print(strResponse) // stdout
+                break
+            }
+            default
+            {
+                OT_API_Output(0, "\n\n Failure or Error in register_nym!\n")
+                
+                if (VerifyStringVal(strResponse))
+                {
+                    OT_API_Output(0, "Server response:\n\n");
+                    print(strResponse) // stdout
+                }
+                break
+            }
+        }
+```
 
 *Change the wallet's label for any server/asset type/account/nym*
 (This is only a client-side label, for display purposes only.)
