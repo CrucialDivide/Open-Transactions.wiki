@@ -102,7 +102,7 @@ Call @OT_API_createUserAccount()@.
 ----------------------------
 
 *Issue a new digital Asset Type*
-User uploads a new currency contract to the server: @OT_API_issueAssetType()@.
+User uploads a new currency contract to the server, so users can create asset accounts based on that asset type.
 Server replies with a new issuer account ID (The new Issuer account appears inside your wallet's account list, so go ahead and iterate the list again, in order to display the updated list of accounts on the screen.)
 
 High-level API version (in OT script):
@@ -137,7 +137,6 @@ High-level API version (in OT script):
 ```
 
 *Retrieve Currency Contract (by ID)*
-Call @OT_API_getContract()@
 User wants to download a currency contract from the server (for a given asset type ID.)
 (The asset type ID is a hash of the contract, so OT will know if you get the wrong one,
 since this is verified whenever a contract is loaded up.)
