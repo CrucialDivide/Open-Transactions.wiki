@@ -105,11 +105,56 @@ Call @OT_API_createUserAccount()@.
 User uploads a new currency contract to the server: @OT_API_issueAssetType()@.
 Server replies with a new issuer account ID (The new Issuer account appears inside your wallet's account list, so go ahead and iterate the list again, in order to display the updated list of accounts on the screen.)
 
+High-level API version (in OT script):
+
+```
+
+        var madeEasy	= OT_ME()
+        OT_API_Output(0, "Please paste a currency contract, followed by an EOF or a ~ by itself on a blank line:\n\n")
+        var strContract = OT_CLI_ReadUntilEOF() 
+        var strResponse	= madeEasy.issue_asset_type(Server, MyNym, strContract)
+        var nStatus     = VerifyMessageSuccess(strResponse)
+        
+        switch(nStatus)
+        {
+            case (1)
+            {
+                OT_API_Output(0, "\n\n SUCCESS in issue_asset! Server response:\n\n");
+                print(strResponse) // stdout
+                break
+            }
+            default
+            {
+                OT_API_Output(0, "\n\n Failure or error in issue_asset. nStatus: "+nStatus.to_string()+"\n")
+                if (VerifyStringVal(strResponse))
+                {
+                    OT_API_Output(0, "Server response:\n\n");
+                    print(strResponse) // stdout
+                }
+                break
+            }
+        }
+```
+
 *Retrieve Currency Contract (by ID)*
 Call @OT_API_getContract()@
 User wants to download a currency contract from the server (for a given asset type ID.)
 (The asset type ID is a hash of the contract, so OT will know if you get the wrong one,
 since this is verified whenever a contract is loaded up.)
+
+High-level API version (in OT script):
+
+```
+    var madeEasy	= OT_ME()
+    var strRetrieved   = madeEasy.retrieve_contract(Server, MyNym, strContractID)
+    var nRetrieved     = VerifyMessageSuccess(strRetrieved)    
+    var strSuccess = "ERROR"
+    if (1 == nRetrieved)
+    {   strSuccess = "SUCCESS" }
+    else if (0 == nRetrieved)
+    {   strSuccess = "FAILED" }
+    OT_API_Output(0, "\n\n " + strSuccess + " retrieving contract: "+strContractID+"\n\n")
+```
 
 *Create a new Asset Account*
 Example in OT Script, from the "sample scripts":https://github.com/FellowTraveler/Open-Transactions/tree/master/scripts/samples folder:
