@@ -10,7 +10,7 @@
 Relevant:
 http://cap-lore.com/Economics/DSR/SilkSec.html
 
-6. The above (5) is true for MESH NETWORKS as well. Imagine Mesh routers popping up like mushrooms, the same way that ATM machines pop up today. Instead of paying your ISP for network resources (with a credit card), rather, pay your PEERS of network resources using digital cash (backed in Bitcoin...)
+6. The above (5) is true for MESH NETWORKS as well. Imagine Mesh routers popping up like mushrooms, the same way that ATM machines pop up today. Instead of paying your ISP for network resources (with a credit card), rather, pay your PEERS for network resources using digital cash (backed in Bitcoin...)
 
 7. Issue a digital gold-based currency (whether or not you actually run the server itself, which could be run by another entity) and earn transaction fees (if you operate it yourself) or issuer fees from the server operator (if someone else operates it.) These fees can be earned anonymously and untraceably. (Make sure to follow the laws in your jurisdiction.)
 
