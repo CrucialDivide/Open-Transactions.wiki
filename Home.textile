@@ -29,6 +29,8 @@ IRC: #opentransactions at irc.freenode.net
 "Video 1 posted by J. Orlin Grabbe.":http://vimeo.com/28141679
 "Video 2 posted by J. Orlin Grabbe.":http://vimeo.com/28142096
 
+"More videos...":http://open-transactions-tv.github.com/
+
 -------------------------------------
 
 **FINANCIAL INSTRUMENTS**
