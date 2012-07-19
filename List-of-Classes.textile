@@ -46,8 +46,9 @@ CRYPTO UTILITY CLASSES
 *OTSignedFile* -- Uses a Nym to sign any content, and then stores it as an OT contract, including the file path information inside the contract as well.
 *OTMasterKey* -- The private keys of the Nyms in the wallet are encrypted to the master key (as their "passphrase".) The master key itself is randomly generated and then kept encrypted to a symmetric key from a key derivation algorithm (from the user's passphrase.) It uses threads to erase the cleartext portion of the master key after X seconds have passed. The user will be forced to enter his passphrase again after X seconds.
 *OTCrypto* -- I've started the process of moving all OpenSSL-specific code into "OTCryptoOpenSSL" which is derived from OTCrypto and accessed as OTCrypto::It(). This will make it easier, in the future, to swap other crypto libs in and out of OT.
+*OTKeyring* -- If configured to do so, OT will cache the derived key (used in OTMasterKey, above, to unlock the actual master key) using the system keyring. Currently supporting: gnome-keyring, Mac Keychain, KDE KWallet, and Windows DPAPI. 
 
-We will endeavor to use standard protected memory APIs (such as those in Windows) and authentication agents (such as gpg-agent and ssh-agent.) We will endeavor to use our own crypto as a separate layer, wherever possible. We will endeavor to use random memory layout, and code obfuscation, stack smashing protection, static and dynamic analysis, clean out the buffer overflows etc. Security never stops!
+We should always endeavor to use standard protected memory APIs and authentication agents (such as gpg-agent and ssh-agent.) We will endeavor to use our own crypto as a separate layer, wherever possible. We will endeavor to use random memory layout, and code obfuscation, stack smashing protection, static and dynamic analysis, clean out the buffer overflows etc. Security never stops!
 
 CLIENT
 *OTClient* -- The primary class on the client side.
