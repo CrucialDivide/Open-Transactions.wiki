@@ -1,4 +1,4 @@
-The concept of "smart contracts" originated with Nick Szabo: [[Nick Szabo's smart contracts|http://www.erights.org/smart-contracts/index.html]] Also: [[Money example in E language|http://www.erights.org/elib/capability/ode/ode-capabilities.html#simple-money]]
+The concept of "smart contracts" originated with Nick Szabo: [[Nick Szabo's smart contracts|http://szabo.best.vwh.net/contractlanguage.html]] Also: [[E-Rights|http://www.erights.org/smart-contracts/index.html]] Also: [[Money example in E language|http://www.erights.org/elib/capability/ode/ode-capabilities.html#simple-money]]
 
 --------------------------------------------------
 
@@ -345,12 +345,5 @@ Bottom line: the point of OT is to be able to easily swap in/out different stora
 
 -------------------------------------------------------
 
-For those curious about why I didn't use the E capabilities language (Nick Szabo), some points:
-* I think they have an entire engine built up to make the E language even possible, which may not be fully "OT compatible". In fact, I don't know what all they have, but it might replace OT entirely!
-* I also didn't see a C++ library for E, because I did try to find a lib for download/experimentation...
-* However there _is,_ interestingly, an E library in *Common Lisp!* Therefore I think anyone reading this should contact Bill St. Clair and encourage him to build E into his brilliant Truledger, which is also implemented in LISP.
-* Open-Transactions is extremely modular and if you want to make your own subclass of OTScript that actually uses E somehow, then I encourage you to fork the code and give it a shot!
-* One thing I will acknowledge: Szabo's work is really impressive stuff!
-
 Here are those links again:
-[[Nick Szabo's smart contracts|http://www.erights.org/smart-contracts/index.html]] Also: [[Money example in E language|http://www.erights.org/elib/capability/ode/ode-capabilities.html#simple-money]]
+[[Nick Szabo's smart contracts|http://szabo.best.vwh.net/contractlanguage.html]] Also: [[E-Rights|http://www.erights.org/smart-contracts/index.html]] Also: [[Money example in E language|http://www.erights.org/elib/capability/ode/ode-capabilities.html#simple-money]]
