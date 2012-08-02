@@ -29,7 +29,9 @@ IRC: #opentransactions at irc.freenode.net
 "Video 1 posted by J. Orlin Grabbe.":http://vimeo.com/28141679
 "Video 2 posted by J. Orlin Grabbe.":http://vimeo.com/28142096
 
-"More videos...":http://open-transactions-tv.github.com/
+"New videos!":http://open-transactions-tv.github.com/
+
+NEW: GUI Mock-Ups!  "standard mode":https://www.fluidui.com/editor/live/preview/p_8ZN0r9Pbp2XzPC7yL3lDFw5lW2L7vEye.1343824445082 | "advanced mode":https://www.fluidui.com/editor/live/preview/p_XcN9TmQ5FItuPr5QctxES2XfAhinsVPp.1343659566990
 
 -------------------------------------
 
@@ -66,12 +68,6 @@ IRC: #opentransactions at irc.freenode.net
 ---------------------------
 
 The real beauty of Open-Transactions is the as-yet-unwritten future of _new ideas_ that you can build with it, and the future liberty and security of your children that you can help to protect by doing so--in a very real and tangible way.
-
-On the Bitcoin board, people are saying:
-* _"It provides the technical groundwork for an entire financial industry done right."_
-* _"If Open Transactions truly works the way fellowtraveler describes it, then...that really is the right way to do this"_
-* _"Open Transactions is the single most important thing that the bitcoin community needs to adopt to be successful."_
-* _"I have been reading up on this system for a while and it sounds like an amazing sister application for bitcoin."_
 
 ---------------------------
 
