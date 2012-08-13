@@ -2,6 +2,71 @@ Please see the *[[Wiki|Home]]*, *[[Use Cases]]*, *[[FAQ]]*, and *[[Business Case
 
 NOTES on the Version:
 
+   0.84c--- Market-related commands added to the opentxs CLI tool:
+            getmarkets, showmarkets, getoffers, showoffers, getmyoffers,
+            showmyoffers, and PAY DIVIDEND  :-)
+   
+   0.84a--- OT now creates ALL data files it needs.
+   
+   0.83 --- Added OTKeyring for handling the Mac Keychain, Windows DPAPI,
+            the KDE KWallet, and the Gnome Keyring.
+   
+   0.82e--- Various bugs were fixed: create_asset_contract.ot and create_
+            server_contract.ot were both fixed. An empty passphrase will
+            no longer assert on the client side. Release() is no longer
+            called from inside destructors.
+
+   0.82c--- Resync script was fixed (in scripts/utils folder.) You should never
+            need to actually use this, but it's there as a tool. I also fixed
+            a bug in ot_utility.ot, so if you are keeping your existing data
+            for any reason, make sure to copy over the new scripts to your
+            ~/.ot/client_data/scripts/ot folder, so you get the updates.
+            
+            Also: "write_cheque.ot" was added to the scripts/samples folder.
+   
+   0.82b--- The createmint utility was fixed; the mints were regenerated; cash
+            withdrawal was fixed in the test GUI. The contents of scripts/ot
+            and scripts/samples were updated. (Make sure, if you are keeping
+            your current data folder, to overwrite the old script headers in
+            ~/.ot/client_data/scripts/ot with the new ones in:
+            Open-Transactions/scripts/ot (Bugs were fixed in the script
+            headers) Also, send_user_msg.ot was fixed.
+
+   0.82a--- Automake support added! Thanks to da2ce7.
+
+   0.80f--- OTAsymmetricKey now creates its own copy of the EVP_PKEY when
+            setting it, to fix an openssl-related segfault.
+
+            master_key_timeout was added to the config files.
+
+            _PASSWORD_LEN bug was fixed. (#ifndef, #define'd as 128.)
+
+   0.80e--- Added the OTMasterKey class. The user's passphrase is no longer
+            used to directly open his private keys for his Nyms. Instead,
+            the passphrase is used to derive a key, which is used to unlock
+            a MASTER key, and THAT is used for the private keys. This master
+            key is stored in protected memory for X minutes, and then is 
+            destroyed. During the X minutes, you will NOT have to type your
+            passphrase (more than once.) But once the X minutes are over,
+            then you WILL be forced to enter your passphrase once again.
+
+   0.80d--- Fixed up some of the CRYPTO code. OTPayload and OTPassword now
+            have a Randomize() method. OTAsymmetricKey now has a "timer"
+            mechanism for keys, and takes pains to wipe them when done.
+            Some memory is securely zeroed out, such as OTString, OTData,
+            OTPayload, and OTPassword. A new OTSymmetricKey class was added
+            for passphrase-protection as a new alternative to public keys.
+            OTEnvelope was significantly re-written and now supports multiple
+            recipients, as well as password-protected envelopes. OTSymmetricKey
+            uses a random key for all encryption/decryption, and this random
+            key is then encrypted to another key that's generated using a 
+            key-derivation algorithm with passphrase input.
+            
+            The Init/Cleanup code was also significantly upgraded. Special
+            tricks are now used to reduce occurances of memory being written
+            to swap files, as well as to prevent core dumps. Functions were 
+            added such as safe_memcpy, safe_strlen, safe_strcopy, etc.
+
    0.80c--- Added synchronization code to reduce the number of box receipts
             needing to be downloaded. (Should speed things up a bit.)
             Download the latest Moneychanger!
