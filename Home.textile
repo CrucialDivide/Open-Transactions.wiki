@@ -1,6 +1,7 @@
-What is Open Transactions?  ("Test-GUI with Screenshots":https://github.com/FellowTraveler/Moneychanger)
+("Test-GUI with Screenshots":https://github.com/FellowTraveler/Moneychanger)
 NEW: GUI Mock-Ups!  "standard mode":https://www.fluidui.com/editor/live/preview/p_8ZN0r9Pbp2XzPC7yL3lDFw5lW2L7vEye.1343824445082 | "advanced mode":https://www.fluidui.com/editor/live/preview/p_XcN9TmQ5FItuPr5QctxES2XfAhinsVPp.1343659566990
 
+What is Open Transactions?
 
   * Open-Transactions is an [[easy-to-use|Use Cases]], financial crypto, [[digital cash|Sample Cash]] and transaction [[library|List of Classes]].
   * Open-Transactions includes a **[[client API|API]]**, a working **[[server|OT-Server]]**, a **[[GUI test wallet|TestGUI]]** (in Java) and a [[command-line|opentxs]] wallet utility.
