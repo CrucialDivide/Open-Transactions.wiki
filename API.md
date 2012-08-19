@@ -55,21 +55,37 @@ for corollary info.
 ```cpp
 
 
+
+
 // --------------------------------------------------------------------
 /**
  INITIALIZE the OTAPI
  
- Call this first, to initialize the library. It needs to know the path
- to the data_folder, which on the client side is inside the testwallet folder.
+ Call this first, to initialize the library.
+
+ If the configuration value doesnít exist, it will be created.
  
  Something like this:
  
- OT_BOOL bInit = OT_API_Init("/absolute-path-goes-here/.ot/client_data");
+ OT_BOOL bInit = OT_API_Init(); // 
  
  */
-int OT_API_Init(const char * szClientPath); // actually returns BOOL
+int OT_API_Init(); // actually returns BOOL
 
 
+
+// --------------------------------------------------------------------
+/**
+ SET WALLET (optional)
+
+ This command will set the wallet filename in the configuration.
+ Use this command to change what wallet will be loaded with the
+ "LOAD WALLET" command.
+
+ e.g. OT_API_SetWallet("wallet2.xml");
+ 
+ */
+int OT_API_SetWallet(const char * szWalletFilename); // actually returns BOOL
 
 
 
@@ -78,29 +94,27 @@ int OT_API_Init(const char * szClientPath); // actually returns BOOL
  LOAD WALLET
  
  Next you'll want to load your wallet up. It needs to be in the data_folder.
- Just pass in the filename.  Like this:
+ The filename is set in the configuration. Use "SET WALLET FILENAME" to change it.
+
+ The Default Filename is "wallet.xml"
  
- OT_API_LoadWallet("wallet.xml");
+ OT_API_LoadWallet();
  
  */
-int OT_API_LoadWallet(const char * szWalletFilename); // actually returns BOOL
-
+int OT_API_LoadWallet(); // actually returns BOOL
 
 
 
 // --------------------------------------------------------------------
 /**
- SWITCH WALLET
+ SWITCH WALLET (experimental)
  
  Experimental.
- If you want to switch to a completely different wallet, at a completely
- different path, then call this function.
-  
- OT_API_SwitchWallet("/absolute-path-goes-here/.ot/client_data",
-                     "wallet.xml");
+ Set the new wallet with the "SET WALLET FILENAME" function.
+ Then call this function to switch to the new wallet.
  
  */
-int OT_API_SwitchWallet(const char * szDataFolderPath, const char * szWalletFilename); // actually returns OT_BOOL
+int OT_API_SwitchWallet(); // actually returns OT_BOOL
 
 
 
@@ -143,8 +157,15 @@ const char * OT_API_GetTime(void);
 
 // ********************************************************************
 
-
-
+///OTNumList is a class that encapsulates working with a comma-separated list
+/// of long integers, stored in a std::set and easily serializable in/out of a string.
+/// (It's useful.)
+///
+const char * OT_API_NumList_Add        (const char * szNumList, const char * szNumbers);
+const char * OT_API_NumList_Remove     (const char * szNumList, const char * szNumbers);
+int          OT_API_NumList_VerifyQuery(const char * szNumList, const char * szNumbers); // returns OT_BOOL
+int          OT_API_NumList_VerifyAll  (const char * szNumList, const char * szNumbers); // returns OT_BOOL
+int          OT_API_NumList_Count      (const char * szNumList);
 
 
 // --------------------------------------------------------------------
@@ -669,6 +690,15 @@ const char * OT_API_Wallet_ImportNym(const char * DISPLAY_NAME, const char * KEY
 
 
 
+// Attempts to find a full ID in the wallet, based on a partial of the same ID.
+// Returns NULL on failure, otherwise returns the full ID.
+// 
+const char * OT_API_Wallet_GetNymIDFromPartial    (const char * PARTIAL_ID);
+const char * OT_API_Wallet_GetServerIDFromPartial (const char * PARTIAL_ID);
+const char * OT_API_Wallet_GetAssetIDFromPartial  (const char * PARTIAL_ID);
+const char * OT_API_Wallet_GetAccountIDFromPartial(const char * PARTIAL_ID);
+
+
 
 
 // -----------------------------------
@@ -1190,7 +1220,6 @@ const char * OT_API_LoadServerContract(const char * SERVER_ID); // returns NULL,
 /// Returns OT_FALSE if expired or other error.
 //
 int OT_API_Mint_IsStillGood(const char * SERVER_ID,
-                            const char * USER_ID,
                             const char * ASSET_TYPE_ID);
 
 
@@ -1767,6 +1796,8 @@ const char * OT_API_Instrument_GetValidFrom(const char * SERVER_ID, const char *
 const char * OT_API_Instrument_GetValidTo(const char * SERVER_ID, const char * THE_INSTRUMENT);
 
 const char * OT_API_Instrument_GetMemo(const char * SERVER_ID, const char * THE_INSTRUMENT);
+
+const char * OT_API_Instrument_GetType(const char * SERVER_ID, const char * THE_INSTRUMENT);
 
 const char * OT_API_Instrument_GetAssetID(const char * SERVER_ID, const char * THE_INSTRUMENT);
 
@@ -2698,11 +2729,22 @@ int OT_API_processNymbox(const char * SERVER_ID,
 ///  ===> In 99% of cases, this LAST option is what actually happens!!
 ///
 int OT_API_withdrawVoucher(const char * SERVER_ID,
-							const char * USER_ID,
-							const char * ACCT_ID,
-							const char * RECIPIENT_USER_ID,
-							const char * CHEQUE_MEMO,
-							const char * AMOUNT);
+                           const char * USER_ID,
+                           const char * ACCT_ID,
+                           const char * RECIPIENT_USER_ID,
+                           const char * CHEQUE_MEMO,
+                           const char * AMOUNT);
+// --------------------------------------------------
+
+/// PAY DIVIDEND -- to shareholders
+///
+int OT_API_payDividend(const char * SERVER_ID,
+                       const char * ISSUER_USER_ID,           // must be issuer of SHARES_ASSET_TYPE_ID
+                       const char * DIVIDEND_FROM_ACCT_ID,    // if dollars paid for pepsi shares, then this is the issuer's dollars account.
+                       const char * SHARES_ASSET_TYPE_ID,     // if dollars paid for pepsi shares, then this is the pepsi shares asset type id.
+                       const char * DIVIDEND_MEMO,            // user-configurable note that's added to the payout request message.
+                       const char * AMOUNT_PER_SHARE); // number of dollars to be paid out PER SHARE (multiplied by total number of shares issued.)
+
 // --------------------------------------------------
 
 
@@ -3191,41 +3233,6 @@ const char * OT_API_Message_GetNymboxHash(const char * THE_MESSAGE);
 
 
 
-
-
-
-
-// --------------------------------------------------------------------
-/// CONNECT TO SERVER, and PROCESS SOCKETS
-///
-/// NOTE: These two functions are NOT NECESSARY in ZMQ mode!
-/// They are only useful in TCP/SSL mode. --Otherwise IGNORE THEM.--
-///
-/// actually returns BOOL  // Not necessary in HTTP mode.
-int OT_API_ConnectServer(const char * SERVER_ID, const char * USER_ID, 
-						 const char * szCA_FILE, const char * szKEY_FILE, 
-						 const char * szKEY_PASSWORD);
-int OT_API_ProcessSockets(void);	// Not necessary in ZMQ mode.
-// --------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// =======>
-
-// I am actively supporting developers on the API and will be responsive...
-// So feel free to ask for what you need on the API, and I'll add it for you.
-//
 
 
 
