@@ -25,6 +25,8 @@ Commands:
 
 acceptall	accept all receipts in myacct's inbox.
 activate	activate a smart contract or payment plan.
+addasset	paste an existing asset contract, import it into your wallet.
+addserver	paste an existing server contract, import it into your wallet.
 addsignature	add a signature to a contract without releasing others.
 balance		display balance for a specific account.
 canceloffer	cancel a still-running, recurring market offer.
@@ -38,10 +40,17 @@ delmail		delete an in-mail item.
 deloutmail	delete an out-mail item.
 deposit		deposit cash, cheque, voucher, or tokens.
 discard		discard/cancel a not-yet-cashed, outgoing instrument.
+editacct	edit an asset account's label, as it appears in your wallet.
+editasset	edit a currency contract's label, as it appears in your wallet.
+editnym		edit the nym's label, as it appears in your wallet.
+editserver	edit a server contract's label, as it appears in your wallet.
 encode		OT-base64-encode into armor.
 encrypt		encrypt plaintext to a nym's public key.
 exchange	exchange in/out of a basket currency.
 getcontract	download an asset or server contract by its ID.
+getmarkets	download the list of markets.
+getmyoffers	download mynym's list of market offers.
+getoffers	download the list of market offers.
 inbox		display inbox of a particular account.
 issueasset	issue a currency contract onto an OT server.
 mail		display in-mail for a particular nym.
@@ -57,18 +66,25 @@ outmail		display out-mail for a particular nym.
 outpayments	display contents of outgoing payments box.
 pass_decrypt	password-decrypt a ciphertext using a symmetric key.
 pass_encrypt	password-encrypt a plaintext using a symmetric key.
+paydividend	dividend payout, sent to all shareholders (in voucher form.)
 payments	display contents of incoming payments box.
 records		display contents of record box.
 refresh		download latest intermediary files for myacct.
 refreshnym	download latest intermediary files for mynym.
 register	register a nym onto an OT server.
 sendmsg		send a message to another nym's in-mail.
+showaccounts	show the asset accounts in the wallet.
 showacct	show account stats for a single account.
+showassets	show the currency contracts in the wallet.
 showbaskets	show basket currencies issued on a particular server.
+showmarkets	display the list of markets.
 showmint	show a mint file for specific asset ID. Download if necessary.
 showmyoffers	show mynym's offers on a particular server and market.
+shownym		show the statistics for a specific nym.
+shownyms	show the nyms in the wallet.
 showoffers	show all offers on a particular server and market.
 showpurse	show contents of cash purse.
+showservers	show the server contracts in the wallet.
 sign		sign a contract, releasing all other signatures first.
 stat		display wallet contents.
 transfer	send a transfer from myacct to hisacct.
